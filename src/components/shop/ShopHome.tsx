@@ -71,7 +71,7 @@ export async function ShopHome() {
           <div>
             {maxOff && <span className="mb-3 inline-block rounded-md bg-ac-yellow px-2.5 py-1 text-sm font-bold text-[#06122e]">Up to {maxOff}% off</span>}
             <h1 className="ac-display ac-heavy text-[2.75rem] leading-[0.9] sm:text-6xl lg:text-7xl">{rail.length > 0 ? "Deals on the rail" : "JADEL FA Sports"}</h1>
-            <p className="mt-3 text-sm text-white/70 sm:text-base">{rail.length > 0 ? "Tap any item to add it to your bag." : "Sportswear, boots, balls and equipment, delivered in Harare."}</p>
+            <p className="mt-3 text-sm text-white/70 sm:text-base">{rail.length > 0 ? "Swipe the rail. Tap any item to add it to your bag." : "Sportswear, boots, balls and equipment, delivered in Harare."}</p>
           </div>
           <Link href={sale.length > 0 ? "/shop/all?sale=1" : "/shop/all"} className="inline-flex items-center gap-1.5 pb-1 text-sm font-semibold hover:underline">{sale.length > 0 ? "All offers" : `All ${counts} products`} <ArrowRight className="h-4 w-4" aria-hidden /></Link>
         </div>

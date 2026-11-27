@@ -161,8 +161,16 @@ body:has(.admin) { background: #070a14; }
 @media (prefers-reduced-motion: reduce) { .rise, .nudge { animation: none; } }
 
 /* ---- The deals rail: each product swings a little from its hook ---- */
-@keyframes rail-sway { 0%, 100% { transform: rotate(-1.6deg); } 50% { transform: rotate(1.6deg); } }
-.rail-item { transform-origin: 50% 0; animation: rail-sway 6s ease-in-out infinite; }
+@keyframes rail-sway { 0%, 100% { transform: rotate(-2.2deg); } 50% { transform: rotate(2.2deg); } }
+.rail-item { transform-origin: 50% 0; animation: rail-sway 5s ease-in-out infinite; }
+.rail-swing { transform-origin: 50% 0; transform: rotate(var(--swing, 0deg)); }
+@keyframes rail-drop { 0% { opacity: 0; transform: translateY(-34px); } 60% { opacity: 1; transform: translateY(7px); } 100% { opacity: 1; transform: none; } }
+.rail-drop { animation: rail-drop .7s cubic-bezier(.22, 1, .36, 1) both; }
+@keyframes rail-tag { 0%, 100% { transform: rotate(-9deg); } 50% { transform: rotate(1deg); } }
+.rail-tag { transform-origin: 50% -8px; animation: rail-tag 3.2s ease-in-out infinite; }
+@keyframes rail-shine { 0%, 82% { transform: translateX(-160%) skewX(-18deg); } 96%, 100% { transform: translateX(320%) skewX(-18deg); } }
+.rail-shine { position: absolute; inset: 0 auto 0 0; width: 45%; pointer-events: none; transform: translateX(-160%);
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / .38), transparent); animation: rail-shine 7s ease-in-out infinite; }
 @keyframes quick-in { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
 .quick-in { animation: quick-in 0.28s cubic-bezier(0.22, 1, 0.36, 1) both; }
-@media (prefers-reduced-motion: reduce) { .rail-item, .quick-in { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .rail-item, .rail-drop, .rail-tag, .rail-shine, .quick-in { animation: none; } }
