@@ -52,16 +52,16 @@ export function ProductCard({ p, size = "md" }: { p: Product & { images: Product
           {stock && p.stockStatus !== "IN_STOCK" && <span className={`rounded-md px-2 py-1 text-xs font-semibold ${p.stockStatus === "LOW_STOCK" ? "bg-ac-yellow text-[#06122e]" : "bg-[#0b1220]/80 text-white"}`}>{stock}</span>}
         </div>
       </div>
-      <div className="flex flex-1 flex-col p-3.5 sm:p-4">
-        <p className="text-[13px] text-white/50">{categoryByKey(p.category).name}</p>
-        <h3 className="mt-0.5 line-clamp-2 font-medium leading-snug text-white">{p.name}</h3>
-        <div className="mt-auto flex items-end justify-between gap-2 pt-3">
+      <div className="flex flex-1 flex-col p-2.5 sm:p-4">
+        <p className="text-[13px] text-white/50 max-sm:hidden">{categoryByKey(p.category).name}</p>
+        <h3 className="mt-0.5 line-clamp-2 text-[13px] font-medium leading-snug text-white sm:text-base">{p.name}</h3>
+        <div className="mt-auto flex items-end justify-between gap-2 pt-2 sm:pt-3">
           <p className="leading-tight">
             {was && <span className="mr-1.5 text-sm tabular-nums text-white/45 line-through">{was}</span>}
             <span className={`font-semibold tabular-nums ${off ? "text-[#ff8a8f]" : "text-white"}`}>{price ?? <span className="text-sm font-normal text-white/55">Price on request</span>}</span>
           </p>
           {simple ? <QuickAdd p={{ id: p.id, slug: p.slug, name: p.name, image: img?.url, priceCents: p.priceCents!, currency: p.currency }} />
-            : p.priceCents != null && p.stockStatus !== "OUT_OF_STOCK" ? <span className="shrink-0 rounded-full px-2.5 py-1 text-xs text-white/60 ring-1 ring-white/15">Options</span> : null}
+            : p.priceCents != null && p.stockStatus !== "OUT_OF_STOCK" ? <span className="shrink-0 rounded-full px-2.5 py-1 text-xs text-white/60 ring-1 ring-white/15 max-sm:hidden">Options</span> : null}
         </div>
       </div>
     </Link>

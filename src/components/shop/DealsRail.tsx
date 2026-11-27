@@ -50,12 +50,12 @@ function Hanging({ item, n, copy, big, onOpen }: { item: RailItem; n: number; co
         <div className="rail-swing">
           <div className="rail-item relative" style={{ animationDelay: `${-(n % 7) * 0.9}s`, animationDuration: `${4.2 + (n % 4) * 0.6}s` }}>
             <button type="button" onClick={onOpen} tabIndex={copy ? -1 : 0} aria-label={`${item.name}, ${money(item.priceCents, item.currency)}. Open quick view`}
-              className={`group relative block text-center ${big ? "w-40 sm:w-48 lg:w-52" : "w-36 sm:w-44"}`}>
+              className={`group relative block text-center ${big ? "w-36 sm:w-48 lg:w-52" : "w-36 sm:w-44"}`}>
               {(hang === "hanger" || hang === "clip") && <Hanger />}
               {hang === "loop" && <Cord />}
               {/* turns to face you as it passes the middle of the rail */}
               <span className="rail-turn block">
-                <span className={`relative block transition-transform duration-300 ease-out group-hover:translate-y-1 group-active:scale-95 ${top} ${big ? "h-48 sm:h-60 lg:h-64" : "h-44 sm:h-52"}`}>
+                <span className={`relative block transition-transform duration-300 ease-out group-hover:translate-y-1 group-active:scale-95 ${top} ${big ? "h-40 sm:h-60 lg:h-64" : "h-40 sm:h-52"}`}>
                   {cut ? (
                     <Image src={cut.src} alt="" width={cut.width} height={cut.height} sizes="208px" draggable={false}
                       className="mx-auto h-full w-full object-contain object-top drop-shadow-[0_18px_14px_rgb(0_0_0/0.45)]" />
@@ -70,14 +70,15 @@ function Hanging({ item, n, copy, big, onOpen }: { item: RailItem; n: number; co
                   )}
                 </span>
               </span>
-              {/* the price tag on its string */}
-              <span className="rail-tag absolute right-1 top-[104px] z-10 rounded-md bg-ac-yellow px-2 py-1 text-left text-[13px] font-bold leading-tight tabular-nums text-[#06122e] shadow-lg" style={{ animationDelay: `${-(n % 5) * 0.6}s` }}>
-                <span aria-hidden className="absolute -top-3 left-2.5 h-3 w-px bg-white/70" />
-                {money(item.priceCents, item.currency)}
-                {off && <span className="block text-[11px] font-medium line-through opacity-60">{money(item.compareAtCents!, item.currency)}</span>}
+              {/* the price tag hangs under the item, never over it */}
+              <span className="mt-5 flex justify-center">
+                <span className="rail-tag relative inline-flex items-baseline gap-1.5 rounded-md bg-ac-yellow px-2.5 py-1 text-[13px] font-bold leading-tight tabular-nums text-[#06122e] shadow-lg" style={{ animationDelay: `${-(n % 5) * 0.6}s` }}>
+                  <span aria-hidden className="absolute -top-2.5 left-1/2 h-2.5 w-px bg-white/60" />
+                  {money(item.priceCents, item.currency)}
+                  {off && <span className="text-[11px] font-medium line-through opacity-60">{money(item.compareAtCents!, item.currency)}</span>}
+                </span>
               </span>
-              <span className="mt-7 block truncate px-1 text-[13px] font-medium text-white sm:text-sm">{item.name}</span>
-              <span className={`mt-0.5 block text-xs ${off ? "font-semibold text-[#ff8a8f]" : "text-white/50"}`}>{off ? `${off}% off` : item.category}</span>
+              <span className="mt-2 block truncate px-1 text-[13px] font-medium text-white sm:text-sm">{item.name}</span>
             </button>
           </div>
         </div>

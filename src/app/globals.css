@@ -100,6 +100,8 @@ body:has(.site) { background: #050a18; }
 }
 /* Shop pages: the stadium stays, but sits back behind a dark veil so product names, prices and filters read clearly. */
 body:has([data-page="trophies"]) .pitch-scene::after, body:has([data-page="about"]) .pitch-scene::after, body:has([data-page="contact"]) .pitch-scene::after, body:has([data-brand="showroom"]) .pitch-scene::after, body:has([data-brand="academy"]) .pitch-scene::after { content: ""; position: absolute; inset: 0; background: rgb(5 10 24 / .66); }
+/* on a phone the goods fill the screen: the pitch and its ball stay far back so nothing sits on them */
+@media (max-width: 767px) { body:has([data-brand="showroom"]) .pitch-scene::after, body:has([data-brand="academy"]) .pitch-scene::after, body:has([data-page]) .pitch-scene::after { background: rgb(5 10 24 / .9); } }
 .site :is([data-brand="showroom"], [data-brand="academy"]) :is(.bg-white, .bg-paper, .bg-sr-mist) { background: rgb(11 18 36 / .86); }
 :is(.site,.admin) .hover\:bg-sr-mist:hover, :is(.site,.admin) .hover\:bg-paper:hover, :is(.site,.admin) .hover\:bg-line:hover { background: rgb(255 255 255 / .07); }
 :is(.site,.admin) .bg-line { background: rgb(255 255 255 / .1); }
@@ -167,7 +169,7 @@ body:has(.admin) { background: #070a14; }
 .rail-swing { transform-origin: 50% 0; transform: rotate(var(--swing, 0deg)); }
 @keyframes rail-drop { 0% { opacity: 0; transform: translateY(-34px); } 60% { opacity: 1; transform: translateY(7px); } 100% { opacity: 1; transform: none; } }
 .rail-drop { animation: rail-drop .7s cubic-bezier(.22, 1, .36, 1) both; }
-@keyframes rail-tag { 0%, 100% { transform: rotate(-9deg); } 50% { transform: rotate(1deg); } }
+@keyframes rail-tag { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
 .rail-tag { transform-origin: 50% -8px; animation: rail-tag 3.2s ease-in-out infinite; }
 /* Opening photos settle into place as the page arrives */
 @keyframes hero-drift { from { transform: scale(1.08); } to { transform: none; } }
