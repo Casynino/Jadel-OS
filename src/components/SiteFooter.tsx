@@ -29,12 +29,25 @@ const COLS = [
   { tone: "jadel" as const, title: "JADEL", links: [["/about", "About JADEL"], ["/locations", "Locations"], ["/news", "News"], ["/contact", "Contact"], ["/guide", "How to order"], ["/privacy", "Privacy and safeguarding"]] },
 ];
 
+const PHONE = [
+  { tone: "academy" as const, title: "Academy", links: [["/academy", "About"], ["/academy/programmes", "Programmes"], ["/academy/achievements", "Trophies"], ["/academy/2034-world-cup-project", "2034 Project"], ["/academy/register", "Register"]] },
+  { tone: "shop" as const, title: "Shop", links: [["/shop", "Shop home"], ["/shop/all", "All products"], ["/showroom/custom-team-kits", "Team kits"], ["/guide", "How to order"], ["/contact", "Contact"]] },
+];
+
 export async function SiteFooter() {
   const s = await getSettings();
+  const wa = (n: string) => `https://wa.me/${digits(n)}`;
+  type Touch = { name: string; value: string; href?: string; wide?: boolean };
+  const touch = ([
+    s.academy_whatsapp && { name: "Academy WhatsApp", value: pretty(s.academy_whatsapp), href: wa(s.academy_whatsapp) },
+    s.showroom_whatsapp && { name: "Shop WhatsApp", value: pretty(s.showroom_whatsapp), href: wa(s.showroom_whatsapp) },
+    (s.showroom_email || s.academy_email) && { name: "Email", value: (s.showroom_email || s.academy_email)!, href: `mailto:${s.showroom_email || s.academy_email}`, wide: true },
+    s.showroom_address && { name: "Visit the shop", value: s.showroom_address, wide: true },
+  ] as (Touch | "" | undefined)[]).filter((t): t is Touch => !!t);
   return (
     <footer className="mt-auto border-t border-white/10 bg-ink text-white">
-      <div className="container-x grid grid-cols-2 gap-x-6 gap-y-5 py-7 md:grid-cols-3 md:gap-y-8 md:py-10 lg:grid-cols-[1.25fr_1fr_1fr_1fr_1.35fr]">
-        <div className="col-span-2 md:col-span-3 lg:col-span-1">
+      <div className="container-x grid grid-cols-2 gap-x-6 gap-y-5 pb-4 pt-10 md:grid-cols-3 md:gap-y-8 md:py-10 lg:grid-cols-[1.25fr_1fr_1fr_1fr_1.35fr]">
+        <div className="col-span-2 max-md:hidden md:col-span-3 lg:col-span-1">
           <p className="ac-display text-4xl leading-none">JADEL</p>
           <p className="mt-3 max-w-xs text-sm leading-relaxed text-white/65">Youth football development and sports supply in Beijing, Harare and Bulawayo.</p>
           <SocialLinks settings={s} className="mt-3" />
@@ -47,28 +60,41 @@ export async function SiteFooter() {
             </ul>
           </nav>
         ))}
-        {/* Phone: the menu button already holds every page, so the footer stays short. */}
-        <div className="col-span-2 grid gap-4 md:hidden">
-          <div className="grid grid-cols-2 gap-3">
-            {([["Academy", s.academy_whatsapp], ["Shop", s.showroom_whatsapp]] as const).map(([name, n]) => n && (
-              <a key={name} href={`https://wa.me/${digits(n)}`} target="_blank" rel="noopener noreferrer" className="flex min-h-12 items-center gap-2.5 rounded-xl bg-white/[0.06] px-3.5 text-sm font-semibold ring-1 ring-white/10">
-                <MessageCircle className="h-4 w-4 shrink-0 text-[#34c473]" aria-hidden /><span>{name}<span className="sr-only"> on WhatsApp</span></span>
-              </a>
+        {/* Phone: two calm columns of links, then how to reach us, each with a small label over the value. */}
+        <div className="col-span-2 grid gap-9 md:hidden">
+          <div className="grid grid-cols-2 gap-x-6">
+            {PHONE.map((c) => (
+              <nav key={c.title} aria-label={c.title}>
+                <Label tone={c.tone} dark>{c.title}</Label>
+                <ul className="mt-4 grid gap-3 text-[17px] text-white/85">
+                  {c.links.map(([h, l]) => <li key={h}><Link href={h} className="inline-block py-0.5 hover:text-white">{l}</Link></li>)}
+                </ul>
+              </nav>
             ))}
           </div>
-          <nav aria-label="Footer" className="flex flex-wrap gap-x-5 gap-y-1 text-sm text-white/70">
-            {[["/contact", "Contact"], ["/guide", "How to order"], ["/locations", "Locations"], ["/privacy", "Privacy"]].map(([h, l]) => <Link key={h} href={h} className="py-1 hover:text-white">{l}</Link>)}
-          </nav>
+          <div>
+            <Label dark>Get in touch</Label>
+            <dl className="mt-4 grid grid-cols-2 gap-x-6 gap-y-5">
+              {touch.map((t) => (
+                <div key={t.name} className={t.wide ? "col-span-2" : ""}>
+                  <dt className="text-sm text-white/50">{t.name}</dt>
+                  <dd className="mt-0.5 break-words text-[17px] text-white">{t.href ? <a href={t.href} {...(t.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{t.value}</a> : t.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
         </div>
         <div className="grid content-start gap-4 max-md:hidden md:max-lg:col-span-3 md:max-lg:grid-cols-2">
           <Contact title="Academy" phone={s.academy_phone} whatsapp={s.academy_whatsapp} email={s.academy_email} />
           <Contact title="Shop" phone={s.showroom_phone} whatsapp={s.showroom_whatsapp} email={s.showroom_email} />
         </div>
       </div>
+      {/* Phone: the name, large and quiet, closes the page. */}
+      <p aria-hidden className="ac-display ac-heavy select-none overflow-hidden text-center text-[31vw] leading-[0.8] text-white/[0.07] md:hidden">JADEL</p>
       <div className="border-t border-white/10">
-        <div className="container-x flex flex-col gap-x-8 gap-y-1 py-3 text-xs md:py-4 text-white/50 lg:flex-row lg:justify-between">
+        <div className="container-x flex flex-col gap-x-8 gap-y-1 py-4 text-xs text-white/50 lg:flex-row lg:justify-between">
           <p className="shrink-0">© {new Date().getFullYear()} JADEL. All rights reserved.</p>
-          {s.showroom_address && <p>Shop: {s.showroom_address}</p>}
+          {s.showroom_address && <p className="max-md:hidden">Shop: {s.showroom_address}</p>}
         </div>
       </div>
     </footer>
