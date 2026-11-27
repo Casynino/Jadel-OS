@@ -41,8 +41,8 @@ Next.js 15 (App Router) · TypeScript · Tailwind v4 · Prisma 6 · PostgreSQL (
 - Local test data: `npm run db:seed:testorders` / `db:remove:testorders` (refuses non-local databases).
 - Orders are ADMIN-only in the admin panel (they hold customer addresses).
 
-## Admin design (Nino's ZELab style)
-- Near-black with red glow, cards from `components/admin/ui.tsx`, SVG charts in `components/admin/charts.tsx` (no chart library).
+## Admin design (ZELab layout, JADEL colours)
+- Nino: copy ZELab's arrangement, NOT its colours. JADEL admin = navy ground, blue/red light, yellow active marks. Cards from `components/admin/ui.tsx`, SVG charts in `components/admin/charts.tsx` (no chart library).
 - Computer: floating sidebar that folds to an icon rail (remembered). Phone and iPad portrait: top bar (menu, back, forward), slide-in menu closed by the phone's Back button, bottom tab bar. Check every admin page at 390, 820, 1024, 1349 and 1519 px.
 
 ## Roles

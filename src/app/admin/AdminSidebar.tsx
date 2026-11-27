@@ -59,8 +59,8 @@ export function AdminSidebar({ groups, tabs, user, logout, today }: Props) {
     return (
       <Link href={i.href} replace={o.sheet} onClick={() => o.sheet && on && closeMenu()} aria-current={on ? "page" : undefined} title={o.icons ? i.label : undefined} aria-label={o.icons ? i.label : undefined}
         className={`relative flex h-11 items-center rounded-xl text-sm transition-colors ${o.icons ? "justify-center" : "gap-3 px-3"} ${on ? "bg-white/[0.09] font-semibold text-white" : "text-white/70 hover:bg-white/[0.06] hover:text-white"}`}>
-        {on && <span aria-hidden className="absolute bottom-2.5 left-0 top-2.5 w-[3px] rounded-full bg-sr-red" />}
-        <Icon className={`h-[18px] w-[18px] shrink-0 ${on ? "text-[#ff5a62]" : ""}`} aria-hidden />
+        {on && <span aria-hidden className="absolute bottom-2.5 left-0 top-2.5 w-[3px] rounded-full bg-ac-yellow" />}
+        <Icon className={`h-[18px] w-[18px] shrink-0 ${on ? "text-ac-yellow" : ""}`} aria-hidden />
         {!o.icons && <span className="flex-1 truncate">{i.label}</span>}
         {!!i.badge && <span className={o.icons ? "absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-sr-red" : "rounded-full bg-sr-red px-1.5 text-[11px] font-semibold leading-5 tabular-nums text-white"}>{o.icons ? "" : i.badge}</span>}
       </Link>
@@ -71,7 +71,7 @@ export function AdminSidebar({ groups, tabs, user, logout, today }: Props) {
     const icons = mode === "desk" && rail;
     const sheet = mode === "sheet";
     return (
-      <div className="flex h-full flex-col rounded-[26px] bg-gradient-to-b from-white/[0.05] via-white/[0.025] to-[#d52b32]/[0.09] p-3 ring-1 ring-white/10 backdrop-blur-xl">
+      <div className="flex h-full flex-col rounded-[26px] bg-gradient-to-b from-[#12295f]/80 via-[#0a1d45]/70 to-[#1e4fd8]/[0.22] p-3 ring-1 ring-white/10 backdrop-blur-xl">
         <div className={`flex h-11 shrink-0 items-center ${icons ? "justify-center" : "justify-between px-2"}`}>
           <Link href="/admin" replace={sheet} className="ac-display leading-none">{icons ? <span className="text-2xl">J</span> : <span className="text-[1.75rem]">JADEL <span className="font-sans text-[11px] font-medium normal-case text-white/45">Admin</span></span>}</Link>
           {sheet && <button type="button" aria-label="Close menu" onClick={closeMenu} className="grid h-10 w-10 place-items-center rounded-full hover:bg-white/10"><X className="h-5 w-5" /></button>}
@@ -116,8 +116,8 @@ export function AdminSidebar({ groups, tabs, user, logout, today }: Props) {
   return (
     <>
       {/* phone and iPad: the top bar floats and stays; the page scrolls away under it */}
-      <div className="pointer-events-none fixed inset-x-0 top-0 z-40 bg-gradient-to-b from-[#09090c] via-[#09090c]/85 to-transparent px-3 pb-3 pt-[calc(0.6rem+env(safe-area-inset-top))] lg:hidden print:hidden">
-        <div className="pointer-events-auto flex h-12 items-center rounded-2xl bg-[#17171c]/95 px-1 ring-1 ring-white/10">
+      <div className="pointer-events-none fixed inset-x-0 top-0 z-40 bg-gradient-to-b from-[#050d22] via-[#050d22]/85 to-transparent px-3 pb-3 pt-[calc(0.6rem+env(safe-area-inset-top))] lg:hidden print:hidden">
+        <div className="pointer-events-auto flex h-12 items-center rounded-2xl bg-[#0e2152]/95 px-1 ring-1 ring-white/10">
           <button type="button" aria-label="Open menu" onClick={openMenu} className={`${arrow} w-11`}><Menu className="h-5 w-5" /></button>
           <button type="button" aria-label="Back" onClick={() => router.back()} className={arrow}><ChevronLeft className="h-5 w-5" /></button>
           <button type="button" aria-label="Forward" onClick={() => router.forward()} className={arrow}><ChevronRight className="h-5 w-5" /></button>
@@ -129,7 +129,7 @@ export function AdminSidebar({ groups, tabs, user, logout, today }: Props) {
       {/* computer */}
       <aside className={`sticky top-3 hidden h-[calc(100dvh-24px)] shrink-0 transition-[width] duration-200 lg:block print:!hidden ${rail ? "w-[76px]" : "w-60"}`}>
         {panel("desk")}
-        <button type="button" onClick={() => fold(!rail)} aria-label={rail ? "Open the sidebar" : "Fold the sidebar"} className="absolute -right-3.5 top-6 z-10 grid h-7 w-7 place-items-center rounded-full bg-[#1c1c22] text-white/75 ring-1 ring-white/15 hover:text-white">
+        <button type="button" onClick={() => fold(!rail)} aria-label={rail ? "Open the sidebar" : "Fold the sidebar"} className="absolute -right-3.5 top-6 z-10 grid h-7 w-7 place-items-center rounded-full bg-[#12295f] text-white/75 ring-1 ring-white/15 hover:text-white">
           {rail ? <ChevronRight className="h-4 w-4" /> : <ChevronLeft className="h-4 w-4" />}
         </button>
       </aside>
@@ -137,18 +137,18 @@ export function AdminSidebar({ groups, tabs, user, logout, today }: Props) {
       {open && (
         <div className="fixed inset-0 z-[70] lg:hidden" role="dialog" aria-modal="true" aria-label="Admin menu">
           <button aria-label="Close menu" className="absolute inset-0 bg-black/75" onClick={closeMenu} />
-          <div className="drawer-in absolute bottom-[calc(0.75rem+env(safe-area-inset-bottom))] left-3 top-[calc(0.75rem+env(safe-area-inset-top))] w-[min(17rem,78vw)] rounded-[26px] bg-[#101014]">{panel("sheet")}</div>
+          <div className="drawer-in absolute bottom-[calc(0.75rem+env(safe-area-inset-bottom))] left-3 top-[calc(0.75rem+env(safe-area-inset-top))] w-[min(17rem,78vw)] rounded-[26px] bg-[#08163a]">{panel("sheet")}</div>
         </div>
       )}
 
       {/* the tab bar */}
-      <nav aria-label="Main tabs" className="fixed inset-x-0 bottom-0 z-40 flex border-t border-white/10 bg-[#101014]/95 pb-[max(0.25rem,env(safe-area-inset-bottom))] pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)] backdrop-blur lg:hidden print:hidden">
+      <nav aria-label="Main tabs" className="fixed inset-x-0 bottom-0 z-40 flex border-t border-white/10 bg-[#08163a]/95 pb-[max(0.25rem,env(safe-area-inset-bottom))] pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)] backdrop-blur lg:hidden print:hidden">
         {tabs.map((t) => {
           const Icon = ICONS[t.icon];
           const on = active(t.href);
           return (
-            <Link key={t.href} href={t.href} aria-current={on ? "page" : undefined} className={`relative flex min-h-14 flex-1 flex-col items-center justify-center gap-1 text-[11px] font-medium ${on ? "text-[#ff5a62]" : "text-white/55"}`}>
-              {on && <span aria-hidden className="absolute inset-x-6 top-0 h-0.5 rounded-full bg-sr-red" />}
+            <Link key={t.href} href={t.href} aria-current={on ? "page" : undefined} className={`relative flex min-h-14 flex-1 flex-col items-center justify-center gap-1 text-[11px] font-medium ${on ? "text-ac-yellow" : "text-white/55"}`}>
+              {on && <span aria-hidden className="absolute inset-x-6 top-0 h-0.5 rounded-full bg-ac-yellow" />}
               <span className="relative"><Icon className="h-5 w-5" aria-hidden />{!!t.badge && <span className="absolute -right-2.5 -top-1.5 grid h-4 min-w-4 place-items-center rounded-full bg-sr-red px-1 text-[10px] font-bold text-white">{t.badge > 99 ? "99+" : t.badge}</span>}</span>
               {t.label}
             </Link>

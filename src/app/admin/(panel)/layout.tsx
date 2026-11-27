@@ -5,7 +5,7 @@ import { logout } from "../actions-auth";
 import { AdminSidebar, type NavGroup, type NavItem } from "../AdminSidebar";
 
 export const metadata: Metadata = { title: "Admin", robots: { index: false, follow: false } };
-export const viewport: Viewport = { themeColor: "#09090c", viewportFit: "cover" };
+export const viewport: Viewport = { themeColor: "#050d22", viewportFit: "cover" };
 export const dynamic = "force-dynamic";
 
 export default async function PanelLayout({ children }: { children: React.ReactNode }) {

@@ -29,7 +29,7 @@ export function OrderMonitor({ rows, initial, open: first }: { rows: MonitorRow[
       <div className="mb-4 grid grid-cols-3 gap-2 sm:grid-cols-4 sm:gap-3 2xl:grid-cols-7">
         {FILTERS.map(([k, label]) => (
           <button key={k} type="button" aria-pressed={filter === k} onClick={() => setFilter(filter === k ? "all" : k)}
-            className={`rounded-2xl p-3 text-left ring-1 sm:p-4 transition-colors ${filter === k ? "bg-white/[0.1] ring-white/35" : "bg-white/[0.035] ring-white/10 hover:bg-white/[0.06]"}`}>
+            className={`rounded-2xl p-3 text-left ring-1 sm:p-4 transition-colors ${filter === k ? "bg-[#12295f] ring-ac-yellow/70" : "bg-[#0d2054]/55 ring-[#8fb0ff]/[0.16] hover:bg-[#12295f]/70"}`}>
             <span className="flex items-center justify-between">
               <span className="text-2xl font-semibold tabular-nums leading-none sm:text-3xl">{counts[k] ?? 0}</span>
               <span aria-hidden className="h-2.5 w-2.5 rounded-full" style={{ background: BUCKET_COLOR[k] }} />
@@ -50,7 +50,7 @@ export function OrderMonitor({ rows, initial, open: first }: { rows: MonitorRow[
         {shown.map((r) => {
           const on = open === r.id;
           return (
-            <li key={r.id} className="overflow-hidden rounded-2xl bg-white/[0.035] ring-1 ring-white/10">
+            <li key={r.id} className="overflow-hidden rounded-2xl bg-[#0d2054]/55 ring-1 ring-[#8fb0ff]/[0.16]">
               <button type="button" aria-expanded={on} onClick={() => setOpen(on ? null : r.id)} className="grid w-full grid-cols-[1fr_auto] items-center gap-x-4 gap-y-3 p-4 text-left hover:bg-white/[0.04] sm:px-5">
                 <span className="min-w-0">
                   <span className="flex flex-wrap items-center gap-x-2.5 gap-y-1">

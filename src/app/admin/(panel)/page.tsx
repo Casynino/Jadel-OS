@@ -22,13 +22,14 @@ const PRODUCTS = ["running-red", "hoodie-white", "jersey-black-custom", "backpac
 function Hero({ name, text }: { name: string; text: string }) {
   const h = harareHour();
   return (
-    <section className="relative isolate flex min-h-32 items-center overflow-hidden rounded-2xl bg-gradient-to-r from-[#141116] via-[#3a1014] to-[#141019] px-5 py-6 ring-1 ring-white/10 sm:min-h-36 sm:px-8">
+    <section className="relative isolate flex min-h-32 items-center overflow-hidden rounded-2xl bg-gradient-to-r from-[#0a1d45] via-[#1e4fd8]/70 to-[#d52b32]/55 px-5 py-6 ring-1 ring-white/10 sm:min-h-36 sm:px-8">
       <div aria-hidden className="absolute inset-y-0 right-3 -z-10 hidden items-center gap-3 md:flex">
         {PRODUCTS.map((p, i) => <span key={p} className="relative block h-24 w-24 xl:h-28 xl:w-28" style={{ transform: `rotate(${i % 2 ? 6 : -6}deg)` }}><Image src={`/images/cutout/${p}.webp`} alt="" fill sizes="112px" className="object-contain drop-shadow-[0_12px_14px_rgb(0_0_0/0.6)]" /></span>)}
       </div>
       <div>
         <h1 className="text-2xl font-light sm:text-4xl">{h < 12 ? "Good morning" : h < 17 ? "Good afternoon" : "Good evening"}, <span className="font-semibold">{name}</span></h1>
-        <p className="mt-1.5 text-sm text-white/65 sm:text-base">{text}</p>
+        <span aria-hidden className="mt-2.5 block h-[3px] w-10 rounded-full bg-ac-yellow" />
+        <p className="mt-2.5 text-sm text-white/75 sm:text-base">{text}</p>
       </div>
     </section>
   );
@@ -156,7 +157,7 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
       <Section title={RANGES.find(([k]) => k === range)![1]} text="Approved money only" action={<Segments label="Period" items={RANGES} value={range} href={(k) => `/admin?range=${k}`} />}>
         <div className={`${CARD} grid grid-cols-2 gap-px overflow-hidden !bg-white/10 lg:grid-cols-4`}>
           {[["Money received", money(inPeriod.received), `${periodPaid.length} paid order${periodPaid.length === 1 ? "" : "s"}`], ["Average paid order", money(periodPaid.length ? Math.round(periodPaid.reduce((a, o) => a + value(o), 0) / periodPaid.length) : 0), `${units(periodPaid)} items`], ["Expenses", money(inPeriod.expenses), `${money(inPeriod.net)} left`], ["Orders placed", String(periodOrders.length), `${periodOrders.filter((o) => o.status === "CANCELLED").length} cancelled`]].map(([l, v, n]) => (
-            <div key={l} className="bg-[#101014] p-4 sm:p-5"><p className="text-[13px] text-white/55">{l}</p><p className="mt-1.5 text-xl font-semibold tabular-nums sm:text-2xl">{v}</p><p className="mt-1 text-xs text-white/40">{n}</p></div>
+            <div key={l} className="bg-[#0a1a40] p-4 sm:p-5"><p className="text-[13px] text-white/55">{l}</p><p className="mt-1.5 text-xl font-semibold tabular-nums sm:text-2xl">{v}</p><p className="mt-1 text-xs text-white/40">{n}</p></div>
           ))}
         </div>
       </Section>

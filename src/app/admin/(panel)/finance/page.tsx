@@ -66,7 +66,7 @@ export default async function Finance({ searchParams }: { searchParams: Promise<
       <PageHeader title="Finance" text="Built only from approved payments, refunds and the expenses you enter."
         action={<div className="flex flex-wrap gap-2">
           <a href="/admin/finance/export" className="inline-flex min-h-11 items-center gap-2 rounded-xl px-4 text-sm font-semibold ring-1 ring-white/15 hover:bg-white/10"><Download className="h-4 w-4" aria-hidden />Export</a>
-          <Link href="/admin/finance?tab=expenses" className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-sr-red px-4 text-sm font-semibold text-white"><ArrowUpRight className="h-4 w-4" aria-hidden />Add expense</Link>
+          <Link href="/admin/finance?tab=expenses" className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-ac-yellow px-4 text-sm font-semibold text-ac-deep"><ArrowUpRight className="h-4 w-4" aria-hidden />Add expense</Link>
         </div>} />
       <Flash sp={sp} />
       <div className="mb-4 flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
@@ -79,7 +79,7 @@ export default async function Finance({ searchParams }: { searchParams: Promise<
         <>
           <div className={`${CARD} grid grid-cols-2 gap-px overflow-hidden !bg-white/10 xl:grid-cols-4`}>
             {[["Sales received", money(t.sales), "approved payments", "text-white"], ["Refunds", `− ${money(t.refunds)}`, "returned to customers", "text-rose-300"], ["Expenses", `− ${money(t.expenses)}`, "entered by staff", "text-amber-300"], ["What is left", money(t.net), rangeName.toLowerCase(), t.net < 0 ? "text-rose-300" : "text-emerald-300"]].map(([l, v, n, c]) => (
-              <div key={l} className="min-w-0 bg-[#101014] p-4 sm:p-5"><p className="text-[13px] text-white/55">{l}</p><p className={`mt-2 break-words text-xl font-semibold tabular-nums sm:text-3xl ${c}`}>{v}</p><p className="mt-1 text-xs text-white/40">{n}</p></div>
+              <div key={l} className="min-w-0 bg-[#0a1a40] p-4 sm:p-5"><p className="text-[13px] text-white/55">{l}</p><p className={`mt-2 break-words text-xl font-semibold tabular-nums sm:text-3xl ${c}`}>{v}</p><p className="mt-1 text-xs text-white/40">{n}</p></div>
             ))}
           </div>
           <div className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-4">

@@ -180,9 +180,9 @@ body:has(.admin) { background: #070a14; }
 .quick-in { animation: quick-in 0.28s cubic-bezier(0.22, 1, 0.36, 1) both; }
 @media (prefers-reduced-motion: reduce) { .rail-item, .rail-drop, .rail-tag, .quick-in { animation: none; } }
 
-/* ---- Admin: near-black with a warm red light, like Nino's ZELab; phone inputs never zoom the page ---- */
-.admin .admin-sky { background: radial-gradient(70rem 34rem at 18% -8%, rgb(150 26 32 / .30), transparent 62%), radial-gradient(34rem 34rem at -6% 104%, rgb(150 26 32 / .26), transparent 65%), radial-gradient(50rem 30rem at 106% 40%, rgb(60 50 120 / .14), transparent 65%), #09090c; }
-body:has(.admin) { background: #09090c; }
+/* ---- Admin: JADEL's own colours (navy ground, blue and red light from the crest, yellow marks); phone inputs never zoom the page ---- */
+.admin .admin-sky { background: radial-gradient(70rem 36rem at 16% -8%, rgb(30 79 216 / .34), transparent 62%), radial-gradient(34rem 34rem at -6% 104%, rgb(213 43 50 / .24), transparent 65%), radial-gradient(46rem 30rem at 108% 38%, rgb(246 194 27 / .07), transparent 65%), #050d22; }
+body:has(.admin) { background: #050d22; }
 @media (max-width: 1023px) { .admin input:not([type=checkbox]):not([type=radio]), .admin select, .admin textarea { font-size: 16px; } }
 @keyframes drawer-in { from { opacity: 0; transform: translateX(-24px); } to { opacity: 1; transform: none; } }
 .drawer-in { animation: drawer-in .2s ease-out both; }

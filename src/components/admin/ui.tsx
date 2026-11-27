@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { ArrowDownRight, ArrowRight, ArrowUpRight, type LucideIcon } from "lucide-react";
 
-export const CARD = "rounded-2xl bg-white/[0.035] ring-1 ring-white/10";
+export const CARD = "rounded-2xl bg-[#0d2054]/55 ring-1 ring-[#8fb0ff]/[0.16]";
 
 export function Panel({ title, text, href, link, children, className = "" }: { title: string; text?: string; href?: string; link?: string; children: React.ReactNode; className?: string }) {
   return (
@@ -66,7 +66,7 @@ export function Segments({ items, value, href, label }: { items: readonly (reado
 }
 
 export function More({ href, children }: { href: string; children: React.ReactNode }) {
-  return <Link href={href} className="inline-flex items-center gap-1 text-[13px] font-semibold text-[#ff8a8f] hover:text-white">{children} <ArrowRight className="h-3.5 w-3.5" aria-hidden /></Link>;
+  return <Link href={href} className="inline-flex items-center gap-1 text-[13px] font-semibold text-ac-yellow hover:text-white">{children} <ArrowRight className="h-3.5 w-3.5" aria-hidden /></Link>;
 }
 
 export function Empty({ children }: { children: React.ReactNode }) {
