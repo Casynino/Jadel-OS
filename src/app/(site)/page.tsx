@@ -33,10 +33,11 @@ export default async function HomePage() {
       <section className="relative -mt-16 flex min-h-[100svh] flex-col text-white">
         <div aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-r from-black/55 via-black/15 to-transparent" />
         <div className="container-x relative flex flex-1 flex-col justify-center pb-28 pt-28 max-sm:justify-start max-sm:pt-32">
-          {/* Only the two lines: they type themselves once, large, and stay. */}
-          <TypeWords className="poster text-[clamp(3.4rem,20vw,5.8rem)] leading-[0.9] sm:text-[6.5rem] xl:text-[9rem]"
-            phrases={[["Small feet.", "Big dreams."]]} />
-          <p className="rise rise-3 mt-6 max-w-[26rem] text-lg leading-relaxed text-white/85 sm:text-xl">
+          {/* Only the four words, one under the other: they type themselves once, large, and stay. */}
+          <TypeWords accentFrom={2} className="poster text-[clamp(4.6rem,27vw,7rem)] leading-[0.86] sm:text-[7.5rem] xl:text-[9.5rem]"
+            phrases={[["Small", "feet.", "Big", "dreams."]]} />
+          <p className="rise rise-3 mt-5 flex max-w-[17rem] gap-3 text-sm leading-snug text-white/75 sm:mt-6 sm:max-w-[20rem] sm:text-base">
+            <span aria-hidden className="mt-2 h-0.5 w-5 shrink-0 bg-ac-yellow" />
             Zimbabwe’s young footballers, coached to take on the world.
           </p>
         </div>
