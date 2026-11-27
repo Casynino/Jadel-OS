@@ -34,14 +34,9 @@ export default async function LoginPage() {
           <Link href="/" className="inline-flex items-center gap-1.5 text-sm text-white/80 transition-colors hover:text-white"><ArrowLeft className="h-4 w-4" aria-hidden />Back to website</Link>
         </header>
 
-        <main className="flex flex-1 items-end justify-center px-5 pb-4 sm:px-10">
+        <main className="flex flex-1 items-end justify-center px-5 pb-7 sm:px-10">
           <LoginGate />
         </main>
-
-        <p className="flex items-center justify-center gap-1.5 px-5 pb-5 text-xs text-white/60">
-          <span>Matchday at JADEL</span><span className="text-white/35">by</span>
-          <span className="font-semibold text-white/85">Nino</span>
-        </p>
       </div>
     </div>
   );

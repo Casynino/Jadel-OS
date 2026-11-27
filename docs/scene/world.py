@@ -494,14 +494,16 @@ def paint_lights(canvas, cam, lights):
         if any(pt[2] <= 1 for pt in pr): continue
         pts = [pt[:2] for pt in pr]
         xs = [pt[0] for pt in pts]; ys = [pt[1] for pt in pts]
-        pad = int(40 * r3d.SS)
+        # room for the whole blur on every side, or the pool ends in a visible square at larger sizes
+        blur = max(6, int(min(max(xs) - min(xs), max(ys) - min(ys)) // 4))
+        pad = max(int(40 * r3d.SS), blur * 3)
         x0, y0 = max(int(min(xs)) - pad, 0), max(int(min(ys)) - pad, 0)
         x1, y1 = min(int(max(xs)) + pad, canvas.width), min(int(max(ys)) + pad, canvas.height)
         if x1 - x0 < 2 or y1 - y0 < 2: continue
         w, h = x1 - x0, y1 - y0
         m = Image.new("L", (w, h), 0)
         ImageDraw.Draw(m).polygon([(x - x0, y - y0) for x, y in pts], fill=int(255 * alpha))
-        m = m.filter(ImageFilter.GaussianBlur(max(6, min(w, h) // 5)))
+        m = m.filter(ImageFilter.GaussianBlur(blur))
         glow = Image.new("RGBA", (w, h), colour + (0,)); glow.putalpha(m)
         canvas.alpha_composite(glow, (x0, y0))
 

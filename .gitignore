@@ -44,3 +44,6 @@ next-env.d.ts
 /PHOTOS AND LOGOS */
 /public/uploads/
 !.env.example
+
+# rendered social videos (rebuild with docs/scene/reel.py)
+/marketing/
