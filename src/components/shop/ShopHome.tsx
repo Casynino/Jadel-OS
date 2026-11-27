@@ -106,7 +106,18 @@ export async function ShopHome() {
 
         <section className="pt-8 sm:pt-16">
           <Head title="Collections" />
-          <div className="grid grid-cols-2 gap-2.5 sm:gap-4 lg:grid-cols-4">
+          {/* Phone: one row to swipe, the same size as the sports above, so the page stays short. */}
+          <div className="sm:hidden">
+            <Rail label="Collections">
+              <Tile href="/shop/football-boots" img="/images/stock/col-boots.jpg" alt="Match ball and boots on the grass" title="Boots & balls" className="aspect-[4/5] w-[38%]" />
+              <Tile href="/shop/tracksuits-and-training-wear" img="/images/stock/col-lifestyle.jpg" alt="Model in a black tracksuit" title="Training wear" className="aspect-[4/5] w-[38%]" />
+              <Tile href="/shop/sports-shoes-and-sneakers" img="/images/stock/sneakers-white-orange.jpg" alt="White and orange sneaker" title="Sneakers" className="aspect-[4/5] w-[38%]" />
+              <Tile href="/shop/jerseys-and-team-kits" img="/images/shop/poster-clearance-jerseys.jpg" alt="Club replica jerseys clearance" title="Club jerseys" badge={top && top.category === "JERSEYS_KITS" ? `${maxOff}% off` : null} className="aspect-[4/5] w-[38%]" />
+              <Tile href="/shop/sports-accessories" img="/images/stock/duffel-green.jpg" alt="Green sports duffel bag" title="Bags & accessories" className="aspect-[4/5] w-[38%]" />
+              <Tile href={FOOTBALL} img="/images/stock/col-kids.jpg" alt="Children playing football in club shirts" title="Kids football" className="aspect-[4/5] w-[38%]" />
+            </Rail>
+          </div>
+          <div className="grid grid-cols-2 gap-4 max-sm:hidden lg:grid-cols-4">
             <Tile href="/shop/football-boots" img="/images/stock/col-boots.jpg" alt="Match ball and boots on the grass" title="Boots & balls" className="col-span-2 aspect-[16/9] md:aspect-[16/10] lg:aspect-auto" />
             <Tile href="/shop/tracksuits-and-training-wear" img="/images/stock/col-lifestyle.jpg" alt="Model in a black tracksuit" title="Training wear" className="aspect-square sm:aspect-[4/5]" />
             <Tile href="/shop/sports-shoes-and-sneakers" img="/images/stock/sneakers-white-orange.jpg" alt="White and orange sneaker" title="Sneakers" className="aspect-square sm:aspect-[4/5]" />
@@ -121,25 +132,30 @@ export async function ShopHome() {
       <section className="relative isolate mt-8 overflow-hidden sm:mt-16 bg-[#0b1220] text-white">
         <Image src="/images/stock/hero-striker.jpg" alt="Footballer striking the ball on a training pitch" fill sizes="100vw" className="-z-10 object-cover object-[50%_40%]" />
         <div className="absolute inset-0 -z-10 bg-gradient-to-r from-black/85 via-black/50 to-transparent" />
-        <div className="container-x py-9 sm:py-24">
+        <div className="container-x py-8 sm:py-24">
           <p className="text-sm font-semibold text-ac-yellow">Clubs, schools and academies</p>
           <h2 className="ac-display ac-heavy mt-2 max-w-2xl text-[2rem] leading-[0.92] sm:text-7xl">Your team. Your colours.</h2>
           <p className="mt-3 max-w-md text-sm text-white/85 sm:mt-4 sm:text-base">Custom kits with names, numbers and your badge, with bulk prices for whole squads.</p>
-          <div className="mt-7 flex flex-wrap gap-3">
+          <div className="mt-5 flex flex-wrap gap-3 sm:mt-7">
             <Link href="/showroom/custom-team-kits#request" className="btn btn-light">Request a team kit</Link>
-            <Link href="/showroom/bulk-orders" className="btn btn-ghost-light">Bulk orders</Link>
+            <Link href="/showroom/bulk-orders" className="btn btn-ghost-light max-sm:hidden">Bulk orders</Link>
           </div>
         </div>
       </section>
 
-      <div className="container-x pb-20">
+      <div className="container-x pb-10 sm:pb-20">
         <section className="pt-8 sm:pt-16">
           <Head title="New in" href="/shop/all?sort=newest" link="See all" />
-          <div className="grid grid-cols-2 gap-x-2.5 gap-y-3 max-sm:[&>*:nth-child(n+5)]:hidden sm:gap-x-5 sm:gap-y-6 md:grid-cols-4">{newest.map((p) => <ProductCard key={p.id} p={p} />)}</div>
-          <div className="mt-5 text-center sm:mt-10"><Link href="/shop/all" className="btn btn-light">Shop all {counts} products</Link></div>
+          <div className="sm:hidden">
+            <Rail label="New in">
+              {newest.map((p) => <div key={p.id} role="listitem" className="w-[44%] shrink-0 snap-start"><ProductCard p={p} size="sm" /></div>)}
+            </Rail>
+          </div>
+          <div className="grid grid-cols-2 gap-x-5 gap-y-6 max-sm:hidden md:grid-cols-4">{newest.map((p) => <ProductCard key={p.id} p={p} />)}</div>
+          <div className="mt-5 text-center sm:mt-10"><Link href="/shop/all" className="btn btn-light max-sm:w-full">Shop all {counts} products</Link></div>
         </section>
 
-        <section className="mt-8 grid overflow-hidden sm:mt-16 rounded-2xl bg-white/[0.04] ring-1 ring-white/10 md:grid-cols-2">
+        <section className="mt-8 grid overflow-hidden max-sm:hidden sm:mt-16 rounded-2xl bg-white/[0.04] ring-1 ring-white/10 md:grid-cols-2">
           <div className="relative min-h-40 sm:min-h-64">
             <Image src="/images/shop/storefront.jpg" alt="The JADEL FA Sports shop in Emerald Hill, Harare" fill sizes="(min-width:768px) 50vw, 100vw" className="object-cover object-[50%_72%]" />
           </div>
