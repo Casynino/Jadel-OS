@@ -119,6 +119,63 @@ float netGrid(vec2 q, float px){
   return mix(fine, 0.16, clamp(px / 0.05, 0.0, 1.0));
 }
 
+
+// ---- the players: twelve youngsters training, each a small figure that always faces the camera
+const int NP = 12;
+float sdCap(vec2 p, vec2 a, vec2 b, float r){ vec2 pa = p - a, ba = b - a; float h = clamp(dot(pa, ba) / dot(ba, ba), 0.0, 1.0); return length(pa - ba * h) - r; }
+
+// where player i is now: a home spot down the pitch, jogging a slow loop around it
+vec4 playerAt(float i){
+  float h1 = hash(vec2(i, 1.3)), h2 = hash(vec2(i, 7.7)), h3 = hash(vec2(i, 3.1));
+  float side = i < 1.5 ? 1.0 : (mod(i, 2.0) < 1.0 ? -1.0 : 1.0);   // the two nearest keep clear of the headline
+  // the first few stand close to the run of the camera, the rest spread wider and further away
+  float bx = side * (2.7 + h1 * (1.4 + i * 1.5));
+  float bz = 32.0 + i * 5.2 + h2 * 3.0;
+  float ph = h3 * 6.283, w = 0.45 + 0.35 * h1;
+  float a = uT * w + ph;
+  float rx = min(0.7 + 0.16 * i, 2.4), rz = min(0.9 + 0.22 * i, 3.2);
+  return vec4(bx + cos(a) * rx, bz + sin(a * 0.8) * rz, -sin(a), h3);   // x, z, heading sign, seed
+}
+
+// the figure, in its own upright plane: q.x across, q.y up, both in metres
+vec4 figure(vec2 q, float phase, float team, float seed, float px){
+  float sw = sin(phase), sw2 = -sw;
+  vec2 hipL = vec2(-0.05, 0.64), hipR = vec2(0.05, 0.64);
+  float aL = 0.65 * sw, aR = 0.65 * sw2;
+  vec2 kneeL = hipL + 0.30 * vec2(sin(aL), -cos(aL)), kneeR = hipR + 0.30 * vec2(sin(aR), -cos(aR));
+  float bL = aL - 0.9 * max(-sw, 0.0) - 0.15, bR = aR - 0.9 * max(-sw2, 0.0) - 0.15;
+  vec2 footL = kneeL + 0.31 * vec2(sin(bL), -cos(bL)), footR = kneeR + 0.31 * vec2(sin(bR), -cos(bR));
+  float thigh = min(sdCap(q, hipL, kneeL, 0.058), sdCap(q, hipR, kneeR, 0.058));
+  float shin = min(sdCap(q, kneeL, footL, 0.046), sdCap(q, kneeR, footR, 0.046));
+  float boot = min(sdCap(q, footL, footL + vec2(0.09, 0.0), 0.04), sdCap(q, footR, footR + vec2(0.09, 0.0), 0.04));
+  float shorts = sdCap(q, vec2(-0.05, 0.66), vec2(0.06, 0.66), 0.115);
+  float torso = sdCap(q, vec2(0.0, 0.80), vec2(0.035, 1.10), 0.135);
+  vec2 sh = vec2(0.03, 1.14);
+  float cL = -0.9 * sw, cR = -0.9 * sw2;
+  vec2 elL = sh + 0.19 * vec2(sin(cL), -cos(cL)), elR = sh + 0.19 * vec2(sin(cR), -cos(cR));
+  vec2 haL = elL + 0.19 * vec2(sin(cL + 1.0), -cos(cL + 1.0)), haR = elR + 0.19 * vec2(sin(cR + 1.0), -cos(cR + 1.0));
+  float sleeve = min(sdCap(q, sh, elL, 0.045), sdCap(q, sh, elR, 0.045));
+  float fore = min(sdCap(q, elL, haL, 0.036), sdCap(q, elR, haR, 0.036));
+  float head = length(q - vec2(0.05, 1.37)) - 0.105;
+
+  vec3 skin = mix(vec3(0.20, 0.11, 0.06), vec3(0.34, 0.20, 0.11), fract(seed * 7.3));
+  vec3 kit = team < 0.5 ? vec3(0.03, 0.10, 0.52) : vec3(0.78, 0.60, 0.03);          // JADEL blue, or a yellow bib
+  vec3 trim = team < 0.5 ? vec3(0.70, 0.72, 0.76) : vec3(0.03, 0.10, 0.52);
+  vec3 c = vec3(0.0); float d = 1e3;
+  if (thigh < d) { d = thigh; c = skin; }
+  if (shin < d) { d = shin; c = vec3(0.68, 0.70, 0.74); }                           // socks
+  if (boot < d) { d = boot; c = vec3(0.02, 0.02, 0.03); }
+  if (fore < d) { d = fore; c = skin; }
+  if (sleeve < d) { d = sleeve; c = kit; }
+  if (shorts < d + 0.02) { d = min(d, shorts); c = team < 0.5 ? vec3(0.03, 0.08, 0.40) : vec3(0.03, 0.08, 0.40); }
+  if (torso < d + 0.02) { d = min(d, torso); c = mix(kit, trim, smoothstep(0.012, 0.0, abs(q.x - 0.02 - (q.y - 0.95) * 0.1) - 0.0) * 0.0 + step(1.19, q.y) * 0.8); }
+  if (head < d + 0.01) { d = min(d, head); c = q.y > 1.40 + (q.x - 0.05) * 0.25 ? vec3(0.015, 0.012, 0.012) : skin; }
+  float a = smoothstep(px, -px, d);
+  // floodlit from above and behind: brighter shoulders, darker legs
+  c *= 0.62 + 0.55 * smoothstep(0.2, 1.4, q.y);
+  return vec4(c, a);
+}
+
 void main(){
   vec2 p = (gl_FragCoord.xy - 0.5 * uRes) / uRes.y;
   float asp = uRes.x / uRes.y;
@@ -221,6 +278,19 @@ void main(){
       // four floodlights, each casting its own shadow of the ball
       float i0 = flood(P, L0), i1 = flood(P, L1), i2 = flood(P, L2), i3 = flood(P, L3);
       float s0 = ballShade(P, L0), s1 = ballShade(P, L1), s2 = ballShade(P, L2), s3 = ballShade(P, L3);
+      // and of every player near this patch of grass: four long shadows each, one per floodlight
+      for (int k = 0; k < NP; k++) {
+        vec4 pl = playerAt(float(k));
+        vec2 dv = P.xz - pl.xy;
+        if (dot(dv, dv) < 14.0) {
+          vec2 q0 = normalize(pl.xy - L0.xz), q1 = normalize(pl.xy - L1.xz), q2 = normalize(pl.xy - L2.xz), q3 = normalize(pl.xy - L3.xz);
+          float len = 3.0;
+          s0 *= 1.0 - 0.85 * smoothstep(0.20, 0.06, sdCap(dv, vec2(0.0), q0 * len, 0.03)) ;
+          s1 *= 1.0 - 0.85 * smoothstep(0.20, 0.06, sdCap(dv, vec2(0.0), q1 * len, 0.03));
+          s2 *= 1.0 - 0.85 * smoothstep(0.20, 0.06, sdCap(dv, vec2(0.0), q2 * len, 0.03));
+          s3 *= 1.0 - 0.85 * smoothstep(0.20, 0.06, sdCap(dv, vec2(0.0), q3 * len, 0.03));
+        }
+      }
       float light = i0 * s0 + i1 * s1 + i2 * s2 + i3 * s3;
       float ao = 1.0 - 0.6 * exp(-pow(length(P.xz - uBall.xz) / (RB * 1.25), 2.0)) * smoothstep(0.5, 0.0, uBall.y - RB);
       vec3 lit = alb * (FLOOD * light * 2.4 * ao + vec3(0.05, 0.07, 0.11));
@@ -237,6 +307,34 @@ void main(){
   // ---- haze: distance fades into the floodlit air
   float fog = 1.0 - exp(-min(tHit, 400.0) * 0.0052);
   col = mix(col, vec3(0.060, 0.085, 0.140), fog * step(tHit, 9e4));
+
+  // ---- the players
+  float tPl = 1e5; vec4 plc = vec4(0.0);
+  for (int k = 0; k < NP; k++) {
+    float fi = float(k);
+    vec4 pl = playerAt(fi);
+    vec3 Pp = vec3(pl.x, 0.0, pl.y);
+    vec3 toC = vec3(C.x - Pp.x, 0.0, C.z - Pp.z);
+    float dist = length(toC);
+    if (dist < 2.2) continue;
+    vec3 nrm = toC / dist;
+    float den = dot(rd, nrm);
+    if (abs(den) < 1e-4) continue;
+    float tp = dot(Pp - C, nrm) / den;
+    if (tp < 0.5 || tp > tPl || tp > tHit) continue;
+    vec3 H = C + rd * tp;
+    float sc = 0.86 + 0.22 * hash(vec2(fi, 9.4));                 // some taller, some smaller
+    vec2 q = vec2(dot(H - Pp, vec3(nrm.z, 0.0, -nrm.x)), H.y) / sc;
+    if (abs(q.x) > 0.75 || q.y < -0.05 || q.y > 1.6) continue;
+    q.x *= pl.z >= 0.0 ? 1.0 : -1.0;
+    vec4 f = figure(q, uT * 7.0 + fi * 1.7, mod(floor(fi / 2.0), 2.0), pl.w, tp * pxAng / sc * 1.2);
+    if (f.a > 0.01) { tPl = tp; plc = f; }
+  }
+  if (plc.a > 0.0) {
+    vec3 pc = plc.rgb * FLOOD * 2.3;
+    pc = mix(pc, vec3(0.060, 0.085, 0.140), 1.0 - exp(-tPl * 0.0052));
+    col = mix(col, pc, plc.a);
+  }
 
   // ---- the ball
   vec3 oc = C - uBall;
@@ -278,7 +376,7 @@ void main(){
     bCol *= mix(0.55, 1.0, smoothstep(-1.0, 0.1, n.y + (uBall.y - RB) * 4.0));              // contact shadow under it
   }
   bool inGoal = uBall.z > 105.0;
-  if (!inGoal && tBall < tHit) col = mix(col, bCol, bCov);
+  if (!inGoal && tBall < tHit && tBall < tPl + 0.3) col = mix(col, bCol, bCov);
 
   // ---- the goal: net behind, then the frame
   float gz = 105.0;

@@ -35,9 +35,9 @@ export default async function HomePage() {
       <section className="relative -mt-16 flex min-h-[100svh] flex-col text-white">
         <div aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-r from-black/55 via-black/15 to-transparent" />
         <div className="container-x relative flex flex-1 flex-col justify-center pb-28 pt-28 max-sm:justify-start max-sm:pt-32">
-          <h1 className="poster text-[min(4.2rem,15.5vw)] sm:text-[5.5rem] xl:text-[7.5rem]">
-            <span className="rise block">The road to 2034</span>
-            <span className="rise rise-1 block text-ac-yellow">starts here.</span>
+          <h1 className="poster text-[min(5rem,19vw)] sm:text-[6.5rem] xl:text-[9rem]">
+            <span className="rise block">Small feet.</span>
+            <span className="rise rise-1 block text-ac-yellow">Big dreams.</span>
           </h1>
           <p className="rise rise-2 mt-5 flex flex-wrap items-center gap-x-3 gap-y-1">
             <span className="poster flex items-center gap-2.5 text-[1.5rem] sm:text-[1.9rem]">Beijing <ArrowRight aria-hidden className="size-[0.8em] text-ac-yellow" strokeWidth={3.2} /> Zimbabwe</span>
@@ -45,7 +45,7 @@ export default async function HomePage() {
             <span className="text-xs font-semibold uppercase tracking-[0.2em] text-white/80">Since 2017</span>
           </p>
           <p className="rise rise-3 mt-4 max-w-[24rem] text-[15px] leading-relaxed text-white/85 max-sm:hidden">
-            Youth football for boys and girls, and the sports shop that kits them out.
+            Zimbabwe’s young footballers, coached to take on the world.
           </p>
         </div>
         <p aria-hidden className="rise rise-4 absolute inset-x-0 bottom-24 flex flex-col items-center gap-1 text-xs font-semibold uppercase tracking-[0.22em] text-white/70 md:bottom-8">

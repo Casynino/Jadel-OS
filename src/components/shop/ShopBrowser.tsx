@@ -5,7 +5,7 @@ import { CATEGORIES } from "@/lib/content";
 import { findProducts, parseFilters, shopFacets } from "@/lib/shop";
 
 import { CategoryTile, ProductCard } from "./ShopCards";
-import { FilterPanel, FilterSheet, SortSelect } from "./FilterForm";
+import { FilterBar } from "./FilterForm";
 
 type SP = Record<string, string | string[] | undefined>;
 
@@ -15,10 +15,6 @@ export async function ShopBrowser({ sp, category, title, intro }: { sp: SP; cate
   const cat = category ? CATEGORIES.find((c) => c.key === category) : undefined;
   const basePath = cat ? `/shop/${cat.slug}` : "/shop/all";
   const current = { c: category ? [] : CATEGORIES.filter((c) => f.cats.includes(c.key)).map((c) => c.slug), size: f.size, min: f.min, max: f.max, stock: f.inStock, sort: f.sort, q: f.q, sale: f.sale };
-  const query = new URLSearchParams(Object.entries(sp).flatMap(([k, v]) => (v == null ? [] : (Array.isArray(v) ? v : [v]).map((x) => [k, x])))).toString();
-  const options = CATEGORIES.map((c) => ({ slug: c.slug, name: c.name, group: c.group, count: facets.counts.get(c.key) ?? 0 }));
-  const active = current.c.length + (f.size ? 1 : 0) + (f.min != null || f.max != null ? 1 : 0) + (f.inStock ? 1 : 0) + (f.sale ? 1 : 0);
-  const filterProps = { basePath, categories: options, sizes: facets.sizes, current, fixedCategory: !!category };
   return (
     <div className="container-x pb-16 pt-8">
       <div>
@@ -52,25 +48,12 @@ export async function ShopBrowser({ sp, category, title, intro }: { sp: SP; cate
         </ul>
       </nav>
 
-      <div className="mt-8 grid gap-8 lg:grid-cols-[240px_1fr]">
-        <aside className="hidden lg:block">
-          <div className="sticky top-24 max-h-[calc(100dvh-7rem)] overflow-y-auto rounded-2xl bg-white/[0.04] p-5 ring-1 ring-white/10 backdrop-blur-md [scrollbar-width:thin]">
-            <div className="mb-5 flex items-center justify-between"><p className="font-semibold">Filters</p>{active > 0 && <Link href={basePath} className="text-sm text-white/60 hover:text-white">Clear</Link>}</div>
-            <FilterPanel {...filterProps} />
-          </div>
-        </aside>
+      <div className="mt-5"><FilterBar basePath={basePath} sizes={facets.sizes} count={products.length} current={current} /></div>
 
+      <div className="mt-8">
         <section aria-label="Products" className="min-w-0">
-          <div className="mb-5 flex items-center justify-between gap-3">
-            <p className="text-sm text-white/65"><span className="font-semibold tabular-nums text-white">{products.length}</span> product{products.length === 1 ? "" : "s"}</p>
-            <div className="flex items-center gap-2">
-              <FilterSheet {...filterProps} active={active} />
-              <SortSelect basePath={basePath} query={query} sort={f.sort} />
-            </div>
-          </div>
-
           {products.length > 0 ? (
-            <div className="grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-5 md:grid-cols-3 xl:grid-cols-4">
+            <div className="grid grid-cols-2 gap-x-3 gap-y-6 sm:gap-x-5 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
               {products.map((p) => <ProductCard key={p.id} p={p} />)}
             </div>
           ) : facets.total === 0 ? (
@@ -80,7 +63,7 @@ export async function ShopBrowser({ sp, category, title, intro }: { sp: SP; cate
                 <p className="mt-1 text-sm text-white/65">Browse by category, or tell us what you need and we’ll check the shop for you.</p>
                 <Link href="/contact" className="btn btn-shop btn-sm mt-4">Ask the shop <ArrowRight className="h-4 w-4" aria-hidden /></Link>
               </div>
-              <div className="mt-5 grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-4">
+              <div className="mt-5 grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4">
                 {CATEGORIES.map((c) => <CategoryTile key={c.key} c={c} />)}
               </div>
             </div>
