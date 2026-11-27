@@ -17,20 +17,23 @@ export default async function PanelLayout({ children }: { children: React.ReactN
 
   const home: NavItem = { href: "/admin", label: "Home", icon: "home" };
   const orders: NavItem = { href: "/admin/orders", label: "Orders", icon: "orders", badge: newOrders };
-  const finance: NavItem = { href: "/admin/finance", label: "Finance", icon: "finance" };
+  const money: NavItem = { href: "/admin/finance", label: "Overview", icon: "finance" };
+  const expenses: NavItem = { href: "/admin/finance?tab=expenses", label: "Expenses", icon: "expenses" };
   const products: NavItem = { href: "/admin/products", label: "Products", icon: "products" };
-  const enquiries: NavItem = { href: "/admin/enquiries", label: "Enquiries", icon: "enquiries", badge: newEnquiries };
-  const gallery: NavItem = { href: "/admin/gallery", label: "Gallery", icon: "gallery" };
+  const messages: NavItem = { href: "/admin/enquiries", label: "Messages", icon: "enquiries", badge: newEnquiries };
+  const photos: NavItem = { href: "/admin/gallery", label: "Photos", icon: "gallery" };
   const news: NavItem = { href: "/admin/news", label: "News", icon: "news" };
 
+  // short, everyday words
   const groups: NavGroup[] = [
     { title: "Main", items: [home] },
-    { title: "Shop", icon: "shop", items: isAdmin ? [orders, finance, products] : [products] },
-    { title: "Academy", icon: "academy", items: [...(isAdmin ? [enquiries] : []), { href: "/admin/achievements", label: "Achievements", icon: "trophies" }, gallery, { href: "/admin/branches", label: "Branches", icon: "branches" }] },
-    { title: "Website", icon: "website", items: [news] },
-    ...(isAdmin ? [{ title: "Settings", icon: "settings" as const, items: [{ href: "/admin/settings", label: "Contacts & social", icon: "settings" as const }, { href: "/admin/users", label: "Staff accounts", icon: "users" as const }] }] : []),
+    { title: "Selling", icon: "selling", items: isAdmin ? [orders, products] : [products] },
+    ...(isAdmin ? [{ title: "Money", icon: "money" as const, items: [money, expenses] }] : []),
+    { title: "Academy", icon: "academy", items: [...(isAdmin ? [messages] : []), { href: "/admin/achievements", label: "Trophies", icon: "trophies" }, { href: "/admin/branches", label: "Branches", icon: "branches" }] },
+    { title: "Website", icon: "website", items: [news, photos, { href: "/", label: "View site", icon: "site" }] },
+    ...(isAdmin ? [{ title: "Settings", icon: "settings" as const, items: [{ href: "/admin/settings", label: "Contacts", icon: "settings" as const }, { href: "/admin/users", label: "Staff", icon: "users" as const }] }] : []),
   ];
-  const tabs = isAdmin ? [home, orders, finance, enquiries, products] : [home, products, news, gallery];
+  const tabs = isAdmin ? [home, orders, { ...money, label: "Money" }, messages, products] : [home, products, news, photos];
   const today = new Date().toLocaleDateString("en-GB", { timeZone: "Africa/Harare", weekday: "short", day: "numeric", month: "short" });
 
   return (

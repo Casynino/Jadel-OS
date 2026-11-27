@@ -23,7 +23,7 @@ export default async function SettingsAdmin({ searchParams }: { searchParams: Pr
   const [s, sp] = await Promise.all([getSettings(), searchParams]);
   return (
     <>
-      <PageHeader title="Contacts & social" text="Official details supplied by JADEL. Empty fields are hidden on the website (WhatsApp buttons appear once a number is added)." />
+      <PageHeader title="Contacts" text="Empty fields stay hidden on the website." />
       <Flash sp={sp} />
       <form action={save}>
         <Card className="grid gap-4 sm:grid-cols-2">

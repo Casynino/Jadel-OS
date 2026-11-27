@@ -64,7 +64,7 @@ export default async function Finance({ searchParams }: { searchParams: Promise<
 
   return (
     <>
-      <PageHeader title="Finance" text="Built only from approved payments, refunds and the expenses you enter."
+      <PageHeader title="Money" text="Approved payments, refunds and expenses."
         action={<div className="flex flex-wrap gap-2">
           <a href="/admin/finance/export" className="inline-flex min-h-11 items-center gap-2 rounded-xl px-4 text-sm font-semibold ring-1 ring-white/15 hover:bg-white/10"><Download className="h-4 w-4" aria-hidden />Export</a>
           <Link href="/admin/finance?tab=expenses" className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-ac-yellow px-4 text-sm font-semibold text-ac-deep"><ArrowUpRight className="h-4 w-4" aria-hidden />Add expense</Link>

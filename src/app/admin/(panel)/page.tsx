@@ -157,9 +157,9 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
         <ChevronsRight className="hidden h-5 w-5 text-white/35 md:block" aria-hidden />
       </Link>
 
-      <Section title="Today’s business" text="Money in and out since midnight, straight from Finance" action={<>
+      <Section title="Today" text="Since midnight" action={<>
         {vsAverage != null && <span className={`rounded-full px-3 py-1 text-xs font-semibold ${vsAverage >= 0 ? "bg-emerald-400/15 text-emerald-300" : "bg-rose-500/15 text-rose-300"}`}>{vsAverage >= 0 ? "▲" : "▼"} {Math.abs(vsAverage)}% vs the {money(average)} daily average</span>}
-        <More href="/admin/finance">Open Finance</More></>}>
+        <More href="/admin/finance">Open Money</More></>}>
         <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-6">
           <Stat label="Money received" value={money(today.received)} icon={Wallet} tone="green" href="/admin/finance?tab=ledger&range=today" />
           <Stat label="Expenses" value={money(today.expenses)} icon={Receipt} tone="amber" href="/admin/finance?tab=expenses&range=today" />
@@ -170,7 +170,7 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
         </div>
       </Section>
 
-      <Section title="Order pipeline" text="Where every order stands" action={<More href="/admin/orders">All orders</More>}>
+      <Section title="Orders" text="Where each one is" action={<More href="/admin/orders">All orders</More>}>
         <div className="grid grid-cols-3 gap-2 sm:gap-3 xl:grid-cols-6">
           {PIPE.map(([k, label]) => (
             <Link key={k} href={`/admin/orders?show=${k}`} className={`${CARD} p-3 hover:bg-white/[0.07] sm:p-4`}>
@@ -181,7 +181,7 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
         </div>
       </Section>
 
-      <Section title={range === "week" ? "Last 7 days" : RANGES.find(([k]) => k === range)![1]} text="What has been collected: approved money only" action={<Segments label="Period" items={RANGES} value={range} href={(k) => `/admin?range=${k}`} />}>
+      <Section title={range === "week" ? "Last 7 days" : RANGES.find(([k]) => k === range)![1]} text="Approved money only" action={<Segments label="Period" items={RANGES} value={range} href={(k) => `/admin?range=${k}`} />}>
         <div className={`${CARD} grid divide-y divide-white/[0.07] sm:grid-cols-2 sm:divide-y-0 xl:grid-cols-4 xl:divide-x`}>
           {[["Money received", money(inPeriod.received), `${periodPaid.length} paid order${periodPaid.length === 1 ? "" : "s"}`, "text-emerald-300"], ["Average paid order", money(periodPaid.length ? Math.round(periodPaid.reduce((a, o) => a + value(o), 0) / periodPaid.length) : 0), `${units(periodPaid)} items`, ""], ["Expenses", money(inPeriod.expenses), `${money(inPeriod.net)} left`, ""], ["Orders placed", String(periodOrders.length), `${periodOrders.filter((o) => o.status === "CANCELLED").length} cancelled`, ""]].map(([l, v, n, c]) => (
             <div key={l} className="flex min-w-0 items-center justify-between gap-3 px-4 py-3.5"><span className="min-w-0"><span className="block text-[11px] font-semibold uppercase tracking-[0.07em] text-white/55">{l}</span><span className="mt-0.5 block text-xs text-white/40">{n}</span></span><span className={`shrink-0 text-lg font-semibold tabular-nums ${c}`}>{v}</span></div>
@@ -236,7 +236,7 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
         </Panel>
       </div>
 
-      <Section title="Academy" text="Registrations and enquiries from the website" action={<More href="/admin/enquiries">All enquiries</More>}>
+      <Section title="Academy" text="Sign-ups and messages" action={<More href="/admin/enquiries">All messages</More>}>
         <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
           <Stat label="Player registrations" value={regs.length} note={`${regs.filter((r) => monthKey(r.createdAt) === monthKey(now)).length} this month`} icon={Users} tone="amber" href="/admin/enquiries" />
           <Stat label="New, not yet answered" value={newEnq} icon={Inbox} tone="red" href="/admin/enquiries?status=NEW" />
@@ -246,7 +246,7 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
         <div className="mt-4 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
           <Panel title="Registrations by branch" text={`${branches.length} branches`}><Bars rows={group(regs, (r) => r.branch || "Not chosen", () => 1).map((g) => ({ name: g.name, value: g.value }))} format={String} color="#fbbf24" empty="No registrations yet." /></Panel>
           <Panel title="Players by age" text="From registrations"><Bars rows={ages.map(([name, a, b]) => ({ name, value: regs.filter((r) => r.playerAge != null && r.playerAge >= a && r.playerAge <= b).length })).filter((r) => r.value)} format={String} color="#a78bfa" empty="No registrations yet." /></Panel>
-          <Panel title="Latest enquiries" href="/admin/enquiries" link="All" className="md:max-xl:col-span-2">
+          <Panel title="Latest messages" href="/admin/enquiries" link="All" className="md:max-xl:col-span-2">
             {!enquiries.length ? <Empty>No enquiries yet.</Empty> : (
               <ul className="divide-y divide-white/[0.07]">{enquiries.slice(0, 5).map((e) => <li key={e.id}><Link href={`/admin/enquiries/${e.id}`} className="flex items-center justify-between gap-3 py-2.5 hover:bg-white/[0.03]"><span className="min-w-0"><span className="block truncate text-sm font-medium">{e.name}</span><span className="block text-xs text-white/45">{TYPE_LABEL[e.type]} · {when(e.createdAt)}</span></span><span className="shrink-0 text-xs font-semibold text-white/65">{ENQUIRY_STATUS[e.status]}</span></Link></li>)}</ul>
             )}

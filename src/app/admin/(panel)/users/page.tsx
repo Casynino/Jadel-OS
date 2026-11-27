@@ -9,7 +9,7 @@ export default async function UsersAdmin({ searchParams }: { searchParams: Promi
   const users = await db.user.findMany({ orderBy: { createdAt: "asc" }, select: { id: true, name: true, email: true, role: true, active: true, lastLoginAt: true } });
   return (
     <>
-      <PageHeader title="Staff accounts" text="Administrators manage everything, including enquiries and staff. Editors manage website content only." />
+      <PageHeader title="Staff" text="Admins see everything. Editors manage the website." />
       <Flash sp={sp} />
       <div className="grid gap-3">
         {users.map((u) => (

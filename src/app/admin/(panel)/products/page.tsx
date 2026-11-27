@@ -18,7 +18,7 @@ export default async function ProductsAdmin({ searchParams }: { searchParams: Pr
   });
   return (
     <>
-      <PageHeader title="Products" text="Shop catalogue. Leave price empty to show “Price on request”." action={<LinkBtn href="/admin/products/new">Add product</LinkBtn>} />
+      <PageHeader title="Products" text="What the shop sells. No price shows “Price on request”." action={<LinkBtn href="/admin/products/new">Add product</LinkBtn>} />
       <Flash sp={sp} />
       {samples > 0 && (
         <div className="mb-5 flex flex-col justify-between gap-3 rounded-2xl bg-amber-50 p-4 text-sm text-amber-900 ring-1 ring-amber-200 sm:flex-row sm:items-center">

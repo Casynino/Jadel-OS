@@ -22,7 +22,7 @@ export default async function GalleryAdmin({ searchParams }: { searchParams: Pro
 
   return (
     <>
-      <PageHeader title="Gallery" text="Separate Academy and Shop galleries. Academy photos need guardian consent confirmed before they appear publicly." />
+      <PageHeader title="Photos" text="Academy photos show only after parents agree." />
       <Flash sp={sp} />
       <div className="grid gap-5 lg:grid-cols-2">
         <form action={uploadPhotos}>

@@ -23,7 +23,7 @@ export default async function EnquiriesAdmin({ searchParams }: { searchParams: P
   const chip = (href: string, label: string, on: boolean) => <Link key={href + label} href={href} className={`rounded-full px-3 py-1 ${on ? "bg-[#fff] text-[#0b1220]" : "bg-white ring-1 ring-line"}`}>{label}</Link>;
   return (
     <>
-      <PageHeader title="Enquiries" text="Registrations and orders from the website. Contains children’s details — administrators only." />
+      <PageHeader title="Messages" text="From the website. Private: holds children’s details." />
       <Flash sp={sp} />
       <div className="mb-2 flex flex-wrap gap-1.5 text-sm">{chip(link("type"), "All types", !type)}{Object.entries(TYPE_LABEL).map(([k, l]) => chip(link("type", k), l, type === k))}</div>
       <div className="mb-4 flex flex-wrap gap-1.5 text-sm">{chip(link("status"), "Any status", !status)}{Object.entries(STATUS_LABEL).map(([k, l]) => chip(link("status", k), l, status === k))}</div>

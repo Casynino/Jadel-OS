@@ -36,7 +36,7 @@ export default async function OrdersAdmin({ searchParams }: { searchParams: Prom
   });
   return (
     <>
-      <PageHeader title="Shop orders" text="New order → payment approved → packaging → ready → delivered. Money counts only after you approve it." />
+      <PageHeader title="Orders" text="Approve payment, pack, deliver." />
       <Flash sp={sp} />
       <OrderMonitor key={`${sp.show}-${sp.open}`} rows={rows} initial={sp.show} open={sp.open} />
     </>

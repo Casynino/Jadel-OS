@@ -32,7 +32,7 @@ export default async function BranchesAdmin({ searchParams }: { searchParams: Pr
   const branches = await db.branch.findMany({ orderBy: { sortOrder: "asc" } });
   return (
     <>
-      <PageHeader title="Branches" text="Academy locations. Add addresses and map links once confirmed." />
+      <PageHeader title="Branches" text="Where the Academy is." />
       <Flash sp={sp} />
       <div className="grid gap-3">
         {branches.map((b) => (

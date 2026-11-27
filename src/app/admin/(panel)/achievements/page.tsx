@@ -29,7 +29,7 @@ export default async function AchievementsAdmin({ searchParams }: { searchParams
   const items = await db.achievement.findMany({ orderBy: [{ year: "desc" }, { sortOrder: "asc" }] });
   return (
     <>
-      <PageHeader title="Achievements" text="Trophies and milestones. Every entry should have a year, competition and age group where possible." />
+      <PageHeader title="Trophies" text="Wins and big moments." />
       <Flash sp={sp} />
       <Card className="mb-6"><p className="mb-3 font-semibold">Add achievement</p><Form /></Card>
       <div className="grid gap-3">
