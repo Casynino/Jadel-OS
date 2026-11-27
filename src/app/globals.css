@@ -99,8 +99,8 @@ body:has(.site) { background: #050a18; }
   :is(.site,.admin) .bg-white, :is(.site,.admin) .bg-paper, :is(.site,.admin) .bg-sr-mist { background: rgb(9 15 32 / .62); backdrop-filter: blur(16px) saturate(1.2); -webkit-backdrop-filter: blur(16px) saturate(1.2); }
 }
 /* Shop pages: the stadium stays, but sits back behind a dark veil so product names, prices and filters read clearly. */
-body:has([data-page="trophies"]) .pitch-scene::after, body:has([data-page="about"]) .pitch-scene::after, body:has([data-page="contact"]) .pitch-scene::after, body:has([data-brand="showroom"]) .pitch-scene::after { content: ""; position: absolute; inset: 0; background: rgb(5 10 24 / .66); }
-.site [data-brand="showroom"] :is(.bg-white, .bg-paper, .bg-sr-mist) { background: rgb(11 18 36 / .86); }
+body:has([data-page="trophies"]) .pitch-scene::after, body:has([data-page="about"]) .pitch-scene::after, body:has([data-page="contact"]) .pitch-scene::after, body:has([data-brand="showroom"]) .pitch-scene::after, body:has([data-brand="academy"]) .pitch-scene::after { content: ""; position: absolute; inset: 0; background: rgb(5 10 24 / .66); }
+.site :is([data-brand="showroom"], [data-brand="academy"]) :is(.bg-white, .bg-paper, .bg-sr-mist) { background: rgb(11 18 36 / .86); }
 :is(.site,.admin) .hover\:bg-sr-mist:hover, :is(.site,.admin) .hover\:bg-paper:hover, :is(.site,.admin) .hover\:bg-line:hover { background: rgb(255 255 255 / .07); }
 :is(.site,.admin) .bg-line { background: rgb(255 255 255 / .1); }
 :is(.site,.admin) [class*="ring-ink/"], :is(.site,.admin) .ring-line, :is(.site,.admin) [class*="ring-sr-navy/"] { --tw-ring-color: rgb(255 255 255 / .12); }
@@ -171,6 +171,10 @@ body:has(.admin) { background: #070a14; }
 @keyframes rail-shine { 0%, 82% { transform: translateX(-160%) skewX(-18deg); } 96%, 100% { transform: translateX(320%) skewX(-18deg); } }
 .rail-shine { position: absolute; inset: 0 auto 0 0; width: 45%; pointer-events: none; transform: translateX(-160%);
   background: linear-gradient(90deg, transparent, rgb(255 255 255 / .38), transparent); animation: rail-shine 7s ease-in-out infinite; }
+/* Opening photos settle into place as the page arrives */
+@keyframes hero-drift { from { transform: scale(1.08); } to { transform: none; } }
+.hero-drift { animation: hero-drift 2.4s cubic-bezier(.22, 1, .36, 1) both; }
+@media (prefers-reduced-motion: reduce) { .hero-drift { animation: none; } }
 @keyframes quick-in { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
 .quick-in { animation: quick-in 0.28s cubic-bezier(0.22, 1, 0.36, 1) both; }
 @media (prefers-reduced-motion: reduce) { .rail-item, .rail-drop, .rail-tag, .rail-shine, .quick-in { animation: none; } }
