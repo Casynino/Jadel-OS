@@ -1,17 +1,25 @@
 import Link from "next/link";
+import { Mail, MessageCircle, Phone } from "lucide-react";
 import { getSettings } from "@/lib/settings";
 import { Label } from "./Label";
 import { SocialLinks } from "./Social";
 
-function Contact({ phone, whatsapp, email, address }: { phone?: string; whatsapp?: string; email?: string; address?: string }) {
-  if (!phone && !whatsapp && !email && !address) return <p className="text-sm text-white/55">Contact details coming soon</p>;
+const digits = (n: string) => n.replace(/\D/g, "");
+/** 263786175049 reads as +263 78 617 5049. Anything else is shown as staff typed it. */
+const pretty = (n: string) => digits(n).replace(/^263(\d{2})(\d{3})(\d{4})$/, "+263 $1 $2 $3").replace(/^(\d+)$/, n);
+
+function Contact({ title, phone, whatsapp, email }: { title: string; phone?: string; whatsapp?: string; email?: string }) {
+  const link = "inline-flex items-center gap-2 py-0.5 text-white/75 transition-colors hover:text-white";
   return (
-    <ul className="grid gap-1.5 text-sm text-white/70">
-      {phone && <li><a className="hover:text-white" href={`tel:${phone.replace(/\s/g, "")}`}>{phone}</a></li>}
-      {whatsapp && <li><a className="hover:text-white" href={`https://wa.me/${whatsapp.replace(/\D/g, "")}`}>WhatsApp {whatsapp}</a></li>}
-      {email && <li><a className="hover:text-white" href={`mailto:${email}`}>{email}</a></li>}
-      {address && <li>{address}</li>}
-    </ul>
+    <div className="text-sm">
+      <p className="font-semibold">{title}</p>
+      {!phone && !whatsapp && !email && <p className="mt-1 text-white/55">Contact details coming soon</p>}
+      <ul className="mt-1.5 grid justify-items-start gap-0.5">
+        {whatsapp && <li><a className={link} href={`https://wa.me/${digits(whatsapp)}`} target="_blank" rel="noopener noreferrer"><MessageCircle className="h-4 w-4 text-[#34c473]" aria-label="WhatsApp" />{pretty(whatsapp)}</a></li>}
+        {phone && (!whatsapp || digits(phone) !== digits(whatsapp)) && <li><a className={link} href={`tel:${phone.replace(/\s/g, "")}`}><Phone className="h-4 w-4 text-white/45" aria-label="Call" />{phone}</a></li>}
+        {email && <li><a className={`${link} break-all`} href={`mailto:${email}`}><Mail className="h-4 w-4 shrink-0 text-white/45" aria-label="Email" />{email}</a></li>}
+      </ul>
+    </div>
   );
 }
 
@@ -24,32 +32,30 @@ const COLS = [
 export async function SiteFooter() {
   const s = await getSettings();
   return (
-    <footer className="mt-auto bg-ink text-white">
-      <div className="container-x grid gap-12 py-16 lg:grid-cols-[1.2fr_2fr]">
-        <div>
-          <p className="ac-display text-5xl leading-none">JADEL</p>
-          <p className="mt-4 max-w-xs text-sm text-white/65">Youth football development and sports supply — Beijing, Harare and Bulawayo.</p>
-          <SocialLinks settings={s} className="mt-6" />
+    <footer className="mt-auto border-t border-white/10 bg-ink text-white">
+      <div className="container-x grid grid-cols-2 gap-x-6 gap-y-8 py-10 md:grid-cols-3 lg:grid-cols-[1.25fr_1fr_1fr_1fr_1.35fr]">
+        <div className="col-span-2 md:col-span-3 lg:col-span-1">
+          <p className="ac-display text-4xl leading-none">JADEL</p>
+          <p className="mt-3 max-w-xs text-sm leading-relaxed text-white/65">Youth football development and sports supply in Beijing, Harare and Bulawayo.</p>
+          <SocialLinks settings={s} className="mt-3" />
         </div>
-        <div className="grid gap-10 sm:grid-cols-3">
-          {COLS.map((c) => (
-            <div key={c.title}>
-              <Label tone={c.tone} dark>{c.title}</Label>
-              <ul className="mt-4 grid gap-2.5 text-sm">
-                {c.links.map(([h, l]) => <li key={h}><Link href={h} className="text-white/75 transition-colors hover:text-white">{l}</Link></li>)}
-              </ul>
-            </div>
-          ))}
+        {COLS.map((c) => (
+          <nav key={c.title} aria-label={c.title} className={c.tone === "jadel" ? "max-md:col-span-2" : ""}>
+            <Label tone={c.tone} dark>{c.title}</Label>
+            <ul className={`mt-3 grid gap-x-6 gap-y-1 text-sm ${c.tone === "jadel" ? "max-md:grid-cols-2" : ""}`}>
+              {c.links.map(([h, l]) => <li key={h}><Link href={h} className="inline-block py-0.5 text-white/70 transition-colors hover:text-white">{l}</Link></li>)}
+            </ul>
+          </nav>
+        ))}
+        <div className="grid content-start gap-4 max-md:col-span-2 md:max-lg:col-span-3 md:max-lg:grid-cols-2">
+          <Contact title="Academy" phone={s.academy_phone} whatsapp={s.academy_whatsapp} email={s.academy_email} />
+          <Contact title="Shop" phone={s.showroom_phone} whatsapp={s.showroom_whatsapp} email={s.showroom_email} />
         </div>
-      </div>
-      <div className="container-x grid gap-8 border-t border-white/10 py-10 sm:grid-cols-2">
-        <div><p className="mb-3 text-sm font-semibold">Academy contact</p><Contact phone={s.academy_phone} whatsapp={s.academy_whatsapp} email={s.academy_email} /></div>
-        <div><p className="mb-3 text-sm font-semibold">Shop contact</p><Contact phone={s.showroom_phone} whatsapp={s.showroom_whatsapp} email={s.showroom_email} address={s.showroom_address} /></div>
       </div>
       <div className="border-t border-white/10">
-        <div className="container-x flex flex-col gap-2 py-6 text-xs text-white/45 sm:flex-row sm:justify-between">
-          <p>© {new Date().getFullYear()} JADEL. All rights reserved.</p>
-          <p>Delivery in Harare · Orders confirmed on WhatsApp</p>
+        <div className="container-x flex flex-col gap-x-8 gap-y-1 py-4 text-xs text-white/50 lg:flex-row lg:justify-between">
+          <p className="shrink-0">© {new Date().getFullYear()} JADEL. All rights reserved.</p>
+          {s.showroom_address && <p>Shop: {s.showroom_address}</p>}
         </div>
       </div>
     </footer>

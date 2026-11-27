@@ -10,25 +10,21 @@ export const metadata: Metadata = {
 };
 export const revalidate = 300;
 
+// Shown only until staff upload the real photo for an achievement (Admin › Achievements).
+const PHOTOS = ["stadium-team-medals", "squad-photo-harare", "awards-presentation", "beijing-team-red-kits", "team-lineup", "beijing-tour-group"].map((f) => `/images/academy/${f}.jpg`);
+
 export default async function AchievementsPage() {
   const items = await getAchievements();
-  const years = [...new Set(items.map((a) => a.year))];
   return (
-    <>
-      <AcademyHero eyebrow="Achievements" title="Trophies & milestones" text="Tournament wins, awards and the milestones that mark the Academy’s growth." image="/images/academy/stadium-team-medals.jpg" imageAlt="JADEL team with their medals" />
-      <section className="container-x py-16">
+    <div data-page="trophies">
+      <AcademyHero eyebrow="Achievements" title="Trophies & milestones" text="Tournament wins, awards and the milestones that mark the Academy’s growth." />
+      <section className="container-x pb-16 pt-4 sm:pt-6">
         {!items.length && <EmptyState title="Achievements coming soon" text="Verified results will be added here." />}
-        <div className="grid gap-14">
-          {years.map((y) => (
-            <div key={y} className="grid gap-6 lg:grid-cols-[160px_1fr]">
-              <h2 className="ac-display text-6xl text-ac-navy lg:sticky lg:top-24 lg:self-start">{y}</h2>
-              <div className="grid gap-5 md:grid-cols-2">
-                {items.filter((a) => a.year === y).map((a) => <AchievementCard key={a.id} a={a} />)}
-              </div>
-            </div>
-          ))}
+        {/* newest first, side by side; a lone card on an iPad row takes the whole row */}
+        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {items.map((a, i) => <AchievementCard key={a.id} a={a} dark fallback={PHOTOS[i % PHOTOS.length]} className="md:max-lg:[&:last-child:nth-child(odd)]:col-span-2" />)}
         </div>
       </section>
-    </>
+    </div>
   );
 }

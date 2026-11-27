@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Achievement, Branch, NewsPost } from "@prisma/client";
-import { ArrowRight, MapPin, Trophy } from "lucide-react";
+import { ArrowRight, MapPin } from "lucide-react";
 import type { Programme } from "@/lib/content";
 import { formatDate } from "@/lib/format";
 
@@ -21,27 +21,26 @@ export function ProgrammeCard({ p }: { p: Programme }) {
   );
 }
 
-export function AchievementCard({ a, dark = false }: { a: Achievement; dark?: boolean }) {
+export function AchievementCard({ a, dark = false, fallback, className = "" }: { a: Achievement; dark?: boolean; fallback?: string; className?: string }) {
+  const image = a.imageUrl ?? fallback;
+  const meta = [a.competition, a.ageGroup, a.location].filter(Boolean).join(" · ");
   return (
-    <article className={`relative flex flex-col overflow-hidden rounded-lg ${dark ? "bg-white/5 ring-1 ring-white/10" : "bg-white ring-1 ring-ink/[0.08]"}`}>
-      {a.imageUrl && (
-        <div className="relative aspect-[16/9]">
-          <Image src={a.imageUrl} alt={a.title} fill sizes="(min-width:1024px) 33vw, 100vw" className="object-cover" />
+    <article className={`flex flex-col overflow-hidden rounded-2xl ${dark ? "bg-[#0b1220]/90 ring-1 ring-white/10" : "bg-white ring-1 ring-ink/[0.08]"} ${className}`}>
+      {image && (
+        <div className="relative aspect-[4/3] bg-ac-navy">
+          {/* a photo staff uploaded is of this achievement; a fallback is only an academy photo, so it is not described as the event */}
+          <Image src={image} alt={a.imageUrl ? a.title : ""} fill sizes="(min-width:1024px) 400px, (min-width:768px) 50vw, 100vw" className="object-cover" />
+          <span className="ac-display ac-heavy absolute bottom-3 left-3 rounded-lg bg-ac-yellow px-3 py-1.5 text-2xl leading-none tabular-nums text-ac-deep">{a.year}</span>
         </div>
       )}
-      <div className="flex flex-1 flex-col p-6">
-        <div className="flex items-center gap-3">
-          <span className="ac-display text-4xl text-ac-yellow">{a.year}</span>
-          <Trophy className={`h-5 w-5 ${dark ? "text-white/40" : "text-ac-navy/40"}`} aria-hidden />
-        </div>
-        <h3 className={`ac-display mt-2 text-2xl ${dark ? "text-white" : "text-ac-navy"}`}>{a.title}</h3>
-        <p className={`mt-1 text-xs font-semibold uppercase tracking-wider ${dark ? "text-white/60" : "text-muted"}`}>
-          {[a.competition, a.ageGroup, a.location].filter(Boolean).join(" · ")}
-        </p>
+      <div className="flex flex-1 flex-col p-5 sm:p-6">
+        {!image && <span className="ac-display mb-2 text-4xl text-ac-yellow">{a.year}</span>}
+        <h3 className={`ac-display text-[1.75rem] leading-[1.05] ${dark ? "text-white" : "text-ac-navy"}`}>{a.title}</h3>
+        {meta && <p className={`mt-2 text-sm ${dark ? "text-white/60" : "text-muted"}`}>{meta}</p>}
         {a.highlights.length > 0 && (
-          <ul className={`mt-4 grid gap-2 text-sm ${dark ? "text-white/85" : "text-ink/85"}`}>
+          <ul className={`mt-4 grid gap-2.5 border-t pt-4 text-[15px] leading-snug ${dark ? "border-white/10 text-white/85" : "border-ink/10 text-ink/85"}`}>
             {a.highlights.map((h) => (
-              <li key={h} className="flex gap-2"><span aria-hidden className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-ac-yellow" />{h}</li>
+              <li key={h} className="flex gap-2.5"><span aria-hidden className="mt-[0.45em] h-1.5 w-1.5 shrink-0 rounded-full bg-ac-yellow" />{h}</li>
             ))}
           </ul>
         )}

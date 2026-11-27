@@ -12,10 +12,10 @@ export function SocialLinks({ settings, className = "" }: { settings: Settings; 
   const links = NETWORKS.filter((n) => settings[n.key]);
   if (!links.length) return null;
   return (
-    <ul className={`flex flex-wrap gap-2 ${className}`}>
+    <ul className={`flex flex-wrap gap-x-4 gap-y-1 ${className}`}>
       {links.map((n) => (
         <li key={n.key}>
-          <a href={settings[n.key]} target="_blank" rel="noopener noreferrer" className="inline-flex rounded-lg px-3 py-1.5 text-sm text-white/75 ring-1 ring-white/15 transition-colors hover:bg-white/10 hover:text-white">
+          <a href={settings[n.key]} target="_blank" rel="noopener noreferrer" className="inline-block py-1 text-sm font-medium text-white/80 underline decoration-white/25 underline-offset-4 transition-colors hover:text-white hover:decoration-white">
             {n.label}
           </a>
         </li>

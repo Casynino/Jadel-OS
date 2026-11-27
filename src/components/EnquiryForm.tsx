@@ -25,7 +25,7 @@ export function EnquiryForm({
     );
   }
 
-  const btn = tone === "academy" ? "bg-ac-yellow text-ac-deep hover:bg-[#ffd23f]" : tone === "showroom" ? "bg-sr-red text-white hover:bg-sr-red-dark" : "bg-ink text-white hover:bg-black";
+  const btn = tone === "academy" ? "bg-ac-yellow text-ac-deep hover:bg-[#ffd23f]" : tone === "showroom" ? "bg-sr-red text-white hover:bg-sr-red-dark" : "bg-[#fff] text-[#0b1220] hover:bg-[#e9edf3]";
   const input = "w-full rounded-md border border-line bg-white px-3 py-2.5 text-[0.95rem] text-ink placeholder:text-muted/70 focus:border-ink focus:outline-none aria-[invalid=true]:border-red-500";
 
   return (
