@@ -29,7 +29,7 @@ export default async function OrderDetail({ params, searchParams }: { params: Pr
                 {o.items.map((i) => (
                   <tr key={i.id}>
                     <td className="py-2">{i.productId ? <Link href={`/admin/products/${i.productId}`} className="font-medium hover:underline">{i.productName}</Link> : <span className="font-medium">{i.productName}</span>}
-                      <span className="block text-xs text-muted">{[i.size && `Size ${i.size}`, i.colour].filter(Boolean).join(" · ")}</span></td>
+                      <span className="block text-sm text-muted">{[i.size && `Size ${i.size}`, i.colour].filter(Boolean).join(" · ")}</span></td>
                     <td className="py-2 text-right tabular-nums">{i.quantity}</td>
                     <td className="py-2 text-right tabular-nums">{m(i.unitPriceCents)}</td>
                     <td className="py-2 text-right font-medium tabular-nums">{m(i.lineTotalCents)}</td>

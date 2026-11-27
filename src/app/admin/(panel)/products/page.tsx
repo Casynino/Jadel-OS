@@ -36,11 +36,11 @@ export default async function ProductsAdmin({ searchParams }: { searchParams: Pr
         <ul className="divide-y divide-line overflow-hidden rounded-2xl bg-white ring-1 ring-line">
           {products.map((p) => (
             <li key={p.id}>
-              <Link href={`/admin/products/${p.id}`} className="flex items-center gap-4 px-4 py-3 hover:bg-paper">
-                <span className="relative h-12 w-12 shrink-0 overflow-hidden rounded bg-paper">{p.images[0] && <Image src={p.images[0].url} alt="" fill sizes="48px" className="object-cover" />}</span>
+              <Link href={`/admin/products/${p.id}`} className="flex items-center gap-4 px-5 py-4 hover:bg-paper">
+                <span className="relative h-14 w-14 shrink-0 overflow-hidden rounded-xl bg-paper">{p.images[0] && <Image src={p.images[0].url} alt="" fill sizes="48px" className="object-cover" />}</span>
                 <span className="min-w-0 flex-1">
-                  <span className="block truncate font-medium">{p.name}</span>
-                  <span className="block text-xs text-muted">{categoryByKey(p.category).name} · {formatPrice(p.priceCents, p.currency) ?? "Price on request"}{p.compareAtCents ? ` (was ${formatPrice(p.compareAtCents, p.currency)})` : ""}{STOCK_LABEL[p.stockStatus] ? ` · ${STOCK_LABEL[p.stockStatus]}` : ""}</span>
+                  <span className="block truncate text-base font-medium">{p.name}</span>
+                  <span className="block text-sm text-muted">{categoryByKey(p.category).name} · {formatPrice(p.priceCents, p.currency) ?? "Price on request"}{p.compareAtCents ? ` (was ${formatPrice(p.compareAtCents, p.currency)})` : ""}{STOCK_LABEL[p.stockStatus] ? ` · ${STOCK_LABEL[p.stockStatus]}` : ""}</span>
                 </span>
                 <span className="flex shrink-0 flex-col items-end gap-1 sm:flex-row sm:items-center">
                   {p.sample && <Badge tone="amber">Sample</Badge>}

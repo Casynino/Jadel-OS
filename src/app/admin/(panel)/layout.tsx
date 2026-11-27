@@ -37,9 +37,9 @@ export default async function PanelLayout({ children }: { children: React.ReactN
   return (
     <div className="admin relative isolate min-h-dvh text-white">
       <div aria-hidden className="admin-sky" />
-      <div className="lg:flex lg:gap-6 lg:p-3">
+      <div className="lg:flex lg:gap-8 lg:p-4">
         <AdminSidebar groups={groups} user={{ name: user.name, role: user.role }} logout={logout} />
-        <main className="min-w-0 flex-1 px-4 py-6 sm:px-6 lg:px-2 lg:py-3">{children}</main>
+        <main className="min-w-0 flex-1 px-4 py-6 sm:px-6 lg:px-2 lg:py-4 xl:pr-6">{children}</main>
       </div>
     </div>
   );

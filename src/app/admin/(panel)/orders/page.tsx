@@ -28,11 +28,11 @@ export default async function OrdersAdmin({ searchParams }: { searchParams: Prom
           {orders.map((o) => {
             const total = orderTotal(o);
             return (
-              <li key={o.id}><Link href={`/admin/orders/${o.id}`} className="flex flex-wrap items-center gap-x-4 gap-y-1 px-4 py-3 hover:bg-paper">
+              <li key={o.id}><Link href={`/admin/orders/${o.id}`} className="flex flex-wrap items-center gap-x-4 gap-y-1 px-5 py-4 hover:bg-paper">
                 <span className="w-24 font-mono text-sm tabular-nums">{orderRef(o.number)}</span>
                 <span className="min-w-0 flex-1">
-                  <span className="block font-medium">{o.customerName}</span>
-                  <span className="text-xs text-muted">{o._count.items} item{o._count.items === 1 ? "" : "s"} · {o.fulfilment === "DELIVERY" ? `Delivery · ${o.area}` : "Collection"} · {o.createdAt.toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" })}</span>
+                  <span className="block text-base font-medium">{o.customerName}</span>
+                  <span className="text-sm text-muted">{o._count.items} item{o._count.items === 1 ? "" : "s"} · {o.fulfilment === "DELIVERY" ? `Delivery · ${o.area}` : "Collection"} · {o.createdAt.toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" })}</span>
                 </span>
                 <span className="text-sm font-semibold tabular-nums">{total == null ? `${formatPrice(o.subtotalCents, o.currency)} + delivery` : formatPrice(total, o.currency)}</span>
                 <Badge tone={o.status === "PENDING" ? "blue" : o.status === "CANCELLED" ? "red" : o.status === "COMPLETED" ? "neutral" : "amber"}>{STATUS_LABEL[o.status]}</Badge>

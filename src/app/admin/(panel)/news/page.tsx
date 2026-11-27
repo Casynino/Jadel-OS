@@ -15,8 +15,8 @@ export default async function NewsAdmin({ searchParams }: { searchParams: Promis
       {posts.length === 0 ? <p className="rounded-2xl bg-white p-8 text-center text-sm text-muted ring-1 ring-line">No articles yet.</p> : (
         <ul className="divide-y divide-line overflow-hidden rounded-2xl bg-white ring-1 ring-line">
           {posts.map((p) => (
-            <li key={p.id}><Link href={`/admin/news/${p.id}`} className="flex items-center gap-3 px-4 py-3 hover:bg-paper">
-              <span className="min-w-0 flex-1"><span className="block truncate font-medium">{p.title}</span><span className="text-xs text-muted">{p.brand} · {formatDate(p.publishedAt) || "No date"}</span></span>
+            <li key={p.id}><Link href={`/admin/news/${p.id}`} className="flex items-center gap-4 px-5 py-4 hover:bg-paper">
+              <span className="min-w-0 flex-1"><span className="block truncate text-base font-medium">{p.title}</span><span className="text-sm text-muted">{p.brand} · {formatDate(p.publishedAt) || "No date"}</span></span>
               {p.published ? <Badge tone="green">Published</Badge> : <Badge tone="amber">Draft</Badge>}
             </Link></li>
           ))}

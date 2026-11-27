@@ -30,10 +30,10 @@ export default async function EnquiriesAdmin({ searchParams }: { searchParams: P
       {rows.length === 0 ? <p className="rounded-2xl bg-white p-8 text-center text-sm text-muted ring-1 ring-line">No enquiries.</p> : (
         <ul className="divide-y divide-line overflow-hidden rounded-2xl bg-white ring-1 ring-line">
           {rows.map((r) => (
-            <li key={r.id}><Link href={`/admin/enquiries/${r.id}`} className="flex flex-wrap items-center gap-x-3 gap-y-1 px-4 py-3 hover:bg-paper">
+            <li key={r.id}><Link href={`/admin/enquiries/${r.id}`} className="flex flex-wrap items-center gap-x-4 gap-y-1 px-5 py-4 hover:bg-paper">
               <span className="min-w-0 flex-1">
-                <span className="block font-medium">{r.name}{r.organisation && <span className="text-muted"> · {r.organisation}</span>}</span>
-                <span className="text-xs text-muted">{TYPE_LABEL[r.type]}{r.playerName && ` · Player: ${r.playerName}`}{r.branch && ` · ${r.branch}`} · {r.createdAt.toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" })}</span>
+                <span className="block text-base font-medium">{r.name}{r.organisation && <span className="text-muted"> · {r.organisation}</span>}</span>
+                <span className="text-sm text-muted">{TYPE_LABEL[r.type]}{r.playerName && ` · Player: ${r.playerName}`}{r.branch && ` · ${r.branch}`} · {r.createdAt.toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" })}</span>
               </span>
               <Badge tone={r.status === "NEW" ? "blue" : r.status === "IN_PROGRESS" ? "amber" : "neutral"}>{STATUS_LABEL[r.status]}</Badge>
             </Link></li>

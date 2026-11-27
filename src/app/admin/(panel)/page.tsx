@@ -9,13 +9,13 @@ import { Flash } from "../ui";
 
 function Stat({ href, label, value, note, icon: Icon, tone }: { href: string; label: string; value: string | number; note?: string; icon: typeof Package; tone: string }) {
   return (
-    <Link href={href} className="group rounded-2xl bg-white/[0.04] p-5 ring-1 ring-white/10 backdrop-blur-md transition-colors hover:bg-white/[0.07]">
+    <Link href={href} className="group rounded-[22px] bg-white/[0.04] p-6 ring-1 ring-white/10 backdrop-blur-md transition-colors hover:bg-white/[0.07] sm:p-7">
       <div className="flex items-start justify-between">
-        <p className="text-sm text-white/65">{label}</p>
-        <span className={`grid h-8 w-8 place-items-center rounded-full ${tone}`}><Icon className="h-4 w-4" aria-hidden /></span>
+        <p className="text-base text-white/65">{label}</p>
+        <span className={`grid h-10 w-10 place-items-center rounded-full ${tone}`}><Icon className="h-5 w-5" aria-hidden /></span>
       </div>
-      <p className="mt-3 break-words text-2xl font-semibold tabular-nums leading-none sm:text-[1.75rem]">{value}</p>
-      {note && <p className="mt-2 text-xs text-white/50">{note}</p>}
+      <p className="mt-5 break-words text-3xl font-semibold tabular-nums leading-none sm:text-[2.5rem]">{value}</p>
+      {note && <p className="mt-3 text-sm text-white/50">{note}</p>}
     </Link>
   );
 }
@@ -49,15 +49,15 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
 
   return (
     <>
-      <section className="relative isolate mb-5 overflow-hidden rounded-[24px] bg-gradient-to-r from-[#3a1216] via-[#1a1426] to-[#0d1a3d] p-6 ring-1 ring-white/10 sm:p-8">
+      <section className="relative isolate mb-6 overflow-hidden rounded-[28px] bg-gradient-to-r from-[#3a1216] via-[#1a1426] to-[#0d1a3d] p-7 ring-1 ring-white/10 sm:p-12">
         <div className="absolute inset-y-0 right-0 -z-10 hidden w-1/2 sm:block">
           <Image src="/images/academy/stadium-team-medals.jpg" alt="" fill sizes="50vw" className="object-cover opacity-40 [mask-image:linear-gradient(to_right,transparent,black_60%)]" />
         </div>
-        <div className="flex items-center gap-4">
-          <Image src="/images/brand/jfa-crest.png" alt="" width={52} height={58} className="hidden sm:block" />
+        <div className="flex items-center gap-6">
+          <Image src="/images/brand/jfa-crest.png" alt="" width={72} height={80} className="hidden sm:block" />
           <div>
-            <h1 className="text-3xl font-light sm:text-4xl">{greeting}, <span className="font-semibold">{first}</span></h1>
-            <p className="mt-1 text-white/65">{isAdmin ? "Keep the Academy and the shop moving." : "Keep the website fresh."}</p>
+            <h1 className="text-4xl font-light sm:text-5xl">{greeting}, <span className="font-semibold">{first}</span></h1>
+            <p className="mt-2 text-lg text-white/65">{isAdmin ? "Keep the Academy and the shop moving." : "Keep the website fresh."}</p>
           </div>
         </div>
       </section>
@@ -72,8 +72,8 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
 
       {isAdmin && (
         <>
-          <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-white/45">Business</p>
-          <div className="mb-8 grid grid-cols-2 gap-3 xl:grid-cols-4">
+          <p className="mb-3 text-sm font-semibold uppercase tracking-[0.14em] text-white/45">Business</p>
+          <div className="mb-10 grid grid-cols-2 gap-4 xl:grid-cols-4">
             <Stat href="/admin/orders" label="Paid this month" value={paidLabel} note="Orders marked paid by staff" icon={Wallet} tone="bg-emerald-500/15 text-emerald-300" />
             <Stat href="/admin/orders?status=PENDING" label="Orders to confirm" value={pendingOrders} icon={Clock} tone="bg-amber-400/15 text-amber-300" />
             <Stat href="/admin/enquiries?status=NEW" label="New enquiries" value={newEnquiries} note="Registrations and quotes" icon={Inbox} tone="bg-blue-500/15 text-blue-300" />
@@ -82,8 +82,8 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
         </>
       )}
 
-      <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-white/45">Website</p>
-      <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
+      <p className="mb-3 text-sm font-semibold uppercase tracking-[0.14em] text-white/45">Website</p>
+      <div className="grid grid-cols-2 gap-4 xl:grid-cols-4">
         <Stat href="/admin/products" label="Products live" value={products} note={`${drafts} draft${drafts === 1 ? "" : "s"}`} icon={Package} tone="bg-red-500/15 text-red-300" />
         <Stat href="/admin/news" label="News published" value={posts} icon={Newspaper} tone="bg-blue-500/15 text-blue-300" />
         <Stat href="/admin/gallery?consent=pending" label="Photos awaiting consent" value={consentPending} note="Hidden from the public gallery" icon={ImageIcon} tone="bg-amber-400/15 text-amber-300" />

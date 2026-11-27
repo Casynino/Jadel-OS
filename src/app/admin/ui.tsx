@@ -1,14 +1,14 @@
 // Shared admin UI primitives (server-safe).
 import Link from "next/link";
 
-export const inputCls = "mt-1.5 h-10 w-full rounded-xl border border-line bg-white px-3 text-sm focus:outline-none [&:is(textarea)]:h-auto [&:is(textarea)]:py-2";
+export const inputCls = "mt-2 h-12 w-full rounded-xl border border-line bg-white px-3.5 text-[15px] focus:outline-none [&:is(textarea)]:h-auto [&:is(textarea)]:py-2";
 
 export function PageHeader({ title, text, action }: { title: string; text?: string; action?: React.ReactNode }) {
   return (
-    <div className="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+    <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight">{title}</h1>
-        {text && <p className="mt-1 text-sm text-muted">{text}</p>}
+        <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">{title}</h1>
+        {text && <p className="mt-2 text-base text-muted">{text}</p>}
       </div>
       {action}
     </div>
@@ -36,7 +36,7 @@ export function Check({ name, label, defaultChecked, hint }: { name: string; lab
 
 export function Btn({ children, variant = "primary", ...rest }: React.ButtonHTMLAttributes<HTMLButtonElement> & { variant?: "primary" | "ghost" | "danger" }) {
   const v = variant === "primary" ? "bg-[#fff] text-[#0b1220] hover:bg-white/90" : variant === "danger" ? "bg-white text-red-700 ring-1 ring-red-200 hover:bg-red-50" : "bg-white ring-1 ring-line hover:ring-ink/30";
-  return <button {...rest} className={`inline-flex min-h-10 items-center justify-center rounded-xl px-4 text-sm font-semibold ${v} ${rest.className ?? ""}`}>{children}</button>;
+  return <button {...rest} className={`inline-flex min-h-12 items-center justify-center rounded-xl px-5 text-[15px] font-semibold ${v} ${rest.className ?? ""}`}>{children}</button>;
 }
 
 export function LinkBtn({ href, children }: { href: string; children: React.ReactNode }) {
@@ -44,7 +44,7 @@ export function LinkBtn({ href, children }: { href: string; children: React.Reac
 }
 
 export function Card({ children, className = "" }: { children: React.ReactNode; className?: string }) {
-  return <div className={`rounded-2xl bg-white p-5 ring-1 ring-line ${className}`}>{children}</div>;
+  return <div className={`rounded-[22px] bg-white p-6 ring-1 ring-line sm:p-7 ${className}`}>{children}</div>;
 }
 
 export function Flash({ sp }: { sp: { error?: string; saved?: string; denied?: string } }) {
