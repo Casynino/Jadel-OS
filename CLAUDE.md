@@ -6,7 +6,7 @@ One site, two separate brand identities: **JADEL Football Academy** and **JADEL 
 Next.js 15 (App Router) · TypeScript · Tailwind v4 · Prisma 6 · PostgreSQL (Neon in production, local `jadel_dev` for development) · Vercel Blob for admin uploads.
 
 ## Design rules (decided with Nino, 2026-11-27)
-- Every public page sits on one live scene: `PitchScene` — a ray-traced night stadium (crowd, LED boards with JADEL's words, goal, match ball, twelve young players training in blue kits and yellow bibs). Scrolling dribbles the ball down the pitch and it is shot into the goal at the bottom of the page. Like Target Express's sky.
+- Every public page sits on one live scene: `PitchScene` — a ray-traced night stadium (crowd, LED boards with JADEL's words, goal, match ball). No people on the pitch — Nino had the player figures removed. Scrolling dribbles the ball down the pitch and it is shot into the goal at the bottom of the page. Like Target Express's sky.
 - Landing follows Target Express: hero is words only (`.poster` lettering, no buttons, no moving ticker), then few-word sections with `Reveal`/`RevealWords`/`Tilt`/`CountUp`/`ScrollProgress` from `components/motion.tsx`. Nino dislikes extra CTAs and boxed "Log in".
 - One login gate at `/login` (plain text link in the header) for the whole JADEL team; `/admin/login` redirects there. Public pages are dark; `.bg-white/.bg-paper/.bg-sr-mist` become dark glass via `:is(.site,.admin)` rules in globals.css. For a solid white surface use `bg-[#fff]`, never `bg-white`.
 - Admin uses Nino's Zelab style: dark atmosphere (`.admin-sky`), floating rounded sidebar with search and grouped icon nav (`AdminSidebar`), greeting banner, stat cards with icon chips.
