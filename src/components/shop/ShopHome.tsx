@@ -66,8 +66,8 @@ export async function ShopHome() {
       )}
 
       {/* Hero: the deals themselves, hanging on the moving rail */}
-      <section className="container-x pt-8 sm:pt-12">
-        <div className="mb-6 flex flex-wrap items-end justify-between gap-x-6 gap-y-3 sm:mb-8">
+      <section className="pt-8 sm:pt-12">
+        <div className="container-x mb-6 flex flex-wrap items-end justify-between gap-x-6 gap-y-3 sm:mb-8">
           <div>
             {maxOff && <span className="mb-3 inline-block rounded-md bg-ac-yellow px-2.5 py-1 text-sm font-bold text-[#06122e]">Up to {maxOff}% off</span>}
             <h1 className="ac-display ac-heavy text-[2.75rem] leading-[0.9] sm:text-6xl lg:text-7xl">{rail.length > 0 ? "Deals on the rail" : "JADEL FA Sports"}</h1>

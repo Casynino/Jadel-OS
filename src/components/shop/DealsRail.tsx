@@ -115,11 +115,11 @@ export function DealsRail({ items, big }: { items: RailItem[]; big?: boolean }) 
 
   return (
     <>
-      <div className="relative [mask-image:linear-gradient(to_right,transparent,black_5%,black_95%,transparent)]">
+      <div className={`relative ${big ? "" : "[mask-image:linear-gradient(to_right,transparent,black_5%,black_95%,transparent)]"}`}>
         {/* the rod */}
-        <div aria-hidden className="absolute inset-x-0 top-6 h-1.5 rounded-full bg-gradient-to-b from-white/80 to-white/35 shadow-[0_6px_14px_rgb(0_0_0/0.5)]" />
+        <div aria-hidden className={`absolute inset-x-0 top-6 h-1.5 ${big ? "" : "rounded-full"} bg-gradient-to-b from-white/80 to-white/35 shadow-[0_6px_14px_rgb(0_0_0/0.5)]`} />
         <div ref={track} onPointerDown={() => wait(4000)} onPointerEnter={(e) => e.pointerType === "mouse" && wait(1e9)} onPointerLeave={() => wait(600)} onTouchStart={() => wait(5000)} onWheel={() => wait(2500)}
-          className="-mx-4 overflow-x-auto px-4 pb-4 pt-6 [scrollbar-width:none] md:-mx-6 md:px-6 [&::-webkit-scrollbar]:hidden">
+          className={`overflow-x-auto pb-4 pt-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${big ? "" : "-mx-4 px-4 md:-mx-6 md:px-6"}`}>
           <ul className="flex w-max">
             {twice.map((it, n) => <Hanging key={`${it.id}-${n}`} item={it} n={n} big={big} onOpen={() => setOpen(it)} />)}
           </ul>
