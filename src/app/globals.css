@@ -1,26 +1,50 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-academy: var(--font-barlow), var(--font-inter), sans-serif;
+  --font-showroom: var(--font-archivo), var(--font-inter), sans-serif;
+
+  /* JADEL group (neutral shell) */
+  --color-ink: #0b1220;
+  --color-paper: #f6f6f3;
+  --color-line: #e3e4e8;
+  --color-muted: #5b6272;
+
+  /* JADEL Football Academy — navy + yellow */
+  --color-ac-navy: #0a1d45;
+  --color-ac-deep: #06122e;
+  --color-ac-yellow: #f6c21b;
+  --color-ac-yellow-soft: #fff4cc;
+
+  /* JADEL Showroom — red, blue, navy */
+  --color-sr-navy: #101b3b;
+  --color-sr-red: #d52b32;
+  --color-sr-red-dark: #b01f26;
+  --color-sr-blue: #1e4fd8;
+  --color-sr-mist: #f1f3f8;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+html { scroll-behavior: smooth; }
+body { background: var(--color-paper); color: var(--color-ink); -webkit-font-smoothing: antialiased; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+:focus-visible { outline: 3px solid var(--color-sr-blue); outline-offset: 2px; }
+[data-brand="academy"] :focus-visible { outline-color: var(--color-ac-yellow); }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
-}
+.container-x { width: 100%; max-width: 1240px; margin-inline: auto; padding-inline: 1rem; }
+@media (min-width: 768px) { .container-x { padding-inline: 1.5rem; } }
+
+/* Academy display type: condensed, uppercase, energetic */
+.ac-display { font-family: var(--font-academy); text-transform: uppercase; font-weight: 800; letter-spacing: -0.005em; line-height: 0.95; }
+/* Showroom display type: clean, tight retail */
+.sr-display { font-family: var(--font-showroom); font-weight: 700; letter-spacing: -0.025em; line-height: 1.05; }
+
+.ac-stripe { background: repeating-linear-gradient(-55deg, transparent 0 14px, rgb(246 194 27 / 0.08) 14px 28px); }
+
+.prose-news p { margin-block: 1em; line-height: 1.75; }
+.prose-news h2 { font-weight: 700; font-size: 1.35rem; margin-top: 1.6em; }

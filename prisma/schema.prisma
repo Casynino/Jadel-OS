@@ -1,0 +1,210 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+enum Role {
+  ADMIN // everything, incl. staff accounts and enquiries (child data)
+  EDITOR // website content only: products, news, gallery, achievements, branches
+}
+
+enum Brand {
+  JADEL
+  ACADEMY
+  SHOWROOM
+}
+
+enum ProductCategory {
+  JERSEYS_KITS
+  TRACKSUITS_TRAINING
+  FOOTBALL_BOOTS
+  SPORTS_SHOES
+  SOCKS_SHIN_GUARDS
+  EQUIPMENT_BALLS
+  CUSTOM_UNIFORMS
+  ACCESSORIES
+}
+
+enum StockStatus {
+  NOT_STATED
+  IN_STOCK
+  LOW_STOCK
+  OUT_OF_STOCK
+  MADE_TO_ORDER
+}
+
+enum EnquiryType {
+  ACADEMY_REGISTRATION
+  SHOWROOM_PRODUCT
+  CUSTOM_KIT
+  BULK_ORDER
+  GENERAL
+}
+
+enum EnquiryStatus {
+  NEW
+  IN_PROGRESS
+  CLOSED
+}
+
+enum MediaKind {
+  PHOTO
+  VIDEO
+}
+
+model User {
+  id           String    @id @default(cuid())
+  email        String    @unique
+  name         String
+  passwordHash String
+  role         Role      @default(EDITOR)
+  active       Boolean   @default(true)
+  lastLoginAt  DateTime?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+}
+
+model Branch {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  name        String
+  city        String
+  country     String
+  summary     String?
+  services    String[] // programmes / services actually offered (only confirmed ones)
+  hasAcademy  Boolean  @default(true)
+  hasShowroom Boolean  @default(false)
+  address     String?
+  phone       String?
+  whatsapp    String?
+  email       String?
+  mapUrl      String?
+  imageUrl    String?
+  sortOrder   Int      @default(0)
+  published   Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Product {
+  id          String          @id @default(cuid())
+  slug        String          @unique
+  name        String
+  category    ProductCategory
+  description String?
+  sizes       String[]
+  colours     String[]
+  variations  String[]
+  // Price in minor units (cents). Null = price not supplied -> "Price on request".
+  priceCents  Int?
+  currency    String          @default("USD")
+  stockStatus StockStatus     @default(NOT_STATED)
+  featured    Boolean         @default(false)
+  published   Boolean         @default(false)
+  images      ProductImage[]
+  createdAt   DateTime        @default(now())
+  updatedAt   DateTime        @updatedAt
+
+  @@index([category, published])
+}
+
+model ProductImage {
+  id        String  @id @default(cuid())
+  productId String
+  url       String
+  alt       String
+  sortOrder Int     @default(0)
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@index([productId])
+}
+
+model NewsPost {
+  id          String    @id @default(cuid())
+  slug        String    @unique
+  title       String
+  brand       Brand     @default(JADEL)
+  excerpt     String?
+  body        String
+  coverUrl    String?
+  coverAlt    String?
+  videoUrl    String?
+  published   Boolean   @default(false)
+  publishedAt DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@index([published, publishedAt])
+}
+
+model GalleryItem {
+  id        String    @id @default(cuid())
+  brand     Brand
+  kind      MediaKind @default(PHOTO)
+  url       String // image URL, or video embed URL (YouTube/Vimeo)
+  thumbUrl  String?
+  caption   String?
+  alt       String
+  album     String? // e.g. "Training", "Tournaments", "New arrivals"
+  // Child-privacy gate for Academy photos of identifiable players.
+  consentConfirmed Boolean @default(false)
+  published Boolean   @default(true)
+  sortOrder Int       @default(0)
+  createdAt DateTime  @default(now())
+
+  @@index([brand, published])
+}
+
+model Achievement {
+  id          String   @id @default(cuid())
+  year        Int
+  title       String
+  competition String?
+  ageGroup    String?
+  location    String?
+  highlights  String[]
+  imageUrl    String?
+  published   Boolean  @default(true)
+  sortOrder   Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Enquiry {
+  id            String        @id @default(cuid())
+  type          EnquiryType
+  status        EnquiryStatus @default(NEW)
+  name          String // parent/guardian or customer name
+  phone         String?
+  email         String?
+  message       String?
+  // Academy registration
+  playerName    String?
+  playerAge     Int?
+  playerGender  String?
+  branch        String?
+  guardianConsent Boolean     @default(false)
+  // Showroom
+  organisation  String?
+  productRef    String?
+  quantity      String?
+  ipHash        String?
+  internalNotes String?
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+
+  @@index([type, status, createdAt])
+  @@index([ipHash, createdAt])
+}
+
+// Contact details & social links. Values stay empty until JADEL supplies them.
+model Setting {
+  key       String   @id
+  value     String
+  updatedAt DateTime @updatedAt
+}

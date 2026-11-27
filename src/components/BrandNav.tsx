@@ -1,0 +1,43 @@
+"use client";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+
+const ACADEMY = [
+  ["/academy", "Overview"], ["/academy/programmes", "Programmes"], ["/academy/achievements", "Achievements"],
+  ["/academy/2034-world-cup-project", "2034 Project"], ["/academy/gallery", "Gallery"],
+] as const;
+const SHOWROOM = [
+  ["/showroom", "Overview"], ["/showroom/catalogue", "Catalogue"], ["/showroom/custom-team-kits", "Custom Team Kits"],
+  ["/showroom/bulk-orders", "Bulk Orders"], ["/showroom/gallery", "Gallery"],
+] as const;
+
+export function BrandNav({ brand }: { brand: "academy" | "showroom" }) {
+  const pathname = usePathname();
+  const items = brand === "academy" ? ACADEMY : SHOWROOM;
+  const isActive = (h: string) => (h === "/academy" || h === "/showroom" ? pathname === h : pathname.startsWith(h));
+  const academy = brand === "academy";
+  return (
+    <div className={academy ? "bg-ac-navy text-white" : "border-b border-line bg-white text-sr-navy"}>
+      <div className="container-x flex items-center gap-4">
+        <span className={`hidden shrink-0 py-3 text-sm md:inline ${academy ? "ac-display text-base text-ac-yellow" : "sr-display text-sr-red"}`}>
+          {academy ? "Football Academy" : "Showroom"}
+        </span>
+        <nav aria-label={academy ? "Academy" : "Showroom"} className="-mx-1 flex flex-1 gap-1 overflow-x-auto py-2 [scrollbar-width:none]">
+          {items.map(([href, label]) => (
+            <Link key={href} href={href} aria-current={isActive(href) ? "page" : undefined}
+              className={`shrink-0 rounded-md px-3 py-1.5 text-sm font-medium ${
+                academy
+                  ? isActive(href) ? "bg-white/10 text-ac-yellow" : "text-white/80 hover:text-white"
+                  : isActive(href) ? "bg-sr-mist text-sr-red" : "text-sr-navy/75 hover:text-sr-navy"}`}>
+              {label}
+            </Link>
+          ))}
+        </nav>
+        <Link href={academy ? "/academy/register" : "/showroom/custom-team-kits#request"}
+          className={`hidden shrink-0 rounded-md px-3.5 py-1.5 text-sm font-semibold sm:inline-flex ${academy ? "bg-ac-yellow text-ac-deep" : "bg-sr-red text-white"}`}>
+          {academy ? "Register" : "Request a kit"}
+        </Link>
+      </div>
+    </div>
+  );
+}

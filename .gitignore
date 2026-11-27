@@ -39,3 +39,8 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# client source assets (optimised copies live in public/images)
+/PHOTOS AND LOGOS */
+/public/uploads/
+!.env.example
