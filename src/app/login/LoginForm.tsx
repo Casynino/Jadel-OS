@@ -6,11 +6,11 @@ import { login } from "../admin/actions-auth";
 export function LoginForm() {
   const [error, action, pending] = useActionState(login, null);
   const [show, setShow] = useState(false);
-  const input = "h-11 w-full rounded-lg border px-3.5 text-base transition-colors focus:outline-none sm:text-sm";
+  const input = "h-10 w-full rounded-lg border px-3 text-base transition-colors focus:outline-none sm:text-sm";
   return (
-    <form action={action} className="mt-5 grid gap-2.5">
+    <form action={action} className="mt-2.5 grid gap-2">
       <label><span className="sr-only">Email</span>
-        <input placeholder="Email" name="email" type="email" autoComplete="username" inputMode="email" autoFocus required className={input} />
+        <input placeholder="Email" name="email" type="email" autoComplete="username" inputMode="email" required className={input} />
       </label>
       <label><span className="sr-only">Password</span>
         <span className="relative block">
@@ -22,7 +22,7 @@ export function LoginForm() {
         </span>
       </label>
       {error && <p role="alert" className="rounded-lg bg-red-50 px-3 py-2 text-center text-[13px] text-red-700">{error}</p>}
-      <button disabled={pending} className="btn btn-academy mt-1.5 !h-11 !min-h-0 w-full !rounded-lg !text-sm disabled:opacity-60">
+      <button disabled={pending} className="btn btn-light mt-1 !h-10 !min-h-0 w-full !rounded-lg !py-0 !text-sm disabled:opacity-60">
         {pending ? "Logging in…" : "Log in"}
       </button>
     </form>

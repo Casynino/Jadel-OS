@@ -173,9 +173,9 @@ body:has(.admin) { background: #070a14; }
 @keyframes hero-drift { from { transform: scale(1.08); } to { transform: none; } }
 .hero-drift { animation: hero-drift 2.4s cubic-bezier(.22, 1, .36, 1) both; }
 @media (prefers-reduced-motion: reduce) { .hero-drift { animation: none; } }
-/* The login card: quiet fields with a thin yellow edge on the one you are typing in */
+/* The login card: plain fields, a brighter edge on the one you are typing in. No colour. */
 .site .login-card input { background: rgb(255 255 255 / .05); border-color: rgb(255 255 255 / .12); }
-.site .login-card input:focus, .site .login-card input:focus-visible { border-color: var(--color-ac-yellow); outline: none; }
+.site .login-card input:focus, .site .login-card input:focus-visible { border-color: rgb(255 255 255 / .55); outline: none; }
 @keyframes quick-in { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
 .quick-in { animation: quick-in 0.28s cubic-bezier(0.22, 1, 0.36, 1) both; }
 @media (prefers-reduced-motion: reduce) { .rail-item, .rail-drop, .rail-tag, .quick-in { animation: none; } }
