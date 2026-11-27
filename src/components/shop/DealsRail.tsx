@@ -8,44 +8,76 @@ import { createPortal } from "react-dom";
 import { ArrowRight, X } from "lucide-react";
 import { AddToCart } from "./AddToCart";
 import { money, useCart } from "./cart";
+import type { Cutout } from "@/lib/rail-cutouts";
 
 export type RailItem = {
-  id: string; slug: string; name: string; image: string | null; category: string; optionLabel: string;
+  id: string; slug: string; name: string; image: string | null; cut: Cutout | null; category: string; optionLabel: string;
   priceCents: number; compareAtCents: number | null; currency: string; sizes: string[]; colours: string[]; outOfStock: boolean;
 };
 
 const pct = (i: RailItem) => (i.compareAtCents && i.compareAtCents > i.priceCents ? Math.round((1 - i.priceCents / i.compareAtCents) * 100) : null);
 
+/** A wooden shop hanger with a metal hook that goes over the rod. */
+function Hanger() {
+  return (
+    <svg aria-hidden viewBox="0 0 120 52" className="absolute left-1/2 top-[-5px] h-[52px] w-[120px] -translate-x-1/2 overflow-visible drop-shadow-[0_4px_4px_rgb(0_0_0/0.45)]">
+      <path d="M60 31 V24 C60 18 70 17 70 9 C70 3.5 65.5 1 60.5 1 C55.5 1 52 4 52 9" fill="none" stroke="#dfe3ea" strokeWidth="2.6" strokeLinecap="round" />
+      <path d="M60 30 C54 36 30 41 12 47 Q9 49.5 13 50 L107 50 Q111 49.5 108 47 C90 41 66 36 60 30 Z" fill="none" stroke="#c4925a" strokeWidth="5" strokeLinejoin="round" />
+      <path d="M60 31 C55 36 32 41 14 46.5" fill="none" stroke="#e8bd88" strokeWidth="1.4" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+/** A metal S-hook and a cord, for shoes and bags. */
+function Cord() {
+  return (
+    <svg aria-hidden viewBox="0 0 24 46" className="absolute left-1/2 top-[-5px] h-[46px] w-6 -translate-x-1/2 overflow-visible drop-shadow-[0_3px_3px_rgb(0_0_0/0.45)]">
+      <path d="M12 20 V15 C12 11 18 11 18 7 C18 3 15 1 12 1 C8.5 1 6 3.5 6 7" fill="none" stroke="#dfe3ea" strokeWidth="2.6" strokeLinecap="round" />
+      <path d="M12 20 V46" fill="none" stroke="#c4925a" strokeWidth="2.4" strokeLinecap="round" />
+    </svg>
+  );
+}
+
 function Hanging({ item, n, copy, big, onOpen }: { item: RailItem; n: number; copy: boolean; big?: boolean; onOpen: () => void }) {
   const off = pct(item);
+  const cut = item.cut;
+  const hang = cut?.hang ?? "clip";
+  // space above for the hook, evened out below so every name sits on one line
+  const top = hang === "hanger" ? "mt-[26px] mb-5" : hang === "own" ? "mt-[2px] mb-[44px]" : hang === "loop" ? "mt-[38px] mb-2" : "mt-[46px]";
   return (
-    <li aria-hidden={copy || undefined} className="relative shrink-0 px-2.5 sm:px-3.5">
-      {/* the hook stays on the rod; everything under it drops in, sways and swings */}
-      <span aria-hidden className="absolute left-1/2 top-0 z-10 h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-[3px] border-white/70 border-b-transparent" />
+    <li aria-hidden={copy || undefined} className="relative shrink-0 px-1.5 sm:px-2.5">
       <div className="rail-drop" style={{ animationDelay: `${(n % 9) * 70}ms` }}>
         <div className="rail-swing">
-          <div className="rail-item" style={{ animationDelay: `${-(n % 7) * 0.9}s`, animationDuration: `${4.2 + (n % 4) * 0.6}s` }}>
-            <span aria-hidden className="absolute left-1/2 top-1 h-9 w-px origin-top -translate-x-1/2 rotate-[26deg] bg-white/45" />
-            <span aria-hidden className="absolute left-1/2 top-1 h-9 w-px origin-top -translate-x-1/2 -rotate-[26deg] bg-white/45" />
+          <div className="rail-item relative" style={{ animationDelay: `${-(n % 7) * 0.9}s`, animationDuration: `${4.2 + (n % 4) * 0.6}s` }}>
             <button type="button" onClick={onOpen} tabIndex={copy ? -1 : 0} aria-label={`${item.name}, ${money(item.priceCents, item.currency)}. Open quick view`}
-              className={`group relative mt-9 block text-left ${big ? "w-36 sm:w-44 lg:w-48" : "w-32 sm:w-40 lg:w-44"}`}>
-              <span className="relative block transition-transform duration-300 ease-out group-hover:-translate-y-2 group-active:scale-95">
-                <span className="relative block aspect-[4/5] overflow-hidden rounded-2xl bg-[#f4f5f7] shadow-[0_22px_34px_-18px_rgb(0_0_0/0.75)] ring-1 ring-white/10 group-hover:ring-2 group-hover:ring-ac-yellow">
-                  {item.image ? <Image src={item.image} alt="" fill sizes="192px" draggable={false} className="object-cover" /> : <span className="grid h-full place-items-center text-sm text-[#5b6272]">Photo soon</span>}
-                  <span aria-hidden className="rail-shine" style={{ animationDelay: `${(n % 7) * 1.1}s` }} />
-                  {off && <span className="absolute left-2 top-2 rounded-md bg-sr-red px-1.5 py-0.5 text-xs font-bold tabular-nums text-white">-{off}%</span>}
-                </span>
-                {/* the swing tag */}
-                <span className="rail-tag absolute -right-2.5 top-[40%] rounded-lg bg-ac-yellow px-2 py-1 text-[13px] font-bold tabular-nums text-[#06122e] shadow-lg" style={{ animationDelay: `${-(n % 5) * 0.6}s` }}>
-                  <span aria-hidden className="absolute -top-2 left-1/2 h-2 w-px bg-white/60" />
-                  {money(item.priceCents, item.currency)}
+              className={`group relative block text-center ${big ? "w-40 sm:w-48 lg:w-52" : "w-36 sm:w-44"}`}>
+              {(hang === "hanger" || hang === "clip") && <Hanger />}
+              {hang === "loop" && <Cord />}
+              {/* turns to face you as it passes the middle of the rail */}
+              <span className="rail-turn block">
+                <span className={`relative block transition-transform duration-300 ease-out group-hover:translate-y-1 group-active:scale-95 ${top} ${big ? "h-48 sm:h-60 lg:h-64" : "h-44 sm:h-52"}`}>
+                  {cut ? (
+                    <Image src={cut.src} alt="" width={cut.width} height={cut.height} sizes="208px" draggable={false}
+                      className="mx-auto h-full w-full object-contain object-top drop-shadow-[0_18px_14px_rgb(0_0_0/0.45)]" />
+                  ) : (
+                    <>
+                      {/* no cut-out: the photo is clipped to the hanger bar */}
+                      {["left-[18%]", "right-[18%]"].map((side) => <span key={side} aria-hidden className={`absolute -top-2 z-10 h-4 w-2 rounded-sm bg-[#dfe3ea] shadow ${side}`} />)}
+                      <span className="relative block h-full overflow-hidden rounded-xl bg-[#f4f5f7] shadow-[0_18px_28px_-14px_rgb(0_0_0/0.75)]">
+                        {item.image ? <Image src={item.image} alt="" fill sizes="208px" draggable={false} className="object-cover" /> : <span className="grid h-full place-items-center text-sm text-[#5b6272]">Photo soon</span>}
+                      </span>
+                    </>
+                  )}
                 </span>
               </span>
-              <span className="mt-2.5 block truncate text-[13px] font-medium text-white sm:text-sm">{item.name}</span>
-              <span className="mt-0.5 flex items-baseline gap-2 text-[13px] tabular-nums sm:text-sm">
-                <span className="font-semibold text-white">{money(item.priceCents, item.currency)}</span>
-                {off && <span className="text-white/45 line-through">{money(item.compareAtCents!, item.currency)}</span>}
+              {/* the price tag on its string */}
+              <span className="rail-tag absolute right-1 top-[104px] z-10 rounded-md bg-ac-yellow px-2 py-1 text-left text-[13px] font-bold leading-tight tabular-nums text-[#06122e] shadow-lg" style={{ animationDelay: `${-(n % 5) * 0.6}s` }}>
+                <span aria-hidden className="absolute -top-3 left-2.5 h-3 w-px bg-white/70" />
+                {money(item.priceCents, item.currency)}
+                {off && <span className="block text-[11px] font-medium line-through opacity-60">{money(item.compareAtCents!, item.currency)}</span>}
               </span>
+              <span className="mt-7 block truncate px-1 text-[13px] font-medium text-white sm:text-sm">{item.name}</span>
+              <span className={`mt-0.5 block text-xs ${off ? "font-semibold text-[#ff8a8f]" : "text-white/50"}`}>{off ? `${off}% off` : item.category}</span>
             </button>
           </div>
         </div>
@@ -127,6 +159,14 @@ export function DealsRail({ items, big }: { items: RailItem[]; big?: boolean }) 
         s.spin += ((lean - s.angle) * 55 - s.spin * 5) * h;
         s.angle += s.spin * h;
         ul.style.transform = `translate3d(${-s.x}px,0,0)`;
+        // each item shows its side at the edges and turns to face you in the middle, like clothes on a real rail
+        const mid = el.clientWidth / 2;
+        for (const li of ul.children as HTMLCollectionOf<HTMLElement>) {
+          const turn = li.querySelector<HTMLElement>(".rail-turn");
+          if (!turn) continue;
+          const d = calm ? 0 : Math.max(-1, Math.min(1, (li.offsetLeft - s.x + li.offsetWidth / 2 - mid) / mid));
+          turn.style.transform = `perspective(700px) rotateY(${(-d * 46).toFixed(1)}deg) scale(${(1.08 - Math.abs(d) * 0.12).toFixed(3)})`;
+        }
         ul.style.setProperty("--swing", `${s.angle.toFixed(2)}deg`);
       }
       raf = requestAnimationFrame(step);
