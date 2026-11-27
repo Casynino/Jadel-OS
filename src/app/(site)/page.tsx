@@ -32,16 +32,17 @@ export default async function HomePage() {
       <section className="relative -mt-16 flex min-h-[100svh] flex-col text-white">
         <div aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-r from-black/55 via-black/15 to-transparent" />
         <div className="container-x relative flex flex-1 flex-col justify-center pb-28 pt-28 max-sm:justify-start max-sm:pt-32">
-          <h1 className="poster text-[min(5rem,19vw)] sm:text-[6.5rem] xl:text-[9rem]">
-            <span className="rise block">Small feet.</span>
-            <span className="rise rise-1 block text-ac-yellow">Big dreams.</span>
-          </h1>
-          <p className="rise rise-2 mt-5 flex flex-wrap items-center gap-x-3 gap-y-1">
-            <span className="poster flex items-center gap-2.5 text-[1.5rem] sm:text-[1.9rem]">Beijing <ArrowRight aria-hidden className="size-[0.8em] text-ac-yellow" strokeWidth={3.2} /> Zimbabwe</span>
-            <span aria-hidden className="text-white/35">·</span>
-            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-white/80">Since 2017</span>
+          {/* Where we are from sits over the words, like a dateline; one clear sentence sits under them. */}
+          <p className="rise flex flex-wrap items-center gap-x-3 gap-y-1">
+            <span aria-hidden className="h-0.5 w-6 shrink-0 bg-ac-yellow" />
+            <span className="poster flex items-center gap-2 text-[1.35rem] sm:text-[1.9rem]">Beijing <ArrowRight aria-hidden className="size-[0.8em] text-ac-yellow" strokeWidth={3.2} /> Zimbabwe</span>
+            <span className="text-sm font-medium text-white/70">Since 2017</span>
           </p>
-          <p className="rise rise-3 mt-4 max-w-[24rem] text-[15px] leading-relaxed text-white/85 max-sm:hidden">
+          <h1 className="poster mt-5 text-[clamp(3.6rem,20.5vw,5.4rem)] leading-[0.86] sm:mt-6 sm:text-[6.5rem] xl:text-[9rem]">
+            <span className="rise rise-1 block">Small feet.</span>
+            <span className="rise rise-2 block text-ac-yellow">Big dreams.</span>
+          </h1>
+          <p className="rise rise-3 mt-6 max-w-[26rem] text-lg leading-relaxed text-white/85 sm:text-xl">
             Zimbabwe’s young footballers, coached to take on the world.
           </p>
         </div>
