@@ -31,7 +31,7 @@ export default async function PanelLayout({ children }: { children: React.ReactN
     ...(isAdmin ? [{ title: "Money", icon: "money" as const, items: [money, expenses] }] : []),
     { title: "Academy", icon: "academy", items: [...(isAdmin ? [messages] : []), { href: "/admin/achievements", label: "Trophies", icon: "trophies" }, { href: "/admin/branches", label: "Branches", icon: "branches" }] },
     { title: "Website", icon: "website", items: [news, photos, { href: "/", label: "View site", icon: "site" }] },
-    ...(isAdmin ? [{ title: "Settings", icon: "settings" as const, items: [{ href: "/admin/settings", label: "Contacts", icon: "settings" as const }, { href: "/admin/users", label: "Staff", icon: "users" as const }] }] : []),
+    { title: "Settings", icon: "settings", items: [{ href: "/admin/profile", label: "My profile", icon: "profile" }, ...(isAdmin ? [{ href: "/admin/settings", label: "Contacts", icon: "settings" as const }, { href: "/admin/users", label: "Staff", icon: "users" as const }] : [])] },
   ];
   const tabs = isAdmin ? [home, orders, { ...money, label: "Money" }, messages, products] : [home, products, news, photos];
   const today = new Date().toLocaleDateString("en-GB", { timeZone: "Africa/Harare", weekday: "short", day: "numeric", month: "short" });

@@ -5,9 +5,9 @@
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Award, ChevronDown, ChevronLeft, ChevronRight, ExternalLink, GraduationCap, Globe, Image as ImageIcon, Inbox, LayoutGrid, LogOut, MapPin, Menu, Newspaper, Package, Receipt, Search, Settings, ShoppingBag, ShoppingCart, SlidersHorizontal, Users, Wallet, X } from "lucide-react";
+import { Award, ChevronDown, ChevronLeft, ChevronRight, ExternalLink, GraduationCap, Globe, Image as ImageIcon, Inbox, LayoutGrid, LogOut, MapPin, Menu, Newspaper, Package, Receipt, Search, Settings, ShoppingBag, ShoppingCart, SlidersHorizontal, UserRound, Users, Wallet, X } from "lucide-react";
 
-const ICONS = { home: LayoutGrid, products: Package, orders: ShoppingBag, finance: Wallet, expenses: Receipt, news: Newspaper, gallery: ImageIcon, trophies: Award, branches: MapPin, enquiries: Inbox, settings: Settings, users: Users, site: ExternalLink };
+const ICONS = { home: LayoutGrid, products: Package, orders: ShoppingBag, finance: Wallet, expenses: Receipt, news: Newspaper, gallery: ImageIcon, trophies: Award, branches: MapPin, enquiries: Inbox, settings: Settings, users: Users, profile: UserRound, site: ExternalLink };
 const GROUP_ICONS = { selling: ShoppingCart, money: Wallet, academy: GraduationCap, website: Globe, settings: SlidersHorizontal };
 export type NavItem = { href: string; label: string; icon: keyof typeof ICONS; badge?: number };
 export type NavGroup = { title: string; icon?: keyof typeof GROUP_ICONS; items: NavItem[] };
@@ -133,11 +133,9 @@ export function AdminSidebar({ groups, tabs, user, logout, today }: Props) {
           })}
         </nav>
         <div className="mt-2 shrink-0 border-t border-white/10 pt-2">
-          {!icons && (
-            user.role === "ADMIN"
-              ? <Link href="/admin/users" replace={sheet} className="flex h-10 items-center justify-between gap-2 rounded-lg px-4 text-sm font-semibold hover:bg-white/[0.05]"><span className="truncate">{user.name}</span><ChevronRight className="h-4 w-4 shrink-0 text-white/35" aria-hidden /></Link>
-              : <p className="truncate px-4 py-2 text-sm font-semibold">{user.name}</p>
-          )}
+          <Link href="/admin/profile" replace={sheet} title="My profile" className={`flex h-10 items-center rounded-lg text-sm font-semibold hover:bg-white/[0.05] ${icons ? "justify-center" : "justify-between gap-2 px-4"}`}>
+            {icons ? <><span className="grid h-7 w-7 place-items-center rounded-full bg-ac-yellow text-xs font-bold text-ac-deep">{user.name.trim()[0]?.toUpperCase()}</span><span className="sr-only">My profile</span></> : <><span className="truncate">{user.name}</span><ChevronRight className="h-4 w-4 shrink-0 text-white/35" aria-hidden /></>}
+          </Link>
           <form action={logout}><button title="Sign out" className={`flex h-10 w-full items-center rounded-lg text-sm font-medium text-[#ff8a8f] hover:bg-white/[0.05] ${icons ? "justify-center" : "gap-3 px-4"}`}><LogOut className="h-[17px] w-[17px]" aria-hidden />{icons ? <span className="sr-only">Sign out</span> : "Sign out"}</button></form>
         </div>
       </div>
