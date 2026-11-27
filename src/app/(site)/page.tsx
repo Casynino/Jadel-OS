@@ -3,9 +3,9 @@ import Link from "next/link";
 import { ArrowRight, ChevronDown } from "lucide-react";
 import { Rail } from "@/components/home/Rail";
 import { CountUp, Reveal, RevealWords, ScrollProgress, Tilt } from "@/components/motion";
-import { ProductCard } from "@/components/shop/ShopCards";
+import { DealsRail } from "@/components/shop/DealsRail";
+import { railItems } from "@/lib/rail";
 import { PROGRAMMES } from "@/lib/content";
-import { db } from "@/lib/db";
 import { getAchievements } from "@/lib/queries";
 
 export const revalidate = 300;
@@ -22,10 +22,7 @@ const JOURNEY = [
 
 
 export default async function HomePage() {
-  const [achievements, picks] = await Promise.all([
-    getAchievements(),
-    db.product.findMany({ where: { published: true, featured: true }, include: { images: { orderBy: { sortOrder: "asc" }, take: 2 } }, orderBy: { updatedAt: "desc" }, take: 10 }),
-  ]);
+  const [achievements, picks] = await Promise.all([getAchievements(), railItems()]);
   const cups = achievements.filter((a) => a.competition);
   const ages = PROGRAMMES.filter((p) => p.group === "age");
 
@@ -162,13 +159,11 @@ export default async function HomePage() {
       {/* ---- Shop ---- */}
       {picks.length > 0 && (
         <section className="container-x pt-20 md:pt-28">
-          <div className="mb-8 flex flex-wrap items-end justify-between gap-4 md:pr-28">
-            <RevealWords text="Gear up." className={TITLE} />
+          <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+            <RevealWords text="Deals on the rail." className={TITLE} accentFrom={3} />
             <Link href="/shop" className={MORE}>Visit the shop <ArrowRight className="size-4" /></Link>
           </div>
-          <Rail label="Top picks" dark>
-            {picks.map((p) => <div key={p.id} role="listitem" className="w-[62%] shrink-0 snap-start sm:w-[36%] lg:w-[23.6%]"><ProductCard p={p} size="sm" /></div>)}
-          </Rail>
+          <DealsRail items={picks} />
         </section>
       )}
 

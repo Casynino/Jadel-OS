@@ -6,6 +6,8 @@ import { db } from "@/lib/db";
 import { discountPct, formatPrice } from "@/lib/format";
 import { getSettings } from "@/lib/settings";
 import { ProductCard } from "./ShopCards";
+import { DealsRail } from "./DealsRail";
+import { railItems } from "@/lib/rail";
 
 const FOOTBALL = "/shop/all?c=jerseys-and-team-kits,football-boots,footballs-and-training-equipment,socks-and-shin-guards";
 
@@ -42,7 +44,8 @@ function Head({ title, href, link }: { title: string; href?: string; link?: stri
 
 export async function ShopHome() {
   const inc = { images: { orderBy: { sortOrder: "asc" as const }, take: 2 } };
-  const [picks, onSale, newest, s, counts] = await Promise.all([
+  const [rail, picks, onSale, newest, s, counts] = await Promise.all([
+    railItems(),
     db.product.findMany({ where: { published: true, featured: true }, include: inc, orderBy: { updatedAt: "desc" }, take: 12 }),
     db.product.findMany({ where: { published: true, compareAtCents: { not: null }, priceCents: { not: null } }, include: inc, take: 12 }),
     db.product.findMany({ where: { published: true }, include: inc, orderBy: { createdAt: "desc" }, take: 8 }),
@@ -97,12 +100,10 @@ export async function ShopHome() {
           </section>
         )}
 
-        {sale.length > 0 && (
+        {rail.length > 0 && (
           <section className="pt-16">
-            <Head title="On sale now" href="/shop/all?sale=1" link="All offers" />
-            <Rail label="Sale">
-              {sale.map((p) => <div key={p.id} role="listitem" className="w-[62%] shrink-0 snap-start sm:w-[36%] lg:w-[23.6%]"><ProductCard p={p} size="sm" /></div>)}
-            </Rail>
+            <Head title="Deals on the rail" href="/shop/all?sale=1" link="All offers" />
+            <DealsRail items={rail} />
           </section>
         )}
 
