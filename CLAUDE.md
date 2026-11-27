@@ -44,7 +44,7 @@ Next.js 15 (App Router) · TypeScript · Tailwind v4 · Prisma 6 · PostgreSQL (
 ## Admin design (ZELab layout, JADEL colours)
 - Nino: copy ZELab's arrangement, NOT its colours. JADEL admin = navy ground, blue/red light, yellow active marks. Cards from `components/admin/ui.tsx`, SVG charts in `components/admin/charts.tsx` (no chart library).
 - Menu words are short and everyday: Home; Selling (Orders, Products); Money (Overview, Expenses); Academy (Messages, Trophies, Branches); Website (News, Photos, View site); Settings (Contacts, Staff). Page titles match. Sidebar copies ZELab: underlined search with ⌘K, tree lines, no big logo, name + Sign out at the foot.
-- Computer: floating sidebar that folds to an icon rail (remembered). Phone and iPad portrait: top bar (menu, back, forward), slide-in menu closed by the phone's Back button, bottom tab bar. Check every admin page at 390, 820, 1024, 1349 and 1519 px.
+- Computer: the sidebar is a folded icon rail every time the admin opens (Nino: never open by default); the arrow unfolds it. Phone and iPad portrait: top bar (menu, back, forward), slide-in menu closed by the phone's Back button, bottom tab bar. Check every admin page at 390, 820, 1024, 1349 and 1519 px.
 
 ## Roles
 - ADMIN: everything, incl. enquiries, contact settings, staff accounts.

@@ -1,6 +1,6 @@
 "use client";
 // The admin's way around, built like an app.
-//  Computer: a floating panel that folds to a rail of icons (remembered on this device).
+//  Computer: a rail of icons when the admin opens; the arrow unfolds it into the full panel.
 //  Phone and iPad: a top bar with menu, back and forward; a slide-in menu; and a tab bar along the bottom.
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
@@ -19,18 +19,13 @@ export function AdminSidebar({ groups, tabs, user, logout, today }: Props) {
   const router = useRouter();
   const [q, setQ] = useState("");
   const [open, setOpen] = useState(false);
-  const [rail, setRail] = useState(false);
+  const [rail, setRail] = useState(true);   // every visit starts folded (Nino, 27 Nov 2026)
   const [folds, setFolds] = useState<Record<string, boolean>>({});   // what the person opened or shut
   const tab = useSearchParams().get("tab");
   const input = useRef<HTMLInputElement>(null);
   const drawerEntry = useRef(false);
 
-  useEffect(() => {
-    let saved: string | null = null;
-    try { saved = localStorage.getItem("jadel-admin-rail"); } catch { /* private window */ }
-    setRail(saved ? saved === "1" : window.innerWidth < 1280);
-  }, []);
-  const fold = (v: boolean) => { setRail(v); try { localStorage.setItem("jadel-admin-rail", v ? "1" : "0"); } catch { /* private window */ } };
+  const fold = (v: boolean) => setRail(v);
 
   // The phone's own Back button closes the menu instead of leaving the page.
   const openMenu = () => { setOpen(true); window.history.pushState({ ...window.history.state, menu: true }, ""); drawerEntry.current = true; };
