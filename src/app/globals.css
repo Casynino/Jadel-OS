@@ -98,6 +98,9 @@ body:has(.site) { background: #050a18; }
 @media (min-width: 768px) {
   :is(.site,.admin) .bg-white, :is(.site,.admin) .bg-paper, :is(.site,.admin) .bg-sr-mist { background: rgb(9 15 32 / .62); backdrop-filter: blur(16px) saturate(1.2); -webkit-backdrop-filter: blur(16px) saturate(1.2); }
 }
+/* Shop pages: the stadium stays, but sits back behind a dark veil so product names, prices and filters read clearly. */
+body:has([data-brand="showroom"]) .pitch-scene::after { content: ""; position: absolute; inset: 0; background: rgb(5 10 24 / .66); }
+.site [data-brand="showroom"] :is(.bg-white, .bg-paper, .bg-sr-mist) { background: rgb(11 18 36 / .86); }
 :is(.site,.admin) .hover\:bg-sr-mist:hover, :is(.site,.admin) .hover\:bg-paper:hover, :is(.site,.admin) .hover\:bg-line:hover { background: rgb(255 255 255 / .07); }
 :is(.site,.admin) .bg-line { background: rgb(255 255 255 / .1); }
 :is(.site,.admin) [class*="ring-ink/"], :is(.site,.admin) .ring-line, :is(.site,.admin) [class*="ring-sr-navy/"] { --tw-ring-color: rgb(255 255 255 / .12); }
