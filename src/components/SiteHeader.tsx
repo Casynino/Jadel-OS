@@ -96,11 +96,6 @@ export function SiteHeader() {
     return () => { window.removeEventListener("keydown", k); window.removeEventListener("scroll", s); };
   }, []);
   useEffect(() => { document.body.style.overflow = open ? "hidden" : ""; }, [open]);
-  useEffect(() => {
-    const o = () => setOpen(true);
-    window.addEventListener("jadel:menu", o);
-    return () => window.removeEventListener("jadel:menu", o);
-  }, []);
 
   const active = (h: string) => pathname === h || (h !== "/" && pathname.startsWith(h));
   const overlay = !scrolled && !mega && !open;
@@ -125,9 +120,9 @@ export function SiteHeader() {
 
           <div className="flex items-center gap-1">
             <Link href="/shop" aria-label="Search the shop" className="grid h-10 w-10 place-items-center rounded-full hover:bg-white/10"><Search className="h-[18px] w-[18px]" /></Link>
-            <CartButton className="hidden md:grid" />
+            <CartButton />
             <Link href="/login" className="ml-3 hidden text-[15px] font-medium text-white/80 transition-colors hover:text-white md:inline">Log in</Link>
-            <button type="button" className="-mr-2 hidden h-10 w-10 place-items-center rounded-full hover:bg-white/10 md:grid xl:hidden" aria-label="Open menu" aria-expanded={open} onClick={() => setOpen(true)}>
+            <button type="button" className="-mr-2 grid h-10 w-10 place-items-center rounded-full hover:bg-white/10 xl:hidden" aria-label="Open menu" aria-expanded={open} onClick={() => setOpen(true)}>
               <Menu className="h-6 w-6" />
             </button>
           </div>

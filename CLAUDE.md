@@ -15,7 +15,7 @@ Next.js 15 (App Router) · TypeScript · Tailwind v4 · Prisma 6 · PostgreSQL (
 - Showcase products: `npm run db:seed:showcase` adds 58 stock-photo products flagged `sample: true` with SAMPLE prices (Unsplash licence, credits in `public/images/stock/CREDITS.json`). They must be confirmed or removed before launch (Admin › Products, or `npm run db:remove:showcase`). The script refuses to run in production. No big empty banners — pages without a photo get a slim title. No decorative shapes: no diagonal stripes, ball line-art, giant faded numbers, glows, hover zooms, uppercase tracked micro-labels.
 - Inner pages (shop, all Academy pages, about, contact) dim the stadium with a veil (`data-page` / `data-brand="showroom"` in globals.css) and use solid `bg-[#0b1220]/90` panels in full, aligned grids. Nino rejected text straight on the bright pitch, oversized logo boxes, narrow centred cards and a tall footer. Achievement cards use an academy photo until staff upload the real one in Admin › Achievements.
 - Section labels use `<Label>` (short coloured rule = signature: yellow Academy, red Shop). Buttons use `.btn` + variant classes (in `@layer components` so Tailwind utilities like `hidden` still win).
-- Phones must feel like an app: bottom `TabBar`, installable (`app/manifest.ts`).
+- Public site on phones: NO bottom tab bar (Nino removed it 2026-11-27; bottom tabs are for the admin only). The header carries search, bag and a burger that opens the full menu. Still installable (`app/manifest.ts`).
 - Check every change at 390, 820, 1349 and 1519 px wide: no sideways scroll, no overlapping text.
 - The shop's real name is **JADEL FA Sports** (from its Facebook page). Some URLs/keys still say `showroom` (kept on purpose).
 
