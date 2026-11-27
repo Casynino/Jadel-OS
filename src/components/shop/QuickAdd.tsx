@@ -1,5 +1,5 @@
 "use client";
-import { Check, Plus } from "lucide-react";
+import { Check, ShoppingBag } from "lucide-react";
 import { useState } from "react";
 import { useCart } from "./cart";
 
@@ -15,8 +15,8 @@ export function QuickAdd({ p }: { p: { id: string; slug: string; name: string; i
         cart.add({ productId: p.id, slug: p.slug, name: p.name, image: p.image, priceCents: p.priceCents, currency: p.currency, qty: 1 });
         setDone(true); setTimeout(() => setDone(false), 1500);
       }}
-      className="absolute bottom-3 right-3 grid h-10 w-10 place-items-center rounded-full bg-[#fff] text-[#0b1220] shadow-lg transition-transform active:scale-95">
-      {done ? <Check className="h-[18px] w-[18px]" /> : <Plus className="h-[18px] w-[18px]" />}
+      className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#fff] text-[#0b1220] transition-transform active:scale-95">
+      {done ? <Check className="h-[18px] w-[18px]" /> : <ShoppingBag className="h-[18px] w-[18px]" />}
     </button>
   );
 }

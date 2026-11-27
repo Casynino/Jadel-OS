@@ -3,7 +3,7 @@ import { useState } from "react";
 import { Minus, Plus, ShoppingBag } from "lucide-react";
 import { useCart } from "./cart";
 
-type P = { id: string; slug: string; name: string; image?: string; priceCents: number; currency: string; sizes: string[]; colours: string[]; outOfStock: boolean };
+type P = { optionLabel?: string; id: string; slug: string; name: string; image?: string; priceCents: number; currency: string; sizes: string[]; colours: string[]; outOfStock: boolean };
 
 function Options({ label, values, value, onChange, error }: { label: string; values: string[]; value?: string; onChange: (v: string) => void; error?: boolean }) {
   return (
@@ -45,7 +45,7 @@ export function AddToCart({ p }: { p: P }) {
   return (
     <div className="grid gap-5">
       {p.sizes.length > 0 && <Options label="Size" values={p.sizes} value={size} onChange={setSize} error={tried && needSize} />}
-      {p.colours.length > 0 && <Options label="Colour" values={p.colours} value={colour} onChange={setColour} error={tried && needColour} />}
+      {p.colours.length > 0 && <Options label={p.optionLabel ?? "Colour"} values={p.colours} value={colour} onChange={setColour} error={tried && needColour} />}
       <div className="flex flex-wrap items-center gap-3">
         <div className="inline-flex h-12 items-center rounded-[10px] ring-1 ring-ink/15">
           <button type="button" aria-label="Decrease quantity" className="grid h-12 w-11 place-items-center" onClick={() => setQty((q) => Math.max(1, q - 1))}><Minus className="h-4 w-4" /></button>

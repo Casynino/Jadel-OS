@@ -34,10 +34,13 @@ export default async function ProductEdit({ params, searchParams }: { params: Pr
           <Field label="Price" hint="Leave empty for “Price on request”. Only enter prices supplied by JADEL.">
             <input name="price" inputMode="decimal" defaultValue={p?.priceCents != null ? (p.priceCents / 100).toFixed(2) : ""} className={inputCls} placeholder="e.g. 25.00" />
           </Field>
+          <Field label="Was price (optional)" hint="For a sale: the old price. Shown crossed out with the % saved.">
+            <input name="was" inputMode="decimal" defaultValue={p?.compareAtCents != null ? (p.compareAtCents / 100).toFixed(2) : ""} className={inputCls} placeholder="e.g. 25.00" />
+          </Field>
           <Field label="Currency"><input name="currency" defaultValue={p?.currency ?? "USD"} maxLength={3} className={inputCls} /></Field>
           <Field label="Description" full><textarea name="description" rows={5} defaultValue={p?.description ?? ""} className={inputCls} /></Field>
           <Field label="Sizes" hint="Separate with commas, e.g. S, M, L, XL"><input name="sizes" defaultValue={p?.sizes.join(", ")} className={inputCls} /></Field>
-          <Field label="Colours" hint="Separate with commas"><input name="colours" defaultValue={p?.colours.join(", ")} className={inputCls} /></Field>
+          <Field label="Colours or clubs" hint="Separate with commas. For jerseys, list the clubs/teams."><input name="colours" defaultValue={p?.colours.join(", ")} className={inputCls} /></Field>
           <Field label="Variations / options" hint="e.g. Long sleeve, Short sleeve" full><input name="variations" defaultValue={p?.variations.join(", ")} className={inputCls} /></Field>
           <ImageInput name="images" multiple label="Add photos" />
           <Check name="featured" label="Featured" hint="Shown on the Shop overview page" defaultChecked={p?.featured} />

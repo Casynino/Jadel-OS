@@ -107,6 +107,8 @@ model Product {
   variations  String[]
   // Price in minor units (cents). Null = price not supplied -> "Price on request".
   priceCents  Int?
+  // Optional "was" price for sales. Shown crossed out only when higher than priceCents.
+  compareAtCents Int?
   currency    String          @default("USD")
   stockStatus StockStatus     @default(NOT_STATED)
   featured    Boolean         @default(false)

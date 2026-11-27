@@ -18,7 +18,7 @@ export default async function ShowroomPage() {
   const [featured, covers, counts, s] = await Promise.all([getProducts({ featured: true, take: 4 }), getCategoryCovers(), getCategoryCounts(), getSettings()]);
   return (
     <>
-      <ShowroomHero eyebrow="About JADEL FA Sports · Opened 2025" title="Authentic sportswear and equipment in Harare"
+      <ShowroomHero image="/images/shop/storefront.jpg" imageAlt="The JADEL FA Sports shop in Emerald Hill, Harare" eyebrow="About JADEL FA Sports · Opened 2025" title="Authentic sportswear and equipment in Harare"
         text="We supply football kits, sportswear, footwear, training equipment and accessories — to individual buyers and to organisations ordering in bulk.">
         <Link href="/shop" className="btn btn-shop">Shop now</Link>
         <WhatsAppButton number={s.showroom_whatsapp} text="Hello JADEL FA Sports, I would like to enquire about your products." />

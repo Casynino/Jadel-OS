@@ -37,9 +37,10 @@ async function main() {
     academy_phone: "+263 78 617 5049",
     academy_whatsapp: "263786175049",
     showroom_phone: "+263 78 680 8231",
-    showroom_whatsapp: "263786808231",
+    showroom_whatsapp: "263786770780", // the order number on their posters
     showroom_email: "marketingjadelfa@gmail.com",
-    showroom_address: "32 Golden Stairs Road, Emerald Hill, Harare",
+    showroom_address: "32 Golden Stairs Road, Emerald Hill, Harare (along 2nd Street Extension — use the Kirytan Bar entrance)",
+    youtube_url: "https://www.youtube.com/@JadelSports",
     facebook_url: "https://www.facebook.com/people/Jadel-Football-Academy/100086018149082/",
     facebook_shop_url: "https://www.facebook.com/people/JADEL-FA-Sports/61585391871328/",
   };

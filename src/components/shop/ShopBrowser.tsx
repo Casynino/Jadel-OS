@@ -1,4 +1,8 @@
+import Image from "next/image";
 import Link from "next/link";
+import { Rail } from "@/components/home/Rail";
+import { db } from "@/lib/db";
+import { discountPct, formatPrice } from "@/lib/format";
 import type { ProductCategory } from "@prisma/client";
 import { ArrowRight, MessageCircle, Search, Store, Truck } from "lucide-react";
 import { CATEGORIES } from "@/lib/content";
@@ -20,32 +24,55 @@ export async function ShopBrowser({ sp, category, title, intro }: { sp: SP; cate
   const options = CATEGORIES.map((c) => ({ slug: c.slug, name: c.name, group: c.group, count: facets.counts.get(c.key) ?? 0 }));
   const active = current.c.length + (f.size ? 1 : 0) + (f.min != null || f.max != null ? 1 : 0) + (f.inStock ? 1 : 0);
   const filterProps = { basePath, categories: options, sizes: facets.sizes, current, fixedCategory: !!category };
+  const landing = !category && !f.q && active === 0;
+  const picks = landing ? await db.product.findMany({ where: { published: true, featured: true }, include: { images: { orderBy: { sortOrder: "asc" }, take: 2 } }, orderBy: { updatedAt: "desc" }, take: 10 }) : [];
+  const sale = (await db.product.findMany({ where: { published: true, compareAtCents: { not: null }, priceCents: { not: null } }, select: { slug: true, name: true, priceCents: true, compareAtCents: true, currency: true } }))
+    .filter((x) => discountPct(x.priceCents, x.compareAtCents)).sort((a, b) => discountPct(b.priceCents, b.compareAtCents)! - discountPct(a.priceCents, a.compareAtCents)!)[0];
 
   return (
     <div className="container-x pb-16 pt-8">
-      {/* Slim header: title, search, service line */}
-      <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
-        <div>
+      {sale && (
+        <Link href={`/shop/product/${sale.slug}`} className="mb-6 flex items-center justify-center gap-2 rounded-xl bg-ac-yellow px-4 py-2.5 text-center text-sm font-semibold text-[#06122e]">
+          Clearance sale · {sale.name.replace(/ — Clearance$/, "")} now {formatPrice(sale.priceCents, sale.currency)} <span className="font-normal line-through opacity-70">{formatPrice(sale.compareAtCents, sale.currency)}</span> →
+        </Link>
+      )}
+      <div className={`grid gap-6 ${landing ? "lg:grid-cols-[1fr_400px] lg:items-stretch" : ""}`}>
+        <div className="flex flex-col justify-end">
           <nav aria-label="Breadcrumb" className="text-sm text-white/55">
             <Link href="/shop" className="hover:text-white">Shop</Link>{cat && <> / <span className="text-white/80">{cat.name}</span></>}
           </nav>
           <h1 className="ac-display mt-2 text-5xl sm:text-6xl">{f.q ? `“${f.q}”` : title}</h1>
           {intro && <p className="mt-2 max-w-xl text-white/70">{intro}</p>}
+          <form action={basePath} className="mt-5 flex h-12 w-full max-w-xl overflow-hidden rounded-xl ring-1 ring-white/15">
+            <label htmlFor="shop-search" className="sr-only">Search products</label>
+            <input id="shop-search" name="q" defaultValue={f.q} placeholder="Search products" className="min-w-0 flex-1 !border-0 !bg-white/[0.06] px-4 text-[15px]" />
+            <button aria-label="Search" className="grid w-12 place-items-center bg-white/[0.06] text-white/80 hover:text-white"><Search className="h-[18px] w-[18px]" /></button>
+          </form>
+          <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/65">
+            <li className="flex items-center gap-2"><Truck className="h-4 w-4" aria-hidden />Delivery in Harare</li>
+            <li className="flex items-center gap-2"><Store className="h-4 w-4" aria-hidden />Free collection in store</li>
+            <li className="flex items-center gap-2"><MessageCircle className="h-4 w-4" aria-hidden />Order confirmed on WhatsApp</li>
+          </ul>
         </div>
-        <form action={basePath} className="flex h-12 w-full overflow-hidden rounded-xl ring-1 ring-white/15 lg:w-96">
-          <label htmlFor="shop-search" className="sr-only">Search products</label>
-          <input id="shop-search" name="q" defaultValue={f.q} placeholder="Search products" className="min-w-0 flex-1 !border-0 !bg-white/[0.06] px-4 text-[15px]" />
-          <button aria-label="Search" className="grid w-12 place-items-center bg-white/[0.06] text-white/80 hover:text-white"><Search className="h-[18px] w-[18px]" /></button>
-        </form>
+        {landing && (
+          <div className="relative isolate flex min-h-60 flex-col justify-end overflow-hidden rounded-2xl p-5 ring-1 ring-white/10">
+            <Image src="/images/shop/storefront.jpg" alt="The JADEL FA Sports shop in Emerald Hill, Harare" fill sizes="(min-width:1024px) 400px, 100vw" className="-z-10 object-cover object-[50%_70%]" />
+            <div className="absolute inset-0 -z-10 bg-gradient-to-t from-black/90 via-black/40 to-transparent" />
+            <p className="text-sm font-medium text-ac-yellow">Visit the shop</p>
+            {s.showroom_address && <p className="mt-1 flex items-start gap-2 text-sm text-white/85"><MapPin className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />{s.showroom_address}</p>}
+            {s.showroom_phone && <a href={`tel:${s.showroom_phone.replace(/\s/g, "")}`} className="mt-1 flex items-center gap-2 text-sm text-white/85 hover:text-white"><Phone className="h-4 w-4" aria-hidden />{s.showroom_phone}</a>}
+          </div>
+        )}
       </div>
 
-      <ul className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/65">
-        {s.showroom_address && <li className="flex items-center gap-2"><MapPin className="h-4 w-4" aria-hidden />{s.showroom_map_url ? <a href={s.showroom_map_url} target="_blank" rel="noopener noreferrer" className="hover:text-white">{s.showroom_address}</a> : s.showroom_address}</li>}
-        {s.showroom_phone && <li className="flex items-center gap-2"><Phone className="h-4 w-4" aria-hidden /><a href={`tel:${s.showroom_phone.replace(/\s/g, "")}`} className="hover:text-white">{s.showroom_phone}</a></li>}
-        <li className="flex items-center gap-2"><Truck className="h-4 w-4" aria-hidden />Delivery in Harare</li>
-        <li className="flex items-center gap-2"><Store className="h-4 w-4" aria-hidden />Free collection in store</li>
-        <li className="flex items-center gap-2"><MessageCircle className="h-4 w-4" aria-hidden />Order confirmed on WhatsApp</li>
-      </ul>
+      {picks.length > 0 && (
+        <section className="mt-12">
+          <h2 className="mb-6 text-2xl font-semibold">Top picks</h2>
+          <Rail label="Top picks">
+            {picks.map((p) => <div key={p.id} role="listitem" className="w-[62%] shrink-0 snap-start sm:w-[36%] lg:w-[23.5%]"><ProductCard p={p} size="sm" /></div>)}
+          </Rail>
+        </section>
+      )}
 
       {/* Category chips */}
       <nav aria-label="Categories" className="-mx-4 mt-6 overflow-x-auto px-4 [scrollbar-width:none] md:-mx-6 md:px-6">
@@ -75,6 +102,7 @@ export async function ShopBrowser({ sp, category, title, intro }: { sp: SP; cate
             </div>
           </div>
 
+          {landing && <h2 className="sr-only">All products</h2>}
           {products.length > 0 ? (
             <div className="grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-5 md:grid-cols-3 xl:grid-cols-4">
               {products.map((p) => <ProductCard key={p.id} p={p} />)}

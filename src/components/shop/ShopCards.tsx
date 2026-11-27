@@ -3,7 +3,7 @@ import Link from "next/link";
 import type { Product, ProductImage } from "@prisma/client";
 import { ArrowRight } from "lucide-react";
 import { categoryByKey, type Category } from "@/lib/content";
-import { formatPrice, STOCK_LABEL } from "@/lib/format";
+import { discountPct, formatPrice, STOCK_LABEL } from "@/lib/format";
 import { QuickAdd } from "./QuickAdd";
 
 export function CategoryTile({ c, cover, count, size = "md" }: { c: Category; i?: number; cover?: { url: string; alt: string }; count?: number; size?: "md" | "lg" }) {
@@ -31,28 +31,38 @@ export function CategoryTile({ c, cover, count, size = "md" }: { c: Category; i?
   );
 }
 
-export function ProductCard({ p }: { p: Product & { images: ProductImage[] } }) {
+export function ProductCard({ p, size = "md" }: { p: Product & { images: ProductImage[] }; size?: "md" | "sm" }) {
   const [img, alt2] = p.images;
   const price = formatPrice(p.priceCents, p.currency);
+  const was = discountPct(p.priceCents, p.compareAtCents) ? formatPrice(p.compareAtCents, p.currency) : null;
+  const off = discountPct(p.priceCents, p.compareAtCents);
   const stock = STOCK_LABEL[p.stockStatus];
   const simple = p.priceCents != null && !p.sizes.length && !p.colours.length && p.stockStatus !== "OUT_OF_STOCK";
   return (
-    <Link href={`/shop/product/${p.slug}`} className="group flex flex-col">
-      <div className="relative aspect-square overflow-hidden rounded-2xl bg-white/[0.06] ring-1 ring-white/10">
+    <Link href={`/shop/product/${p.slug}`} className="group flex h-full flex-col overflow-hidden rounded-2xl bg-white/[0.04] ring-1 ring-white/10 transition-colors hover:bg-white/[0.07]">
+      <div className="relative aspect-square overflow-hidden bg-[#f4f5f7]">
         {img ? (
           <>
-            <Image src={img.url} alt={img.alt} fill sizes="(min-width:1280px) 22vw, (min-width:768px) 30vw, 48vw" className="object-cover" />
-            {alt2 && <Image src={alt2.url} alt="" fill sizes="(min-width:1280px) 22vw, (min-width:768px) 30vw, 48vw" className="object-cover opacity-0 transition-opacity duration-300 group-hover:opacity-100" />}
+            <Image src={img.url} alt={img.alt} fill sizes={size === "sm" ? "(min-width:1024px) 18vw, 45vw" : "(min-width:1280px) 22vw, (min-width:768px) 30vw, 48vw"} className="object-cover" />
+            {alt2 && <Image src={alt2.url} alt="" fill sizes="(min-width:1280px) 22vw, 48vw" className="object-cover opacity-0 transition-opacity duration-300 group-hover:opacity-100" />}
           </>
-        ) : <div className="grid h-full place-items-center text-sm text-white/45">Photo coming soon</div>}
-        {stock && <span className={`absolute left-3 top-3 rounded-md px-2 py-1 text-xs font-semibold ${p.stockStatus === "LOW_STOCK" ? "bg-sr-red text-white" : "bg-black/60 text-white backdrop-blur"}`}>{stock}</span>}
-        {simple && <QuickAdd p={{ id: p.id, slug: p.slug, name: p.name, image: img?.url, priceCents: p.priceCents!, currency: p.currency }} />}
+        ) : <div className="grid h-full place-items-center text-sm text-[#5b6272]">Photo coming soon</div>}
+        <div className="absolute left-2.5 top-2.5 flex flex-wrap gap-1.5">
+          {off && <span className="rounded-md bg-sr-red px-2 py-1 text-xs font-bold tabular-nums text-white">-{off}%</span>}
+          {stock && p.stockStatus !== "IN_STOCK" && <span className={`rounded-md px-2 py-1 text-xs font-semibold ${p.stockStatus === "LOW_STOCK" ? "bg-ac-yellow text-[#06122e]" : "bg-[#0b1220]/80 text-white"}`}>{stock}</span>}
+        </div>
       </div>
-      <p className="mt-3 text-[13px] text-white/55">{categoryByKey(p.category).name}</p>
-      <h3 className="mt-0.5 line-clamp-2 font-medium leading-snug text-white">{p.name}</h3>
-      <div className="mt-1.5 flex items-center justify-between gap-2">
-        <p className="font-semibold tabular-nums text-white">{price ?? <span className="text-sm font-normal text-white/55">Price on request</span>}</p>
-        {!simple && p.priceCents != null && p.stockStatus !== "OUT_OF_STOCK" && (p.sizes.length > 0 || p.colours.length > 0) && <span className="text-xs text-white/55">{p.sizes.length ? `${p.sizes.length} sizes` : `${p.colours.length} colours`}</span>}
+      <div className="flex flex-1 flex-col p-3.5 sm:p-4">
+        <p className="text-[13px] text-white/50">{categoryByKey(p.category).name}</p>
+        <h3 className="mt-0.5 line-clamp-2 font-medium leading-snug text-white">{p.name}</h3>
+        <div className="mt-auto flex items-end justify-between gap-2 pt-3">
+          <p className="leading-tight">
+            {was && <span className="mr-1.5 text-sm tabular-nums text-white/45 line-through">{was}</span>}
+            <span className={`font-semibold tabular-nums ${off ? "text-[#ff8a8f]" : "text-white"}`}>{price ?? <span className="text-sm font-normal text-white/55">Price on request</span>}</span>
+          </p>
+          {simple ? <QuickAdd p={{ id: p.id, slug: p.slug, name: p.name, image: img?.url, priceCents: p.priceCents!, currency: p.currency }} />
+            : p.priceCents != null && p.stockStatus !== "OUT_OF_STOCK" ? <span className="shrink-0 rounded-full px-2.5 py-1 text-xs text-white/60 ring-1 ring-white/15">Options</span> : null}
+        </div>
       </div>
     </Link>
   );

@@ -35,7 +35,7 @@ const SHOP: Mega = {
     { href: "/showroom/custom-team-kits", label: "Custom Team Kits" },
     { href: "/showroom/bulk-orders", label: "Bulk & School Orders" },
   ],
-  feature: { href: "/shop", kicker: "JADEL FA Sports", title: "Delivery in Harare, order on WhatsApp", image: "/images/academy/players-changing-room.jpg" },
+  feature: { href: "/shop", kicker: "JADEL FA Sports", title: "Delivery in Harare, order on WhatsApp", image: "/images/shop/storefront.jpg" },
 };
 const LINKS: Item[] = [{ href: "/academy/achievements", label: "Trophies" }, { href: "/news", label: "News" }, { href: "/about", label: "About" }, { href: "/contact", label: "Contact" }];
 

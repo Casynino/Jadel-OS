@@ -66,7 +66,7 @@ export default async function HomePage() {
       <section className="container-x mt-8 grid gap-4 md:grid-cols-2">
         {[
           { href: "/academy", img: "/images/academy/squad-photo-harare.jpg", alt: "JADEL Football Academy squad with coaches", tone: "academy" as const, label: "Train with us", title: "JADEL Football Academy", text: "Programmes, trophies and registration" },
-          { href: "/shop", img: "/images/academy/players-changing-room.jpg", alt: "Two players in the JADEL academy kit", tone: "shop" as const, label: "Shop with us", title: "JADEL FA Sports", text: "Kits, boots and balls, delivered in Harare" },
+          { href: "/shop", img: "/images/shop/storefront.jpg", alt: "The JADEL FA Sports shop in Emerald Hill, Harare", tone: "shop" as const, label: "Shop with us", title: "JADEL FA Sports", text: "Kits, boots and balls, delivered in Harare" },
         ].map((d) => (
           <Link key={d.href} href={d.href} className="group relative isolate flex min-h-80 flex-col justify-end overflow-hidden rounded-[20px] bg-ink p-6 text-white sm:min-h-96 sm:p-8">
             <Image src={d.img} alt={d.alt} fill sizes="(min-width:768px) 50vw, 100vw" className="-z-10 object-cover" />

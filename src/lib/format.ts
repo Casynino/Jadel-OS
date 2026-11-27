@@ -25,3 +25,10 @@ export const STOCK_LABEL: Record<string, string | null> = {
   OUT_OF_STOCK: "Out of stock",
   MADE_TO_ORDER: "Made to order",
 };
+
+/** Percentage saved, only when a real "was" price is higher than the current price. */
+export function discountPct(price: number | null, was: number | null) {
+  if (price == null || was == null || was <= price) return null;
+  return Math.round((1 - price / was) * 100);
+}
+export const optionLabel = (category: string) => (category === "JERSEYS_KITS" || category === "ACADEMY_MERCH" ? "Club / team" : "Colour");

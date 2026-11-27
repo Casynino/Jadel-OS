@@ -31,10 +31,12 @@ export default async function ProductsAdmin({ searchParams }: { searchParams: Pr
                 <span className="relative h-12 w-12 shrink-0 overflow-hidden rounded bg-paper">{p.images[0] && <Image src={p.images[0].url} alt="" fill sizes="48px" className="object-cover" />}</span>
                 <span className="min-w-0 flex-1">
                   <span className="block truncate font-medium">{p.name}</span>
-                  <span className="block text-xs text-muted">{categoryByKey(p.category).name} · {formatPrice(p.priceCents, p.currency) ?? "Price on request"}{STOCK_LABEL[p.stockStatus] ? ` · ${STOCK_LABEL[p.stockStatus]}` : ""}</span>
+                  <span className="block text-xs text-muted">{categoryByKey(p.category).name} · {formatPrice(p.priceCents, p.currency) ?? "Price on request"}{p.compareAtCents ? ` (was ${formatPrice(p.compareAtCents, p.currency)})` : ""}{STOCK_LABEL[p.stockStatus] ? ` · ${STOCK_LABEL[p.stockStatus]}` : ""}</span>
                 </span>
-                {p.featured && <Badge tone="blue">Featured</Badge>}
-                {p.published ? <Badge tone="green">Published</Badge> : <Badge tone="amber">Draft</Badge>}
+                <span className="flex shrink-0 flex-col items-end gap-1 sm:flex-row sm:items-center">
+                  {p.featured && <Badge tone="blue">Featured</Badge>}
+                  {p.published ? <Badge tone="green">Published</Badge> : <Badge tone="amber">Draft</Badge>}
+                </span>
               </Link>
             </li>
           ))}
