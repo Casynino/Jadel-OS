@@ -23,7 +23,7 @@ function videoEmbed(url: string | null) {
   return vm ? `https://player.vimeo.com/video/${vm[1]}` : null;
 }
 
-const LABEL = { ACADEMY: "Football Academy", SHOWROOM: "Showroom", JADEL: "JADEL" } as const;
+const LABEL = { ACADEMY: "Football Academy", SHOWROOM: "Shop", JADEL: "JADEL" } as const;
 
 export default async function NewsPostPage({ params }: { params: Promise<{ slug: string }> }) {
   const p = await getPost((await params).slug);

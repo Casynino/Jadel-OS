@@ -8,7 +8,7 @@ import { getSettings } from "@/lib/settings";
 
 export const metadata: Metadata = {
   title: "Contact JADEL",
-  description: "Contact JADEL Football Academy and JADEL Showroom — phone, WhatsApp, email and enquiry forms.",
+  description: "Contact JADEL Football Academy and JADEL Sports Shop — phone, WhatsApp, email and enquiry forms.",
   alternates: { canonical: "/contact" },
 };
 export const revalidate = 300;
@@ -29,9 +29,9 @@ export default async function ContactPage() {
   const s = await getSettings();
   return (
     <>
-      <JadelHero eyebrow="Contact us" title="Talk to the right team" text="Reach the Football Academy or the Showroom directly, or send us a general enquiry." />
+      <JadelHero eyebrow="Contact us" title="Talk to the right team" text="Reach the Football Academy or the Shop directly, or send us a general enquiry." />
       <section className="container-x grid gap-5 py-12 md:grid-cols-2">
-        <div data-brand="academy" className="rounded-lg bg-ac-navy p-8 text-white">
+        <div data-brand="academy" className="rounded-2xl bg-ac-navy p-8 text-white">
           <AcademyLogo light />
           <div className="mt-6"><Lines items={[
             ["Phone", s.academy_phone, s.academy_phone && `tel:${s.academy_phone.replace(/\s/g, "")}`],
@@ -39,11 +39,11 @@ export default async function ContactPage() {
             ["Email", s.academy_email, s.academy_email && `mailto:${s.academy_email}`],
           ]} /></div>
           <div className="mt-6 flex flex-wrap gap-3">
-            <Link href="/academy/register" className="ac-display inline-flex min-h-11 items-center rounded-md bg-ac-yellow px-5 text-lg text-ac-deep">Registration enquiry</Link>
+            <Link href="/academy/register" className="btn btn-academy">Registration enquiry</Link>
             <WhatsAppButton number={s.academy_whatsapp} text="Hello JADEL Football Academy," />
           </div>
         </div>
-        <div data-brand="showroom" className="rounded-lg bg-sr-mist p-8 text-sr-navy ring-1 ring-sr-navy/10">
+        <div data-brand="showroom" className="rounded-2xl bg-sr-mist p-8 text-sr-navy ring-1 ring-sr-navy/10">
           <ShowroomLogo />
           <div className="mt-6"><Lines items={[
             ["Phone", s.showroom_phone, s.showroom_phone && `tel:${s.showroom_phone.replace(/\s/g, "")}`],
@@ -53,13 +53,13 @@ export default async function ContactPage() {
             ["Hours", s.showroom_hours],
           ]} /></div>
           <div className="mt-6 flex flex-wrap gap-3">
-            <Link href="/showroom/bulk-orders" className="sr-display inline-flex min-h-11 items-center rounded-md bg-sr-red px-5 text-white">Order enquiry</Link>
-            <WhatsAppButton number={s.showroom_whatsapp} text="Hello JADEL Showroom," />
+            <Link href="/showroom/bulk-orders" className="btn btn-shop">Order enquiry</Link>
+            <WhatsAppButton number={s.showroom_whatsapp} text="Hello JADEL Sports Shop," />
           </div>
         </div>
       </section>
       <section className="container-x pb-20">
-        <div className="mx-auto max-w-3xl rounded-lg bg-white p-6 ring-1 ring-line sm:p-8">
+        <div className="mx-auto max-w-3xl rounded-2xl bg-white p-6 ring-1 ring-ink/[0.08] sm:p-8">
           <h2 className="text-2xl font-bold tracking-tight">General enquiry</h2>
           <p className="mb-6 mt-1 text-muted">Partnerships, sponsorship, media or anything else.</p>
           <EnquiryForm type="GENERAL" tone="jadel" submitLabel="Send message" fields={[
@@ -67,7 +67,7 @@ export default async function ContactPage() {
             { name: "organisation", label: "Organisation (optional)" },
             { name: "phone", label: "Phone / WhatsApp", type: "tel", hint: "Phone or email is required" },
             { name: "email", label: "Email", type: "email" },
-            { name: "productRef", label: "Subject", type: "select", options: ["Football Academy", "Showroom", "Partnership or sponsorship", "Media", "Other"], full: true },
+            { name: "productRef", label: "Subject", type: "select", options: ["Football Academy", "Shop", "Partnership or sponsorship", "Media", "Other"], full: true },
             { name: "message", label: "Message", type: "textarea" },
           ]} />
         </div>

@@ -6,7 +6,7 @@ import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { getSettings } from "@/lib/settings";
 
 export const metadata: Metadata = {
-  title: "Custom Team Kits & Printing — JADEL Showroom",
+  title: "Custom Team Kits & Printing — JADEL Sports Shop",
   description: "Custom football jerseys and complete team kits with team names, player numbers, club branding and printing for clubs, academies, schools and organisations.",
   alternates: { canonical: "/showroom/custom-team-kits" },
 };
@@ -27,8 +27,8 @@ export default async function CustomKitsPage() {
   return (
     <>
       <ShowroomHero eyebrow="Custom teamwear" title="Your team. Your colours. Your kit." text="Clubs, academies, schools and organisations can order customised teamwear — designed around your identity.">
-        <a href="#request" className="sr-display inline-flex min-h-12 items-center rounded-md bg-sr-red px-6 text-white hover:bg-sr-red-dark">Request a custom team kit</a>
-        <WhatsAppButton number={s.showroom_whatsapp} label="Share your design on WhatsApp" text="Hello JADEL Showroom, I would like a quote for custom team kits. Team: ___ Number of players: ___" />
+        <a href="#request" className="btn btn-shop">Request a custom team kit</a>
+        <WhatsAppButton number={s.showroom_whatsapp} label="Share your design on WhatsApp" text="Hello JADEL Sports Shop, I would like a quote for custom team kits. Team: ___ Number of players: ___" />
       </ShowroomHero>
 
       <section className="container-x py-16">
@@ -48,7 +48,7 @@ export default async function CustomKitsPage() {
           <h2 className="sr-display text-3xl">How it works</h2>
           <ol className="mt-8 grid gap-4 md:grid-cols-4">
             {STEPS.map((t, i) => (
-              <li key={t} className="rounded-md bg-white/5 p-5 ring-1 ring-white/10">
+              <li key={t} className="rounded-2xl bg-white/5 p-5 ring-1 ring-white/10">
                 <span className="sr-display text-3xl text-[#ff8a8f]">{i + 1}</span>
                 <p className="mt-2 text-white/85">{t}</p>
               </li>

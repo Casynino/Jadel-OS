@@ -22,13 +22,13 @@ export default async function GalleryAdmin({ searchParams }: { searchParams: Pro
 
   return (
     <>
-      <PageHeader title="Gallery" text="Separate Academy and Showroom galleries. Academy photos need guardian consent confirmed before they appear publicly." />
+      <PageHeader title="Gallery" text="Separate Academy and Shop galleries. Academy photos need guardian consent confirmed before they appear publicly." />
       <Flash sp={sp} />
       <div className="grid gap-5 lg:grid-cols-2">
         <form action={uploadPhotos}>
           <Card className="grid gap-3 sm:grid-cols-2">
             <p className="font-semibold sm:col-span-2">Upload photos</p>
-            <Field label="Gallery"><select name="brand" className={inputCls}><option value="ACADEMY">Academy</option><option value="SHOWROOM">Showroom</option></select></Field>
+            <Field label="Gallery"><select name="brand" className={inputCls}><option value="ACADEMY">Academy</option><option value="SHOWROOM">Shop</option></select></Field>
             <Field label="Album" hint="e.g. Training, Tournaments, New arrivals"><input name="album" className={inputCls} /></Field>
             <Field label="Description (alt text)" full><input name="alt" required className={inputCls} placeholder="e.g. Under-11 team celebrating with the trophy" /></Field>
             <Field label="Caption (optional)" full><input name="caption" className={inputCls} /></Field>
@@ -40,7 +40,7 @@ export default async function GalleryAdmin({ searchParams }: { searchParams: Pro
         <form action={addVideo}>
           <Card className="grid gap-3 sm:grid-cols-2">
             <p className="font-semibold sm:col-span-2">Add a video</p>
-            <Field label="Gallery"><select name="brand" className={inputCls}><option value="ACADEMY">Academy</option><option value="SHOWROOM">Showroom</option></select></Field>
+            <Field label="Gallery"><select name="brand" className={inputCls}><option value="ACADEMY">Academy</option><option value="SHOWROOM">Shop</option></select></Field>
             <Field label="Album"><input name="album" className={inputCls} /></Field>
             <Field label="YouTube or Vimeo link" full><input name="url" type="url" required className={inputCls} /></Field>
             <Field label="Title" full><input name="alt" required className={inputCls} /></Field>
@@ -52,7 +52,7 @@ export default async function GalleryAdmin({ searchParams }: { searchParams: Pro
 
       <div className="mb-4 mt-8 flex flex-wrap gap-1.5 text-sm">
         {tab("/admin/gallery", "All", !brand && !pending)}{tab("/admin/gallery?b=ACADEMY", "Academy", brand === "ACADEMY" && !pending)}
-        {tab("/admin/gallery?b=SHOWROOM", "Showroom", brand === "SHOWROOM")}{tab("/admin/gallery?consent=pending", "Consent pending", pending)}
+        {tab("/admin/gallery?b=SHOWROOM", "Shop", brand === "SHOWROOM")}{tab("/admin/gallery?consent=pending", "Consent pending", pending)}
       </div>
       {items.length === 0 ? <p className="rounded-lg bg-white p-8 text-center text-sm text-muted ring-1 ring-line">Nothing here.</p> : (
         <ul className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-5">
@@ -64,7 +64,7 @@ export default async function GalleryAdmin({ searchParams }: { searchParams: Pro
               <div className="grid gap-2 p-3 text-xs">
                 <p className="line-clamp-2 font-medium">{it.alt}</p>
                 <div className="flex flex-wrap gap-1">
-                  <Badge tone={it.brand === "ACADEMY" ? "blue" : "red"}>{it.brand === "ACADEMY" ? "Academy" : "Showroom"}</Badge>
+                  <Badge tone={it.brand === "ACADEMY" ? "blue" : "red"}>{it.brand === "ACADEMY" ? "Academy" : "Shop"}</Badge>
                   {it.kind === "VIDEO" && <Badge>Video</Badge>}
                   {it.brand === "ACADEMY" && (it.consentConfirmed ? <Badge tone="green">Consent ✓</Badge> : <Badge tone="amber">No consent</Badge>)}
                   {!it.published && <Badge tone="amber">Hidden</Badge>}

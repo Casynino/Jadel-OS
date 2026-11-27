@@ -17,7 +17,7 @@
   --color-ac-yellow: #f6c21b;
   --color-ac-yellow-soft: #fff4cc;
 
-  /* JADEL Showroom — red, blue, navy */
+  /* JADEL Sports Shop — red, blue, navy */
   --color-sr-navy: #101b3b;
   --color-sr-red: #d52b32;
   --color-sr-red-dark: #b01f26;
@@ -40,11 +40,41 @@ body { background: var(--color-paper); color: var(--color-ink); -webkit-font-smo
 @media (min-width: 768px) { .container-x { padding-inline: 1.5rem; } }
 
 /* Academy display type: condensed, uppercase, energetic */
-.ac-display { font-family: var(--font-academy); text-transform: uppercase; font-weight: 800; letter-spacing: -0.005em; line-height: 0.95; }
+.ac-display { font-family: var(--font-academy); text-transform: uppercase; font-weight: 600; letter-spacing: 0; line-height: 0.95; }
 /* Showroom display type: clean, tight retail */
 .sr-display { font-family: var(--font-showroom); font-weight: 700; letter-spacing: -0.025em; line-height: 1.05; }
 
-.ac-stripe { background: repeating-linear-gradient(-55deg, transparent 0 14px, rgb(246 194 27 / 0.08) 14px 28px); }
 
 .prose-news p { margin-block: 1em; line-height: 1.75; }
 .prose-news h2 { font-weight: 700; font-size: 1.35rem; margin-top: 1.6em; }
+
+@keyframes grow { from { width: 0%; } to { width: 100%; } }
+
+/* App-like behaviour on phones */
+html { -webkit-tap-highlight-color: transparent; }
+body { overscroll-behavior-y: none; }
+.pb-safe { padding-bottom: env(safe-area-inset-bottom); }
+.text-balance { text-wrap: balance; }
+h1, h2, h3 { text-wrap: balance; overflow-wrap: break-word; }
+
+@layer components {
+/* Buttons: one shape, one height, quiet transitions */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 48px; padding: 0 24px; border-radius: 10px;
+  font-weight: 600; font-size: 15px; line-height: 1; white-space: nowrap; transition: background-color .15s ease, color .15s ease, box-shadow .15s ease, transform .1s ease; }
+.btn:active { transform: scale(.98); }
+.btn-sm { height: 40px; padding: 0 16px; font-size: 14px; border-radius: 8px; }
+.btn-academy { background: var(--color-ac-yellow); color: var(--color-ac-deep); }
+.btn-academy:hover { background: #ffd23f; }
+.btn-shop { background: var(--color-sr-red); color: #fff; }
+.btn-shop:hover { background: var(--color-sr-red-dark); }
+.btn-dark { background: var(--color-ink); color: #fff; }
+.btn-dark:hover { background: #000; }
+.btn-light { background: #fff; color: var(--color-ink); }
+.btn-light:hover { background: #eef0f3; }
+.btn-ghost { box-shadow: inset 0 0 0 1px rgb(11 18 32 / .16); color: var(--color-ink); }
+.btn-ghost:hover { background: rgb(11 18 32 / .04); }
+.btn-ghost-light { box-shadow: inset 0 0 0 1px rgb(255 255 255 / .35); color: #fff; }
+.btn-ghost-light:hover { background: rgb(255 255 255 / .08); }
+.btn-whatsapp { background: #1f9d55; color: #fff; }
+.btn-whatsapp:hover { background: #188a49; }
+}

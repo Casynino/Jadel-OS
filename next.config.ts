@@ -6,6 +6,13 @@ const nextConfig: NextConfig = {
     remotePatterns: [{ protocol: "https", hostname: "*.public.blob.vercel-storage.com" }, { protocol: "https", hostname: "i.ytimg.com" }],
   },
   experimental: { serverActions: { bodySizeLimit: "4mb" } },
+  async redirects() {
+    return [
+      { source: "/showroom/catalogue", destination: "/shop", permanent: true },
+      { source: "/showroom/catalogue/:category", destination: "/shop/:category", permanent: true },
+      { source: "/showroom/products/:slug", destination: "/shop/product/:slug", permanent: true },
+    ];
+  },
   async headers() {
     return [{
       source: "/:path*",

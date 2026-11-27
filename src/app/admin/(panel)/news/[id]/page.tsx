@@ -24,7 +24,7 @@ export default async function NewsEdit({ params, searchParams }: { params: Promi
         <Card className="grid gap-4 sm:grid-cols-2">
           <Field label="Title" full><input name="title" required defaultValue={p?.title} className={inputCls} /></Field>
           <Field label="Section">
-            <select name="brand" defaultValue={p?.brand ?? "ACADEMY"} className={inputCls}><option value="ACADEMY">Football Academy</option><option value="SHOWROOM">Showroom</option><option value="JADEL">JADEL (general)</option></select>
+            <select name="brand" defaultValue={p?.brand ?? "ACADEMY"} className={inputCls}><option value="ACADEMY">Football Academy</option><option value="SHOWROOM">Shop</option><option value="JADEL">JADEL (general)</option></select>
           </Field>
           <Field label="Publish date" hint="Leave empty to use today when published"><input type="date" name="publishedAt" defaultValue={dateVal} className={inputCls} /></Field>
           <Field label="Short summary" full><textarea name="excerpt" rows={2} defaultValue={p?.excerpt ?? ""} className={inputCls} /></Field>

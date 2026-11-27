@@ -8,7 +8,7 @@ import { getCategoryCounts, getCategoryCovers, getProducts } from "@/lib/queries
 import { getSettings } from "@/lib/settings";
 
 export const metadata: Metadata = {
-  title: "JADEL Showroom — Football Kits, Sportswear & Equipment in Zimbabwe",
+  title: "JADEL Sports Shop — Football Kits, Sportswear & Equipment in Zimbabwe",
   description: "Football kits, team uniforms, boots, sportswear, training equipment and accessories for individuals, clubs, schools and organisations.",
   alternates: { canonical: "/showroom" },
 };
@@ -18,10 +18,10 @@ export default async function ShowroomPage() {
   const [featured, covers, counts, s] = await Promise.all([getProducts({ featured: true, take: 4 }), getCategoryCovers(), getCategoryCounts(), getSettings()]);
   return (
     <>
-      <ShowroomHero eyebrow="JADEL Showroom · Opened 2025" title="Sportswear and football supply for players and teams"
+      <ShowroomHero eyebrow="JADEL Sports Shop · Opened 2025" title="Sportswear and football supply for players and teams"
         text="We supply football kits, sportswear, footwear, training equipment and accessories — to individual buyers and to organisations ordering in bulk.">
-        <Link href="/showroom/catalogue" className="sr-display inline-flex min-h-12 items-center rounded-md bg-sr-red px-6 text-white hover:bg-sr-red-dark">Browse catalogue</Link>
-        <WhatsAppButton number={s.showroom_whatsapp} text="Hello JADEL Showroom, I would like to enquire about your products." />
+        <Link href="/shop" className="btn btn-shop">Browse catalogue</Link>
+        <WhatsAppButton number={s.showroom_whatsapp} text="Hello JADEL Sports Shop, I would like to enquire about your products." />
       </ShowroomHero>
 
       {(s.showroom_address || s.showroom_hours) && (
@@ -60,11 +60,11 @@ export default async function ShowroomPage() {
       </section>
 
       <section className="container-x grid gap-4 py-16 md:grid-cols-2">
-        <Link href="/showroom/custom-team-kits" className="rounded-md bg-sr-red p-8 text-white hover:bg-sr-red-dark">
+        <Link href="/showroom/custom-team-kits" className="rounded-2xl bg-sr-red p-8 text-white hover:bg-sr-red-dark">
           <h2 className="sr-display text-3xl">Custom team kits & printing</h2>
           <p className="mt-2 text-white/85">Names, numbers, badges and club branding for whole squads.</p>
         </Link>
-        <Link href="/showroom/bulk-orders" className="rounded-md bg-sr-mist p-8 text-sr-navy ring-1 ring-sr-navy/10 hover:ring-sr-navy/30">
+        <Link href="/showroom/bulk-orders" className="rounded-2xl bg-sr-mist p-8 text-sr-navy ring-1 ring-sr-navy/10 hover:ring-sr-navy/30">
           <h2 className="sr-display text-3xl">Bulk & institutional orders</h2>
           <p className="mt-2 text-sr-navy/75">Large quantities and regular supply for clubs, schools and organisations.</p>
         </Link>

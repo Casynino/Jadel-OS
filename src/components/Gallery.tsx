@@ -49,7 +49,7 @@ export function Gallery({ items, tone }: { items: GalleryEntry[]; tone: "academy
           <li key={it.id}>
             <button onClick={() => setOpen(i)} className="group relative block aspect-square w-full overflow-hidden rounded-md bg-ink/5" aria-label={`Open: ${it.caption ?? it.alt}`}>
               {it.kind === "PHOTO" || it.thumbUrl ? (
-                <Image src={it.kind === "PHOTO" ? it.url : it.thumbUrl!} alt={it.alt} fill loading="lazy" sizes="(min-width:1024px) 25vw, (min-width:768px) 33vw, 50vw" className="object-cover transition duration-500 group-hover:scale-[1.04]" />
+                <Image src={it.kind === "PHOTO" ? it.url : it.thumbUrl!} alt={it.alt} fill loading="lazy" sizes="(min-width:1024px) 25vw, (min-width:768px) 33vw, 50vw" className="object-cover" />
               ) : <span className="absolute inset-0 bg-ink" />}
               {it.kind === "VIDEO" && <span className="absolute inset-0 grid place-items-center"><span className="grid h-12 w-12 place-items-center rounded-full bg-white/90"><Play className="h-5 w-5 text-ink" aria-hidden /></span></span>}
             </button>

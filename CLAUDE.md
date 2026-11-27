@@ -5,6 +5,13 @@ One site, two separate brand identities: **JADEL Football Academy** and **JADEL 
 ## Stack
 Next.js 15 (App Router) · TypeScript · Tailwind v4 · Prisma 6 · PostgreSQL (Neon in production, local `jadel_dev` for development) · Vercel Blob for admin uploads.
 
+## Design rules (decided with Nino, 2026-11-27)
+- Clean and professional, Stride-Nine-style composition (full-bleed photo hero, transparent header over it, big left-aligned headline). No decorative shapes: no diagonal stripes, ball line-art, giant faded numbers, glows, hover zooms, uppercase tracked micro-labels.
+- Section labels use `<Label>` (short coloured rule = signature: yellow Academy, red Shop). Buttons use `.btn` + variant classes (in `@layer components` so Tailwind utilities like `hidden` still win).
+- Phones must feel like an app: bottom `TabBar`, installable (`app/manifest.ts`).
+- Check every change at 390, 820, 1349 and 1519 px wide: no sideways scroll, no overlapping text.
+- The shop is called **JADEL Sports Shop** in the UI (Nino's wording). Some URLs/keys still say `showroom` (kept on purpose).
+
 ## Brand rules (do not mix)
 - Academy: navy `ac-navy`/`ac-deep` + yellow `ac-yellow`, condensed uppercase type (`.ac-display`, Barlow Condensed). Official JFA crest kept in its own colours.
 - Showroom: red `sr-red`, blue `sr-blue`, navy `sr-navy`, clean retail type (`.sr-display`, Archivo). Current Showroom logo is an interim wordmark (`ShowroomLogo`) until the official logo is supplied.
@@ -16,6 +23,13 @@ Next.js 15 (App Router) · TypeScript · Tailwind v4 · Prisma 6 · PostgreSQL (
 - 2034 World Cup Project is an ambition, never a guarantee for any player.
 - Do not imply the Showroom operates at Academy branches.
 - Child privacy: Academy gallery items only show publicly when `consentConfirmed = true`. Enquiries (contain children's data) are ADMIN-only.
+
+## Shop and orders
+- Cart lives in the browser; `placeOrder` (src/app/actions/order.ts) re-reads every price from the DB — never trust client prices. Prices stored as integer cents.
+- No online payment. After placing, the customer is sent to WhatsApp (`showroom_whatsapp` setting) with the order summary.
+- Delivery: Harare only. `deliveryFeeCents` null = "to be confirmed" (never assume 0); pickup = 0. Optional flat fee in settings `delivery_fee_harare`.
+- `status` and `paymentStatus` are separate. Payment is only marked PAID by staff after money is received. Every staff change writes an `OrderEvent` (audit). Order items snapshot name and price.
+- Orders are ADMIN-only in the admin panel (they hold customer addresses).
 
 ## Roles
 - ADMIN: everything, incl. enquiries, contact settings, staff accounts.

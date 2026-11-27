@@ -22,7 +22,7 @@ export default async function ProductEdit({ params, searchParams }: { params: Pr
   return (
     <>
       <Link href="/admin/products" className="text-sm text-muted hover:underline">← Products</Link>
-      <PageHeader title={isNew ? "Add product" : p!.name} action={p?.published ? <Link className="text-sm font-semibold hover:underline" href={`/showroom/products/${p.slug}`} target="_blank">View on site ↗</Link> : undefined} />
+      <PageHeader title={isNew ? "Add product" : p!.name} action={p?.published ? <Link className="text-sm font-semibold hover:underline" href={`/shop/product/${p.slug}`} target="_blank">View on site ↗</Link> : undefined} />
       <Flash sp={sp} />
       <form action={saveProduct.bind(null, p?.id ?? null)}>
         <Card className="grid gap-4 sm:grid-cols-2">
@@ -40,7 +40,7 @@ export default async function ProductEdit({ params, searchParams }: { params: Pr
           <Field label="Colours" hint="Separate with commas"><input name="colours" defaultValue={p?.colours.join(", ")} className={inputCls} /></Field>
           <Field label="Variations / options" hint="e.g. Long sleeve, Short sleeve" full><input name="variations" defaultValue={p?.variations.join(", ")} className={inputCls} /></Field>
           <ImageInput name="images" multiple label="Add photos" />
-          <Check name="featured" label="Featured" hint="Shown on the Showroom overview page" defaultChecked={p?.featured} />
+          <Check name="featured" label="Featured" hint="Shown on the Shop overview page" defaultChecked={p?.featured} />
           <Check name="published" label="Published" hint="Visible on the public website" defaultChecked={p?.published} />
           <div className="sm:col-span-2"><Btn type="submit">Save product</Btn></div>
         </Card>

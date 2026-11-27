@@ -5,7 +5,7 @@ import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { getSettings } from "@/lib/settings";
 
 export const metadata: Metadata = {
-  title: "Bulk & Institutional Orders — JADEL Showroom",
+  title: "Bulk & Institutional Orders — JADEL Sports Shop",
   description: "Bulk sportswear, team kits and football equipment for clubs, schools, academies, associations, corporates and wholesale buyers.",
   alternates: { canonical: "/showroom/bulk-orders" },
 };
@@ -30,9 +30,9 @@ export default async function BulkOrdersPage() {
             <li>• Customised kits with names, numbers and branding</li>
             <li>• Regular or seasonal supply arrangements</li>
           </ul>
-          <div className="mt-8"><WhatsAppButton number={s.showroom_whatsapp} text="Hello JADEL Showroom, I would like to discuss a bulk order for my organisation." /></div>
+          <div className="mt-8"><WhatsAppButton number={s.showroom_whatsapp} text="Hello JADEL Sports Shop, I would like to discuss a bulk order for my organisation." /></div>
         </div>
-        <div className="rounded-md bg-white p-6 ring-1 ring-line sm:p-8">
+        <div className="rounded-2xl bg-white p-6 ring-1 ring-ink/[0.08] sm:p-8">
           <h2 className="sr-display text-3xl text-sr-navy">Bulk order enquiry</h2>
           <p className="mb-6 mt-1 text-muted">We’ll reply with availability and a quote.</p>
           <BulkOrderForm />

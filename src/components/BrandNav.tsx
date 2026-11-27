@@ -7,7 +7,7 @@ const ACADEMY = [
   ["/academy/2034-world-cup-project", "2034 Project"], ["/academy/gallery", "Gallery"],
 ] as const;
 const SHOWROOM = [
-  ["/showroom", "Overview"], ["/showroom/catalogue", "Catalogue"], ["/showroom/custom-team-kits", "Custom Team Kits"],
+  ["/showroom", "Overview"], ["/shop", "Shop"], ["/showroom/custom-team-kits", "Custom Team Kits"],
   ["/showroom/bulk-orders", "Bulk Orders"], ["/showroom/gallery", "Gallery"],
 ] as const;
 
@@ -20,9 +20,9 @@ export function BrandNav({ brand }: { brand: "academy" | "showroom" }) {
     <div className={academy ? "bg-ac-navy text-white" : "border-b border-line bg-white text-sr-navy"}>
       <div className="container-x flex items-center gap-4">
         <span className={`hidden shrink-0 py-3 text-sm md:inline ${academy ? "ac-display text-base text-ac-yellow" : "sr-display text-sr-red"}`}>
-          {academy ? "Football Academy" : "Showroom"}
+          {academy ? "Football Academy" : "Shop"}
         </span>
-        <nav aria-label={academy ? "Academy" : "Showroom"} className="-mx-1 flex flex-1 gap-1 overflow-x-auto py-2 [scrollbar-width:none]">
+        <nav aria-label={academy ? "Academy" : "Shop"} className="-mx-1 flex flex-1 gap-1 overflow-x-auto py-2 [scrollbar-width:none]">
           {items.map(([href, label]) => (
             <Link key={href} href={href} aria-current={isActive(href) ? "page" : undefined}
               className={`shrink-0 rounded-md px-3 py-1.5 text-sm font-medium ${

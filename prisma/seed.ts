@@ -31,7 +31,7 @@ async function main() {
     });
   }
 
-  const keys = ["academy_phone","academy_whatsapp","academy_email","showroom_phone","showroom_whatsapp","showroom_email","showroom_address","showroom_map_url","showroom_hours","facebook_url","instagram_url","tiktok_url","youtube_url"];
+  const keys = ["academy_phone","academy_whatsapp","academy_email","showroom_phone","showroom_whatsapp","showroom_email","showroom_address","showroom_map_url","showroom_hours","delivery_fee_harare","shop_currency","facebook_url","instagram_url","tiktok_url","youtube_url"];
   for (const key of keys) await db.setting.upsert({ where: { key }, update: {}, create: { key, value: "" } });
 
   // Client-supplied photos. consentConfirmed stays false: JADEL must confirm guardian consent in the admin before they show in the public gallery.

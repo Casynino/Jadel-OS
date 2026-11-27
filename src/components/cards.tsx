@@ -7,9 +7,9 @@ import { formatDate } from "@/lib/format";
 
 export function ProgrammeCard({ p }: { p: Programme }) {
   return (
-    <Link href={`/academy/programmes/${p.slug}`} className="group flex flex-col overflow-hidden rounded-lg bg-white ring-1 ring-ac-navy/10 transition hover:ring-ac-navy/30">
+    <Link href={`/academy/programmes/${p.slug}`} className="group flex flex-col overflow-hidden rounded-lg bg-white ring-1 ring-ink/[0.08] transition hover:ring-ac-navy/30">
       <div className="relative aspect-[16/10] overflow-hidden bg-ac-navy">
-        <Image src={p.image} alt={p.imageAlt} fill sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw" className="object-cover transition duration-500 group-hover:scale-[1.03]" />
+        <Image src={p.image} alt={p.imageAlt} fill sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw" className="object-cover" />
         <span className="ac-display absolute left-3 top-3 rounded bg-ac-yellow px-2 py-1 text-sm text-ac-deep">{p.ageGroup.split("(")[0].trim()}</span>
       </div>
       <div className="flex flex-1 flex-col p-5">
@@ -23,7 +23,7 @@ export function ProgrammeCard({ p }: { p: Programme }) {
 
 export function AchievementCard({ a, dark = false }: { a: Achievement; dark?: boolean }) {
   return (
-    <article className={`relative flex flex-col overflow-hidden rounded-lg ${dark ? "bg-white/5 ring-1 ring-white/10" : "bg-white ring-1 ring-ac-navy/10"}`}>
+    <article className={`relative flex flex-col overflow-hidden rounded-lg ${dark ? "bg-white/5 ring-1 ring-white/10" : "bg-white ring-1 ring-ink/[0.08]"}`}>
       {a.imageUrl && (
         <div className="relative aspect-[16/9]">
           <Image src={a.imageUrl} alt={a.title} fill sizes="(min-width:1024px) 33vw, 100vw" className="object-cover" />
@@ -52,14 +52,14 @@ export function AchievementCard({ a, dark = false }: { a: Achievement; dark?: bo
 
 export function BranchCard({ b }: { b: Branch }) {
   return (
-    <article className="flex flex-col overflow-hidden rounded-lg bg-white ring-1 ring-line">
+    <article className="flex flex-col overflow-hidden rounded-lg bg-white ring-1 ring-ink/[0.08]">
       <div className="relative aspect-[16/9] bg-ac-navy">
         {b.imageUrl ? (
           <Image src={b.imageUrl} alt={`JADEL in ${b.city}`} fill sizes="(min-width:1024px) 33vw, 100vw" className="object-cover" />
         ) : (
-          <div className="ac-stripe absolute inset-0" />
+          <p className="ac-display absolute bottom-3 right-4 text-4xl text-white/90">{b.city}</p>
         )}
-        <span className="absolute bottom-3 left-3 rounded bg-white px-2 py-1 text-xs font-semibold text-ink">{b.country}</span>
+        <span className="absolute left-3 top-3 rounded-md bg-white px-2 py-1 text-xs font-medium text-ink">{b.country}</span>
       </div>
       <div className="flex flex-1 flex-col p-5">
         <h3 className="text-xl font-bold tracking-tight">{b.name}</h3>
@@ -82,14 +82,14 @@ export function BranchCard({ b }: { b: Branch }) {
 
 const BRAND_TAG: Record<string, { label: string; cls: string }> = {
   ACADEMY: { label: "Academy", cls: "bg-ac-yellow text-ac-deep" },
-  SHOWROOM: { label: "Showroom", cls: "bg-sr-red text-white" },
+  SHOWROOM: { label: "Shop", cls: "bg-sr-red text-white" },
   JADEL: { label: "JADEL", cls: "bg-ink text-white" },
 };
 
 export function NewsCard({ n }: { n: NewsPost }) {
   const tag = BRAND_TAG[n.brand];
   return (
-    <Link href={`/news/${n.slug}`} className="group flex flex-col overflow-hidden rounded-lg bg-white ring-1 ring-line hover:ring-ink/30">
+    <Link href={`/news/${n.slug}`} className="group flex flex-col overflow-hidden rounded-lg bg-white ring-1 ring-ink/[0.08] hover:ring-ink/30">
       <div className="relative aspect-[16/10] bg-paper">
         {n.coverUrl && <Image src={n.coverUrl} alt={n.coverAlt ?? n.title} fill sizes="(min-width:1024px) 33vw, 100vw" className="object-cover" />}
         <span className={`absolute left-3 top-3 rounded px-2 py-0.5 text-xs font-semibold ${tag.cls}`}>{tag.label}</span>

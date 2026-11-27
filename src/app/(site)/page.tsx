@@ -1,212 +1,202 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Globe2, MapPin } from "lucide-react";
-import { AcademyLogo, ShowroomLogo } from "@/components/Logos";
-import { AchievementCard, BranchCard, EmptyState, NewsCard, ProgrammeCard } from "@/components/cards";
-import { CategoryGrid } from "@/components/showroom";
-import { PROGRAMMES, TIMELINE } from "@/lib/content";
-import { getAchievements, getBranches, getCategoryCounts, getCategoryCovers, getNews } from "@/lib/queries";
-import { getSettings } from "@/lib/settings";
+import { ArrowRight, ArrowUpRight, MapPin } from "lucide-react";
+import { Rail } from "@/components/home/Rail";
+import { StoryCard } from "@/components/home/StoryCard";
+import { Label } from "@/components/Label";
+import { CategoryTile, ProductCard } from "@/components/shop/ShopCards";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
+import { CATEGORIES, PROGRAMMES, TIMELINE } from "@/lib/content";
+import { formatDate } from "@/lib/format";
+import { getAchievements, getBranches, getCategoryCounts, getCategoryCovers, getNews, getProducts } from "@/lib/queries";
+import { getSettings } from "@/lib/settings";
 
 export const revalidate = 300;
 
+function Head({ label, title, href, link, tone = "jadel", dark = false }: { label: string; title: string; href?: string; link?: string; tone?: "academy" | "shop" | "jadel"; dark?: boolean }) {
+  return (
+    <div className="mb-8 flex flex-wrap items-end justify-between gap-x-6 gap-y-4 md:pr-28">
+      <div>
+        <Label tone={tone} dark={dark}>{label}</Label>
+        <h2 className={`ac-display mt-3 text-[2.5rem] sm:text-6xl ${dark ? "text-white" : "text-ink"}`}>{title}</h2>
+      </div>
+      {href && <Link href={href} className={`inline-flex items-center gap-1.5 text-sm font-semibold ${dark ? "text-white" : "text-ink"} hover:underline`}>{link} <ArrowRight className="h-4 w-4" aria-hidden /></Link>}
+    </div>
+  );
+}
+
 export default async function HomePage() {
-  const [achievements, branches, news, covers, counts, s] = await Promise.all([
-    getAchievements(3), getBranches(), getNews({ take: 3 }), getCategoryCovers(), getCategoryCounts(), getSettings(),
+  const [achievements, branches, news, products, covers, counts, s] = await Promise.all([
+    getAchievements(), getBranches(), getNews({ take: 6 }), getProducts({ take: 8 }), getCategoryCovers(), getCategoryCounts(), getSettings(),
   ]);
   const ages = PROGRAMMES.filter((p) => p.group === "age");
-  const pathways = PROGRAMMES.filter((p) => p.group === "pathway");
+  const latestTitle = achievements.find((a) => a.competition);
 
   return (
     <>
-      {/* 1 — Split hero: two identities, one JADEL */}
-      <section aria-label="JADEL Football Academy and JADEL Showroom" className="grid lg:min-h-[calc(100dvh-4rem)] lg:grid-cols-[1.15fr_1fr]">
-        <div data-brand="academy" className="relative isolate flex min-h-[560px] flex-col justify-end overflow-hidden bg-ac-deep text-white">
-          <Image src="/images/academy/squad-photo-harare.jpg" alt="JADEL Football Academy players and coaches at a tournament in Zimbabwe" fill priority sizes="(min-width:1024px) 55vw, 100vw" className="-z-10 object-cover" />
-          <div className="absolute inset-0 -z-10 bg-gradient-to-t from-ac-deep via-ac-deep/75 to-ac-deep/25" />
-          <div className="px-5 pb-10 pt-24 sm:px-10 lg:px-14 lg:pb-16">
-            <AcademyLogo light size={52} />
-            <h1 className="ac-display mt-6 max-w-xl text-5xl sm:text-6xl xl:text-7xl">
-              Developing young footballers <span className="text-ac-yellow">from Beijing to Zimbabwe</span>
-            </h1>
-            <p className="mt-5 max-w-lg text-base text-white/85 sm:text-lg">
-              Grassroots coaching for boys and girls, international tours and a long-term vision: the 2034 World Cup Project.
-            </p>
+      {/* Hero — one full-bleed scene, text on the calm side */}
+      <section className="relative isolate -mt-16 flex min-h-[640px] items-end overflow-hidden bg-ink text-white sm:min-h-[100svh]">
+        <Image src="/images/academy/training-running.jpg" alt="JADEL Football Academy players sprinting through a training drill with their coach" fill priority sizes="100vw" className="-z-10 object-cover object-[65%_35%]" />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-ink/90 via-ink/60 to-ink/0" />
+        <div className="absolute inset-x-0 bottom-0 -z-10 h-2/3 bg-gradient-to-t from-ink via-ink/50 to-transparent" />
+        <div className="container-x grid w-full gap-10 pb-12 pt-32 sm:pb-16 lg:grid-cols-[1fr_320px] lg:items-end">
+          <div className="max-w-3xl">
+            <Label tone="academy" dark>JADEL Football Academy · Harare, Bulawayo, Beijing</Label>
+            <h1 className="ac-display mt-5 text-[3.25rem] leading-[0.92] sm:text-7xl lg:text-[6.5rem]">Developing young footballers from Beijing to Zimbabwe</h1>
+            <p className="mt-6 max-w-lg text-base text-white/80 sm:text-lg">Coaching, discipline and international exposure for boys and girls, from kindergarten to Under-15.</p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="/academy" className="ac-display inline-flex min-h-12 items-center gap-2 rounded-md bg-ac-yellow px-6 text-lg text-ac-deep hover:bg-[#ffd23f]">
-                Explore Football Academy <ArrowRight className="h-5 w-5" aria-hidden />
-              </Link>
-              <Link href="/academy/register" className="inline-flex min-h-12 items-center rounded-md px-5 text-sm font-semibold text-white ring-1 ring-white/40 hover:bg-white/10">
-                Register a player
-              </Link>
+              <Link href="/academy" className="btn btn-light">Explore the Academy <ArrowRight className="h-4 w-4" aria-hidden /></Link>
+              <Link href="/shop" className="btn btn-ghost-light">Shop the gear</Link>
             </div>
           </div>
-        </div>
-
-        <div data-brand="showroom" className="relative flex min-h-[520px] flex-col justify-between overflow-hidden bg-white text-sr-navy">
-          <div aria-hidden className="absolute inset-x-0 top-0 flex h-2"><span className="flex-1 bg-sr-red" /><span className="flex-1 bg-sr-blue" /><span className="flex-1 bg-sr-navy" /></div>
-          <div className="px-5 pt-14 sm:px-10 lg:px-14 lg:pt-20">
-            <ShowroomLogo />
-            <h2 className="sr-display mt-6 max-w-md text-4xl sm:text-5xl">Kits, boots and teamwear for players and whole teams.</h2>
-            <p className="mt-5 max-w-md text-base text-sr-navy/75">
-              Football kits, sportswear, footwear, training equipment and custom team uniforms — for individuals, clubs, schools and organisations.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="/showroom" className="sr-display inline-flex min-h-12 items-center gap-2 rounded-md bg-sr-red px-6 text-base text-white hover:bg-sr-red-dark">
-                Visit JADEL Showroom <ArrowRight className="h-5 w-5" aria-hidden />
-              </Link>
-              <Link href="/showroom/custom-team-kits" className="inline-flex min-h-12 items-center rounded-md px-5 text-sm font-semibold text-sr-navy ring-1 ring-sr-navy/25 hover:bg-sr-mist">
-                Custom team kits
-              </Link>
-            </div>
-          </div>
-          <ul className="mt-10 grid grid-cols-2 border-t border-line text-sm sm:grid-cols-4">
-            {["Team kits", "Boots", "Training wear", "Custom printing"].map((t, i) => (
-              <li key={t} className="border-line px-5 py-4 font-medium sm:border-r sm:last:border-r-0 [&:nth-child(odd)]:border-r">
-                <span className="block text-xs text-sr-red">{String(i + 1).padStart(2, "0")}</span>{t}
-              </li>
-            ))}
-          </ul>
+          {latestTitle && (
+            <Link href="/academy/achievements" className="group hidden rounded-2xl bg-ink/80 p-5 ring-1 ring-white/10 backdrop-blur-sm lg:block">
+              <p className="flex items-center justify-between text-sm text-white/60">Latest title <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden /></p>
+              <p className="ac-display mt-3 text-3xl leading-none">{latestTitle.competition} {latestTitle.year}</p>
+              <p className="mt-1 text-sm text-white/75">{latestTitle.ageGroup} · {latestTitle.location}</p>
+              <ul className="mt-4 grid gap-2 border-t border-white/10 pt-4 text-sm text-white/75">
+                {latestTitle.highlights.slice(0, 2).map((h) => <li key={h}>{h}</li>)}
+              </ul>
+            </Link>
+          )}
         </div>
       </section>
 
-      {/* 2 — About JADEL */}
-      <section className="container-x py-20 lg:py-24">
-        <div className="grid gap-12 lg:grid-cols-[1fr_1.3fr] lg:gap-16">
-          <div>
-            <p className="flex items-center gap-2 text-sm font-semibold text-muted"><Globe2 className="h-4 w-4" aria-hidden /> China · Zimbabwe</p>
-            <h2 className="mt-3 text-4xl font-extrabold tracking-[-0.035em] sm:text-5xl">One JADEL. Two ways to be part of the game.</h2>
-            <p className="mt-5 text-lg text-ink/75">
-              JADEL began with youth football development in Beijing and grew into Zimbabwe. Today the JADEL Football Academy develops young players, and JADEL Showroom equips players and teams.
-            </p>
-            <Link href="/about" className="mt-6 inline-flex items-center gap-1.5 font-semibold underline-offset-4 hover:underline">Our story <ArrowRight className="h-4 w-4" aria-hidden /></Link>
-          </div>
-          <ol className="grid gap-px overflow-hidden rounded-lg bg-line sm:grid-cols-2">
-            {TIMELINE.map((t) => (
-              <li key={t.year} className="bg-white p-6">
-                <span className="text-3xl font-extrabold tracking-tight">{t.year}</span>
-                <p className="mt-2 font-semibold">{t.title}</p>
-                <p className="mt-1 text-sm text-muted">{t.text}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      {/* 3 — Explore the Academy */}
-      <section data-brand="academy" className="bg-ac-navy py-20 text-white lg:py-24">
-        <div className="container-x">
-          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <div>
-              <p className="ac-display text-lg text-ac-yellow">JADEL Football Academy</p>
-              <h2 className="ac-display mt-2 max-w-2xl text-5xl sm:text-6xl">Better footballers. Confident young people.</h2>
-            </div>
-            <Link href="/academy/programmes" className="inline-flex items-center gap-1.5 font-semibold text-ac-yellow hover:underline">All programmes <ArrowRight className="h-4 w-4" aria-hidden /></Link>
-          </div>
-          <ul className="mt-10 flex flex-wrap gap-2">
-            {ages.map((a) => (
-              <li key={a.slug}><Link href={`/academy/programmes/${a.slug}`} className="ac-display inline-flex rounded-md bg-white/10 px-4 py-2 text-xl hover:bg-ac-yellow hover:text-ac-deep">{a.name.replace(" Football", "")}</Link></li>
-            ))}
-          </ul>
-          <div className="mt-10 grid gap-5 md:grid-cols-3">
-            {pathways.map((p) => <ProgrammeCard key={p.slug} p={p} />)}
-          </div>
-          <Link href="/academy/2034-world-cup-project" className="group relative mt-5 flex flex-col overflow-hidden rounded-lg bg-ac-yellow text-ac-deep sm:flex-row">
-            <div className="relative aspect-[16/9] sm:aspect-auto sm:w-2/5">
-              <Image src="/images/academy/world-cup-project-stand.jpg" alt="JADEL FA 2034 World Cup Project stand at a community event" fill sizes="(min-width:640px) 40vw, 100vw" className="object-cover" />
-            </div>
-            <div className="flex-1 p-6 sm:p-8">
-              <p className="ac-display text-lg">Our long-term vision</p>
-              <h3 className="ac-display mt-1 text-4xl sm:text-5xl">The 2034 World Cup Project</h3>
-              <p className="mt-3 max-w-xl text-ac-deep/80">Identifying and developing young talent today, so more Zimbabwean players are ready to compete at the highest level tomorrow.</p>
-              <span className="mt-5 inline-flex items-center gap-1.5 font-semibold">Join the journey <ArrowRight className="h-4 w-4 transition group-hover:translate-x-0.5" aria-hidden /></span>
-            </div>
+      {/* Two doors */}
+      <section className="container-x mt-16 grid gap-4 md:grid-cols-2">
+        {[
+          { href: "/academy", img: "/images/academy/training-drills.jpg", alt: "Coach leading a youth training session", tone: "academy" as const, label: "Train with us", title: "JADEL Football Academy", text: "Programmes, trophies and registration" },
+          { href: "/shop", img: "/images/academy/players-changing-room.jpg", alt: "Two players in the JADEL academy kit", tone: "shop" as const, label: "Shop with us", title: "JADEL Sports Shop", text: "Kits, boots and balls, delivered in Harare" },
+        ].map((d) => (
+          <Link key={d.href} href={d.href} className="group relative isolate flex min-h-80 flex-col justify-end overflow-hidden rounded-[20px] bg-ink p-6 text-white sm:min-h-96 sm:p-8">
+            <Image src={d.img} alt={d.alt} fill sizes="(min-width:768px) 50vw, 100vw" className="-z-10 object-cover" />
+            <div className="absolute inset-0 -z-10 bg-gradient-to-t from-black/85 via-black/30 to-transparent transition-opacity group-hover:opacity-90" />
+            <Label tone={d.tone} dark>{d.label}</Label>
+            <h2 className="ac-display mt-3 text-[2.5rem] leading-none sm:text-5xl">{d.title}</h2>
+            <span className="mt-3 inline-flex items-center gap-1.5 text-white/85">{d.text} <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden /></span>
           </Link>
-        </div>
+        ))}
       </section>
 
-      {/* 4 — Achievements */}
-      <section data-brand="academy" className="bg-ac-deep py-20 text-white lg:py-24">
+      {/* Latest */}
+      <section className="container-x mt-24">
+        <Head label="What’s happening" title={news.length ? "Latest news" : "Highlights"} href="/news" link="All news" />
+        <Rail label="Latest stories">
+          {news.map((n) => (
+            <StoryCard key={n.id} href={`/news/${n.slug}`} image={n.coverUrl} alt={n.coverAlt ?? n.title} kicker={formatDate(n.publishedAt)} title={n.title}
+              tone={n.brand === "SHOWROOM" ? "shop" : n.brand === "ACADEMY" ? "academy" : "jadel"} className="h-[25rem] w-[82%] sm:w-[46%] lg:w-[31.5%]" />
+          ))}
+          {achievements.map((a) => (
+            <StoryCard key={a.id} href="/academy/achievements" image={a.imageUrl} big={String(a.year)} points={a.highlights} kicker={[a.ageGroup, a.location].filter(Boolean).join(" · ") || "Milestone"} title={a.title} className="h-[25rem] w-[82%] sm:w-[46%] lg:w-[31.5%]" />
+          ))}
+          <StoryCard href="/academy/programmes/international-tours" image="/images/academy/beijing-tour-group.jpg" kicker="International" title="Tours and exchange in Beijing" className="h-[25rem] w-[82%] sm:w-[46%] lg:w-[31.5%]" />
+          <StoryCard href="/academy/programmes/girls-and-boys-football" image="/images/academy/girl-dribbling-training.jpg" kicker="For every child" title="Girls’ and boys’ football" className="h-[25rem] w-[82%] sm:w-[46%] lg:w-[31.5%]" />
+        </Rail>
+      </section>
+
+      {/* Shop */}
+      <section className="mt-24 bg-sr-mist py-20">
         <div className="container-x">
-          <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
-            <h2 className="ac-display text-5xl sm:text-6xl">Trophies & milestones</h2>
-            <Link href="/academy/achievements" className="inline-flex items-center gap-1.5 font-semibold text-ac-yellow hover:underline">All achievements <ArrowRight className="h-4 w-4" aria-hidden /></Link>
-          </div>
-          <div className="mt-10 grid gap-5 lg:grid-cols-3">
-            {achievements.map((a) => <AchievementCard key={a.id} a={a} dark />)}
-          </div>
+          <Head label="JADEL Sports Shop" title={products.length ? "New in the shop" : "Shop by sport"} href="/shop" link="Go to the shop" tone="shop" />
+          {products.length ? (
+            <Rail label="Products">
+              {products.map((p) => <div key={p.id} role="listitem" className="w-[46%] shrink-0 snap-start sm:w-[31%] lg:w-[23.5%]"><ProductCard p={p} /></div>)}
+            </Rail>
+          ) : (
+            <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+              {CATEGORIES.filter((c) => ["JERSEYS_KITS", "EQUIPMENT_BALLS", "FOOTBALL_BOOTS", "BASKETBALL", "TENNIS", "TRACKSUITS_TRAINING", "SPORTS_SHOES", "ACADEMY_MERCH"].includes(c.key))
+                .map((c) => <CategoryTile key={c.key} c={c} cover={covers.get(c.key)} count={counts.get(c.key)} />)}
+            </div>
+          )}
+          <p className="mt-6 text-sm text-muted">Delivery in Harare · Free collection in store · Orders confirmed on WhatsApp</p>
         </div>
       </section>
 
-      {/* 5 — Explore the Showroom */}
-      <section data-brand="showroom" className="bg-white py-20 lg:py-24">
+      {/* Programmes */}
+      <section className="bg-ink py-20 text-white sm:py-24">
         <div className="container-x">
-          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <div>
-              <ShowroomLogo />
-              <h2 className="sr-display mt-4 max-w-2xl text-4xl text-sr-navy sm:text-5xl">Shop by category</h2>
-            </div>
-            <Link href="/showroom/catalogue" className="inline-flex items-center gap-1.5 font-semibold text-sr-red hover:underline">Full catalogue <ArrowRight className="h-4 w-4" aria-hidden /></Link>
-          </div>
-          <div className="mt-10"><CategoryGrid covers={covers} counts={counts} /></div>
-          <div className="mt-5 flex flex-col items-start justify-between gap-6 rounded-md bg-sr-navy p-8 text-white md:flex-row md:items-center">
-            <div>
-              <p className="text-sm font-semibold text-[#ff8a8f]">For clubs, schools & organisations</p>
-              <h3 className="sr-display mt-1 text-3xl">Custom team kits, names, numbers and printing</h3>
-            </div>
-            <Link href="/showroom/custom-team-kits#request" className="sr-display inline-flex min-h-12 shrink-0 items-center rounded-md bg-sr-red px-6 text-base hover:bg-sr-red-dark">Request a custom team kit</Link>
+          <Head label="Academy programmes" title="A pathway for every player" href="/academy/programmes" link="All programmes" tone="academy" dark />
+          <Rail label="Age groups" dark>
+            {ages.map((p) => (
+              <Link key={p.slug} href={`/academy/programmes/${p.slug}`} role="listitem" className="group relative isolate flex h-96 w-[70%] shrink-0 snap-start flex-col justify-end overflow-hidden rounded-2xl bg-ac-navy p-5 sm:w-[40%] lg:w-[23.5%]">
+                <Image src={p.image} alt={p.imageAlt} fill sizes="(min-width:1024px) 24vw, 70vw" className="-z-10 object-cover" />
+                <div className="absolute inset-0 -z-10 bg-gradient-to-t from-black/90 via-black/30 to-transparent" />
+                <p className="text-sm font-medium text-ac-yellow">{p.ageGroup.split("(")[0].trim()}</p>
+                <h3 className="ac-display mt-1 text-3xl leading-none">{p.name}</h3>
+                <p className="mt-2 text-sm text-white/75">{p.short}</p>
+              </Link>
+            ))}
+          </Rail>
+          <div className="mt-12 grid gap-px overflow-hidden rounded-2xl bg-white/10 md:grid-cols-3">
+            {PROGRAMMES.filter((p) => p.group === "pathway").map((p) => (
+              <Link key={p.slug} href={`/academy/programmes/${p.slug}`} className="group flex items-start justify-between gap-4 bg-ink p-6 transition-colors hover:bg-white/[0.04]">
+                <span><span className="block text-lg font-semibold">{p.name}</span><span className="mt-1 block text-sm text-white/65">{p.short}</span></span>
+                <ArrowUpRight className="mt-1 h-[18px] w-[18px] shrink-0 text-white/50 transition-colors group-hover:text-white" aria-hidden />
+              </Link>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* 6 — Locations */}
-      <section className="container-x py-20 lg:py-24">
-        <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+      {/* 2034 */}
+      <section className="bg-ac-navy text-white">
+        <div className="container-x grid gap-10 py-20 md:grid-cols-2 md:items-center sm:py-24">
           <div>
-            <p className="flex items-center gap-2 text-sm font-semibold text-muted"><MapPin className="h-4 w-4" aria-hidden /> Where we are</p>
-            <h2 className="mt-3 text-4xl font-extrabold tracking-[-0.035em] sm:text-5xl">Beijing · Harare · Bulawayo</h2>
+            <Label tone="academy" dark>Our long-term vision</Label>
+            <h2 className="ac-display mt-4 text-[3rem] leading-[0.92] sm:text-7xl">The 2034 World Cup Project</h2>
+            <p className="mt-5 max-w-md text-white/80">Identifying and developing young Zimbabwean talent today, with structured coaching and international experience.</p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link href="/academy/2034-world-cup-project" className="btn btn-academy">Learn about the project</Link>
+              <Link href="/contact" className="btn btn-ghost-light">Partner with us</Link>
+            </div>
           </div>
-          <Link href="/locations" className="inline-flex items-center gap-1.5 font-semibold hover:underline">All locations <ArrowRight className="h-4 w-4" aria-hidden /></Link>
-        </div>
-        <div className="mt-10 grid gap-5 md:grid-cols-3">{branches.map((b) => <BranchCard key={b.id} b={b} />)}</div>
-      </section>
-
-      {/* 7 — News */}
-      <section className="border-t border-line bg-white py-20 lg:py-24">
-        <div className="container-x">
-          <div className="flex items-end justify-between gap-4">
-            <h2 className="text-4xl font-extrabold tracking-[-0.035em]">Latest news</h2>
-            <Link href="/news" className="inline-flex items-center gap-1.5 font-semibold hover:underline">News & media <ArrowRight className="h-4 w-4" aria-hidden /></Link>
-          </div>
-          <div className="mt-10">
-            {news.length ? (
-              <div className="grid gap-5 md:grid-cols-3">{news.map((n) => <NewsCard key={n.id} n={n} />)}</div>
-            ) : (
-              <EmptyState title="News is on its way" text="Tournament reports, tours and Showroom announcements will appear here." />
-            )}
+          <div className="relative aspect-[4/3] overflow-hidden rounded-[20px]">
+            <Image src="/images/academy/international-match-lineup.jpg" alt="JADEL players lined up before an international match" fill sizes="(min-width:768px) 50vw, 100vw" className="object-cover" />
           </div>
         </div>
       </section>
 
-      {/* 8 — Contact */}
-      <section className="container-x grid gap-5 py-20 md:grid-cols-2 lg:py-24">
-        <div data-brand="academy" className="rounded-lg bg-ac-navy p-8 text-white">
-          <AcademyLogo light />
-          <h2 className="ac-display mt-6 text-4xl">Enrol or enquire</h2>
-          <p className="mt-2 text-white/80">Parents and guardians — ask about programmes, age groups and branches.</p>
-          <div className="mt-6 flex flex-wrap gap-3">
-            <Link href="/academy/register" className="ac-display inline-flex min-h-11 items-center rounded-md bg-ac-yellow px-5 text-lg text-ac-deep">Registration enquiry</Link>
+      {/* Story & places */}
+      <section className="container-x py-24">
+        <Head label="Our story" title="Built across two continents" href="/about" link="About JADEL" />
+        <ol className="grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
+          {TIMELINE.map((t) => (
+            <li key={t.year} className="border-t border-ink pt-5">
+              <p className="ac-display text-4xl tabular-nums">{t.year}</p>
+              <p className="mt-2 font-semibold">{t.title}</p>
+              <p className="mt-1 text-sm text-muted">{t.text}</p>
+            </li>
+          ))}
+        </ol>
+        <div className="mt-16 grid gap-px overflow-hidden rounded-2xl bg-ink/[0.08] md:grid-cols-3">
+          {branches.map((b) => (
+            <Link key={b.id} href="/locations" className="group flex items-center gap-4 bg-white p-6 transition-colors hover:bg-paper">
+              <MapPin className="h-[18px] w-[18px] shrink-0 text-muted" aria-hidden />
+              <span className="min-w-0 flex-1"><span className="block text-lg font-semibold">{b.city}</span><span className="text-sm text-muted">{b.country}</span></span>
+              <ArrowRight className="h-4 w-4 text-muted transition-transform group-hover:translate-x-0.5" aria-hidden />
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      {/* Contact */}
+      <section className="container-x mb-24 grid gap-4 md:grid-cols-2">
+        <div className="rounded-[20px] bg-ac-navy p-8 text-white sm:p-10">
+          <Label tone="academy" dark>Parents and guardians</Label>
+          <h2 className="ac-display mt-4 text-5xl">Join the Academy</h2>
+          <p className="mt-2 text-white/75">Ask about programmes, age groups and branches.</p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Link href="/academy/register" className="btn btn-academy">Registration enquiry</Link>
             <WhatsAppButton number={s.academy_whatsapp} text="Hello JADEL Football Academy, I would like to enquire about registration." />
           </div>
         </div>
-        <div data-brand="showroom" className="rounded-lg bg-sr-mist p-8 text-sr-navy ring-1 ring-sr-navy/10">
-          <ShowroomLogo />
-          <h2 className="sr-display mt-6 text-3xl">Order or get a quote</h2>
-          <p className="mt-2 text-sr-navy/75">Products, team kits and bulk orders for clubs, schools and organisations.</p>
-          <div className="mt-6 flex flex-wrap gap-3">
-            <Link href="/showroom/bulk-orders" className="sr-display inline-flex min-h-11 items-center rounded-md bg-sr-red px-5 text-base text-white">Bulk order enquiry</Link>
-            <WhatsAppButton number={s.showroom_whatsapp} text="Hello JADEL Showroom, I would like to enquire about products." />
+        <div className="rounded-[20px] bg-sr-navy p-8 text-white sm:p-10">
+          <Label tone="shop" dark>Clubs, schools and organisations</Label>
+          <h2 className="ac-display mt-4 text-5xl">Team and bulk orders</h2>
+          <p className="mt-2 text-white/75">Custom kits, printing and large orders for whole teams.</p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Link href="/showroom/bulk-orders" className="btn btn-shop">Get a quote</Link>
+            <WhatsAppButton number={s.showroom_whatsapp} text="Hello JADEL Sports Shop, I would like a quote." />
           </div>
         </div>
       </section>

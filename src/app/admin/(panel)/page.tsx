@@ -8,17 +8,18 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
   const user = await requireUser();
   const sp = await searchParams;
   const isAdmin = user.role === "ADMIN";
-  const [products, drafts, posts, consentPending, newEnquiries, s] = await Promise.all([
+  const [products, drafts, posts, consentPending, newEnquiries, pendingOrders, s] = await Promise.all([
     db.product.count({ where: { published: true } }),
     db.product.count({ where: { published: false } }),
     db.newsPost.count({ where: { published: true } }),
     db.galleryItem.count({ where: { brand: "ACADEMY", consentConfirmed: false } }),
     isAdmin ? db.enquiry.count({ where: { status: "NEW" } }) : Promise.resolve(0),
+    isAdmin ? db.order.count({ where: { status: "PENDING" } }) : Promise.resolve(0),
     getSettings(),
   ]);
   const missing = [
     !s.academy_whatsapp && "Academy WhatsApp number", !s.academy_email && "Academy email",
-    !s.showroom_whatsapp && "Showroom WhatsApp number", !s.showroom_address && "Showroom address",
+    !s.showroom_whatsapp && "Shop WhatsApp number", !s.showroom_address && "Shop address",
     !s.facebook_url && !s.instagram_url && !s.tiktok_url && !s.youtube_url && "Social media links",
   ].filter(Boolean) as string[];
 
@@ -26,14 +27,14 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
     { label: "Published products", value: products, href: "/admin/products" },
     { label: "Draft products", value: drafts, href: "/admin/products" },
     { label: "Published news", value: posts, href: "/admin/news" },
-    ...(isAdmin ? [{ label: "New enquiries", value: newEnquiries, href: "/admin/enquiries?status=NEW" }] : []),
+    ...(isAdmin ? [{ label: "Orders to confirm", value: pendingOrders, href: "/admin/orders?status=PENDING" }, { label: "New enquiries", value: newEnquiries, href: "/admin/enquiries?status=NEW" }] : []),
   ];
 
   return (
     <>
-      <PageHeader title={`Welcome, ${user.name.split(" ")[0]}`} text="Manage the JADEL website content." />
+      <PageHeader title="Dashboard" text={`Signed in as ${user.name}`} />
       <Flash sp={sp} />
-      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-5">
         {stats.map((x) => (
           <Link key={x.label} href={x.href} className="rounded-lg bg-white p-5 ring-1 ring-line hover:ring-ink/30">
             <p className="text-3xl font-bold">{x.value}</p><p className="mt-1 text-sm text-muted">{x.label}</p>

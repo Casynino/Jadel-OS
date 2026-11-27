@@ -14,7 +14,7 @@ export function SocialLinks({ settings, className = "" }: { settings: Settings; 
     <ul className={`flex flex-wrap gap-2 ${className}`}>
       {links.map((n) => (
         <li key={n.key}>
-          <a href={settings[n.key]} target="_blank" rel="noopener noreferrer" className="inline-flex rounded-full border border-white/20 px-3 py-1.5 text-sm hover:bg-white/10">
+          <a href={settings[n.key]} target="_blank" rel="noopener noreferrer" className="inline-flex rounded-lg px-3 py-1.5 text-sm text-white/75 ring-1 ring-white/15 transition-colors hover:bg-white/10 hover:text-white">
             {n.label}
           </a>
         </li>

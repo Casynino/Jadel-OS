@@ -8,8 +8,8 @@ export default function NotFound() {
         <h1 className="mt-2 text-4xl font-extrabold tracking-tight">Page not found</h1>
         <p className="mt-3 text-muted">The page you’re looking for doesn’t exist or has moved.</p>
         <div className="mt-6 flex justify-center gap-3">
-          <Link href="/academy" className="rounded-md bg-ac-navy px-5 py-2.5 text-sm font-semibold text-white">Football Academy</Link>
-          <Link href="/showroom" className="rounded-md bg-sr-red px-5 py-2.5 text-sm font-semibold text-white">Showroom</Link>
+          <Link href="/academy" className="btn btn-dark btn-sm">Football Academy</Link>
+          <Link href="/showroom" className="btn btn-shop btn-sm">Shop</Link>
         </div>
       </div>
     </main>

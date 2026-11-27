@@ -10,7 +10,7 @@ export default async function NewsAdmin({ searchParams }: { searchParams: Promis
   const posts = await db.newsPost.findMany({ orderBy: [{ publishedAt: { sort: "desc", nulls: "first" } }, { createdAt: "desc" }] });
   return (
     <>
-      <PageHeader title="News & media" text="Academy news, tournament reports, tours and Showroom announcements." action={<LinkBtn href="/admin/news/new">Write article</LinkBtn>} />
+      <PageHeader title="News & media" text="Academy news, tournament reports, tours and Shop announcements." action={<LinkBtn href="/admin/news/new">Write article</LinkBtn>} />
       <Flash sp={sp} />
       {posts.length === 0 ? <p className="rounded-lg bg-white p-8 text-center text-sm text-muted ring-1 ring-line">No articles yet.</p> : (
         <ul className="divide-y divide-line overflow-hidden rounded-lg bg-white ring-1 ring-line">

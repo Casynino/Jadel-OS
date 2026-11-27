@@ -46,7 +46,7 @@ export default async function ProgrammePage({ params }: { params: Promise<{ slug
           <h2 className="ac-display text-4xl text-ac-navy">Training objectives</h2>
           <ul className="mt-6 grid gap-3">
             {p.objectives.map((o) => (
-              <li key={o} className="flex gap-3 rounded-md bg-white p-4 ring-1 ring-ac-navy/10">
+              <li key={o} className="flex gap-3 rounded-md bg-white p-4 ring-1 ring-ink/[0.08]">
                 <Check className="mt-0.5 h-5 w-5 shrink-0 text-ac-navy" aria-hidden /><span>{o}</span>
               </li>
             ))}
@@ -58,7 +58,7 @@ export default async function ProgrammePage({ params }: { params: Promise<{ slug
           <p className="mt-4 text-sm text-muted">Availability, schedules and fees are confirmed per branch on enquiry.</p>
           <div className="mt-6"><WhatsAppButton number={s.academy_whatsapp} text={`Hello JADEL Football Academy, I would like to enquire about the ${p.name} programme.`} /></div>
         </div>
-        <div className="rounded-lg bg-white p-6 ring-1 ring-ac-navy/10 sm:p-8">
+        <div className="rounded-2xl bg-white p-6 ring-1 ring-ink/[0.08] sm:p-8">
           <h2 className="ac-display text-4xl text-ac-navy">Register interest</h2>
           <p className="mb-6 mt-2 text-muted">Tell us about the player and we’ll get back to you.</p>
           <RegistrationForm programme={p.name} />

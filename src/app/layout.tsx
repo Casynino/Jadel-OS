@@ -9,13 +9,15 @@ const archivo = Archivo({ subsets: ["latin"], weight: ["500", "600", "700"], var
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
-  title: { default: "JADEL Football Academy & JADEL Showroom", template: "%s | JADEL" },
+  title: { default: "JADEL Football Academy & JADEL Sports Shop", template: "%s | JADEL" },
   description:
-    "JADEL Football Academy develops young footballers in Zimbabwe and China. JADEL Showroom supplies football kits, sportswear, boots and custom team uniforms.",
+    "JADEL Football Academy develops young footballers in Zimbabwe and China. JADEL Sports Shop supplies football kits, sportswear, boots and custom team uniforms.",
   openGraph: { siteName: "JADEL", type: "website", locale: "en_GB", images: ["/images/academy/squad-photo-harare.jpg"] },
+  appleWebApp: { capable: true, title: "JADEL", statusBarStyle: "black-translucent" },
+  formatDetection: { telephone: false },
 };
 
-export const viewport: Viewport = { themeColor: "#0a1d45" };
+export const viewport: Viewport = { themeColor: "#0b1220", viewportFit: "cover" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

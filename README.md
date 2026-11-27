@@ -15,7 +15,9 @@ Combined website for JADEL Football Academy and JADEL Showroom. See `CLAUDE.md` 
 - The Vercel project, Neon database, Blob store and domain must be owned by JADEL's own accounts (handover requirement).
 
 ## Launch checklist — needed from JADEL
-- [ ] Official JADEL Showroom logo (current one is an interim wordmark)
+- [ ] Official shop logo (current one is an interim wordmark)
+- [ ] Shop WhatsApp number (orders can’t be sent to WhatsApp without it) and the Harare delivery fee, if fixed → Admin › Contacts & social
+- [ ] Higher-resolution photos (current ones are 1080 px wide — they look soft on large screens and in the full-width hero)
 - [ ] High-resolution JFA crest (current file is only 208×242 px)
 - [ ] Confirm final brand colours (crest is red/blue; brief says Academy = yellow/navy)
 - [ ] Photos of Walter Musanhu + approved bio wording

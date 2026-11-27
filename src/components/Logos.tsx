@@ -13,25 +13,18 @@ export function AcademyLogo({ light = false, size = 44 }: { light?: boolean; siz
   return (
     <span className="inline-flex items-center gap-2.5">
       <Image src="/images/brand/jfa-crest.png" alt="JADEL Football Academy crest" width={size} height={Math.round(size * 1.11)} />
-      <span className={`ac-display text-lg leading-none ${light ? "text-white" : "text-ac-navy"}`}>
-        JADEL<span className="block text-[0.7em] tracking-wide text-ac-yellow">Football Academy</span>
+      <span className={`ac-display text-2xl leading-none ${light ? "text-white" : "text-ac-navy"}`}>
+        JADEL<span className={`mt-1 block text-[0.6em] ${light ? "text-ac-yellow" : "text-ac-navy/60"}`}>Football Academy</span>
       </span>
     </span>
   );
 }
 
-/** Interim typographic wordmark — replace with the official JADEL Showroom logo when supplied. */
+/** Interim wordmark — replace with the official shop logo when supplied. */
 export function ShowroomLogo({ light = false }: { light?: boolean }) {
   return (
-    <span className="inline-flex items-center gap-2" aria-label="JADEL Showroom">
-      <span aria-hidden className="flex h-7 w-7 flex-col overflow-hidden rounded-[3px]">
-        <span className="flex-1 bg-sr-red" />
-        <span className="flex-1 bg-sr-blue" />
-        <span className="flex-1 bg-sr-navy ring-1 ring-white/20 ring-inset" />
-      </span>
-      <span className={`sr-display text-lg leading-none ${light ? "text-white" : "text-sr-navy"}`}>
-        JADEL <span className="font-medium text-sr-red">Showroom</span>
-      </span>
+    <span className={`ac-display text-2xl leading-none ${light ? "text-white" : "text-sr-navy"}`}>
+      JADEL <span className={light ? "text-white/70" : "text-sr-red"}>Sports Shop</span>
     </span>
   );
 }

@@ -17,7 +17,7 @@ export const TIMELINE = [
   { year: 2017, title: "Beginnings in Beijing", text: "JADEL’s early football-development activities began in Beijing, China.", image: "/images/academy/beijing-tour-group.jpg" },
   { year: 2019, title: "Expansion into Zimbabwe", text: "JADEL brought its grassroots football work home to Zimbabwe.", image: "/images/academy/squad-photo-harare.jpg" },
   { year: 2022, title: "Harare re-established", text: "Harare operations were re-established following COVID-19 disruptions.", image: "/images/academy/training-drills.jpg" },
-  { year: 2025, title: "JADEL Showroom opens", text: "JADEL Showroom officially opened, supplying kits, sportswear and equipment.", image: null },
+  { year: 2025, title: "JADEL Sports Shop opens", text: "JADEL Sports Shop officially opened, supplying kits, sportswear and equipment.", image: null },
 ] as const;
 
 export type Programme = {
@@ -65,8 +65,8 @@ export const PROGRAMMES: Programme[] = [
     description:
       "Players refine technique at speed and begin to understand positions, space and working as a unit.",
     objectives: ["Technique at speed", "Introduction to positions and space", "Decision-making in games", "Teamwork and communication"],
-    image: "/images/academy/training-drills.jpg",
-    imageAlt: "Coach leading an academy training drill",
+    image: "/images/academy/player-celebrating.jpg",
+    imageAlt: "A smiling young academy player",
     group: "age",
   },
   {
@@ -143,15 +143,21 @@ export const PROGRAMMES: Programme[] = [
   },
 ];
 
-export const CATEGORIES: { key: ProductCategory; slug: string; name: string; text: string }[] = [
-  { key: "JERSEYS_KITS", slug: "jerseys-and-team-kits", name: "Jerseys & Team Kits", text: "Football jerseys and complete matchday kits for players and teams." },
-  { key: "TRACKSUITS_TRAINING", slug: "tracksuits-and-training-wear", name: "Tracksuits & Training Wear", text: "Tracksuits, training tops and warm-up wear." },
-  { key: "FOOTBALL_BOOTS", slug: "football-boots", name: "Football Boots", text: "Boots for firm ground, artificial turf and indoor play." },
-  { key: "SPORTS_SHOES", slug: "sports-shoes-and-sneakers", name: "Sports Shoes & Sneakers", text: "Everyday sports shoes and sneakers." },
-  { key: "SOCKS_SHIN_GUARDS", slug: "socks-and-shin-guards", name: "Socks & Shin Guards", text: "Football socks and protective shin guards." },
-  { key: "EQUIPMENT_BALLS", slug: "training-equipment-and-footballs", name: "Training Equipment & Footballs", text: "Footballs, cones, bibs and training equipment." },
-  { key: "CUSTOM_UNIFORMS", slug: "custom-uniforms-and-printing", name: "Custom Uniforms & Printing", text: "Team names, numbers, badges and custom printing." },
-  { key: "ACCESSORIES", slug: "sports-accessories", name: "Sports Accessories", text: "Bags, bottles, gloves and other accessories." },
+export type Category = { key: ProductCategory; slug: string; name: string; text: string; group: "Football" | "Other sports" | "Training & lifestyle" | "Teams & clubs"; image?: string };
+
+export const CATEGORIES: Category[] = [
+  { key: "JERSEYS_KITS", slug: "jerseys-and-team-kits", name: "Jerseys & Team Kits", text: "Football jerseys and complete matchday kits.", group: "Football", image: "/images/academy/international-match-lineup.jpg" },
+  { key: "FOOTBALL_BOOTS", slug: "football-boots", name: "Football Boots", text: "Boots for grass, turf and indoor play.", group: "Football" },
+  { key: "EQUIPMENT_BALLS", slug: "footballs-and-training-equipment", name: "Footballs & Training Gear", text: "Footballs, cones, bibs, goals and training equipment.", group: "Football", image: "/images/academy/training-drills.jpg" },
+  { key: "SOCKS_SHIN_GUARDS", slug: "socks-and-shin-guards", name: "Socks & Shin Guards", text: "Football socks and protective shin guards.", group: "Football" },
+  { key: "BASKETBALL", slug: "basketball", name: "Basketball", text: "Basketballs, kit and equipment.", group: "Other sports" },
+  { key: "TENNIS", slug: "tennis", name: "Tennis", text: "Rackets, balls and tennis equipment.", group: "Other sports" },
+  { key: "OTHER_SPORTS", slug: "other-sports", name: "Other Sports", text: "Equipment for more sports and fitness.", group: "Other sports" },
+  { key: "TRACKSUITS_TRAINING", slug: "tracksuits-and-training-wear", name: "Tracksuits & Training Wear", text: "Tracksuits, training tops and warm-up wear.", group: "Training & lifestyle" },
+  { key: "SPORTS_SHOES", slug: "sports-shoes-and-sneakers", name: "Sports Shoes & Sneakers", text: "Everyday sports shoes and sneakers.", group: "Training & lifestyle" },
+  { key: "ACCESSORIES", slug: "sports-accessories", name: "Accessories", text: "Bags, bottles, gloves and more.", group: "Training & lifestyle" },
+  { key: "ACADEMY_MERCH", slug: "jadel-academy-merchandise", name: "JADEL Academy Merchandise", text: "Official JADEL Football Academy kit and fan wear.", group: "Teams & clubs", image: "/images/academy/players-changing-room.jpg" },
+  { key: "CUSTOM_UNIFORMS", slug: "custom-uniforms-and-printing", name: "Custom Uniforms & Printing", text: "Team names, numbers, badges and printing.", group: "Teams & clubs", image: "/images/academy/team-lineup.jpg" },
 ];
 
 export const categoryBySlug = (slug: string) => CATEGORIES.find((c) => c.slug === slug);

@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Admin", robots: { index: false, foll
 export const dynamic = "force-dynamic";
 
 const CONTENT = [["/admin", "Dashboard"], ["/admin/products", "Products"], ["/admin/news", "News"], ["/admin/gallery", "Gallery"], ["/admin/achievements", "Achievements"], ["/admin/branches", "Branches"]];
-const ADMIN = [["/admin/enquiries", "Enquiries"], ["/admin/settings", "Contacts & social"], ["/admin/users", "Staff accounts"]];
+const ADMIN = [["/admin/orders", "Shop orders"], ["/admin/enquiries", "Enquiries"], ["/admin/settings", "Contacts & social"], ["/admin/users", "Staff accounts"]];
 
 export default async function PanelLayout({ children }: { children: React.ReactNode }) {
   const user = await requireUser();

@@ -14,11 +14,22 @@ export const getNews = (opts: { take?: number; brand?: Brand } = {}) =>
     take: opts.take,
   });
 
-export const getProducts = (opts: { category?: ProductCategory; featured?: boolean; take?: number } = {}) =>
+export type ProductSort = "featured" | "newest" | "price-asc" | "price-desc";
+
+export const getProducts = (opts: { category?: ProductCategory; featured?: boolean; take?: number; sort?: ProductSort; q?: string } = {}) =>
   db.product.findMany({
-    where: { published: true, ...(opts.category ? { category: opts.category } : {}), ...(opts.featured ? { featured: true } : {}) },
+    where: {
+      published: true,
+      ...(opts.category ? { category: opts.category } : {}),
+      ...(opts.featured ? { featured: true } : {}),
+      ...(opts.q ? { OR: [{ name: { contains: opts.q, mode: "insensitive" as const } }, { description: { contains: opts.q, mode: "insensitive" as const } }] } : {}),
+    },
     include: { images: { orderBy: { sortOrder: "asc" }, take: 1 } },
-    orderBy: [{ featured: "desc" }, { updatedAt: "desc" }],
+    orderBy:
+      opts.sort === "newest" ? [{ createdAt: "desc" }]
+      : opts.sort === "price-asc" ? [{ priceCents: { sort: "asc", nulls: "last" } }]
+      : opts.sort === "price-desc" ? [{ priceCents: { sort: "desc", nulls: "last" } }]
+      : [{ featured: "desc" }, { updatedAt: "desc" }],
     take: opts.take,
   });
 

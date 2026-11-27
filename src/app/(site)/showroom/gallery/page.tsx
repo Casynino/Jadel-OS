@@ -6,8 +6,8 @@ import { EmptyState } from "@/components/cards";
 import { getGallery } from "@/lib/queries";
 
 export const metadata: Metadata = {
-  title: "Showroom Gallery — Products & Teamwear",
-  description: "Products, new arrivals, football kits, custom teamwear and displays at JADEL Showroom.",
+  title: "Shop Gallery — Products & Teamwear",
+  description: "Products, new arrivals, football kits, custom teamwear and displays at JADEL Sports Shop.",
   alternates: { canonical: "/showroom/gallery" },
 };
 export const revalidate = 300;
@@ -20,7 +20,7 @@ export default async function ShowroomGalleryPage() {
       <section className="container-x py-16">
         {items.length ? <Gallery tone="showroom" items={items} /> : (
           <EmptyState title="Photos coming soon" text="Product photos, new arrivals and custom teamwear will be shown here.">
-            <Link href="/showroom/catalogue" className="rounded-md bg-sr-red px-5 py-2.5 text-sm font-semibold text-white">Browse the catalogue</Link>
+            <Link href="/shop" className="btn btn-shop btn-sm">Browse the catalogue</Link>
           </EmptyState>
         )}
       </section>
