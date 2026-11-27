@@ -33,27 +33,40 @@ export async function SiteFooter() {
   const s = await getSettings();
   return (
     <footer className="mt-auto border-t border-white/10 bg-ink text-white">
-      <div className="container-x grid grid-cols-2 gap-x-6 gap-y-8 py-10 md:grid-cols-3 lg:grid-cols-[1.25fr_1fr_1fr_1fr_1.35fr]">
+      <div className="container-x grid grid-cols-2 gap-x-6 gap-y-5 py-7 md:grid-cols-3 md:gap-y-8 md:py-10 lg:grid-cols-[1.25fr_1fr_1fr_1fr_1.35fr]">
         <div className="col-span-2 md:col-span-3 lg:col-span-1">
           <p className="ac-display text-4xl leading-none">JADEL</p>
           <p className="mt-3 max-w-xs text-sm leading-relaxed text-white/65">Youth football development and sports supply in Beijing, Harare and Bulawayo.</p>
           <SocialLinks settings={s} className="mt-3" />
         </div>
         {COLS.map((c) => (
-          <nav key={c.title} aria-label={c.title} className={c.tone === "jadel" ? "max-md:col-span-2" : ""}>
+          <nav key={c.title} aria-label={c.title} className="max-md:hidden">
             <Label tone={c.tone} dark>{c.title}</Label>
-            <ul className={`mt-3 grid gap-x-6 gap-y-1 text-sm ${c.tone === "jadel" ? "max-md:grid-cols-2" : ""}`}>
+            <ul className="mt-3 grid gap-x-6 gap-y-1 text-sm">
               {c.links.map(([h, l]) => <li key={h}><Link href={h} className="inline-block py-0.5 text-white/70 transition-colors hover:text-white">{l}</Link></li>)}
             </ul>
           </nav>
         ))}
-        <div className="grid content-start gap-4 max-md:col-span-2 md:max-lg:col-span-3 md:max-lg:grid-cols-2">
+        {/* Phone: the menu button already holds every page, so the footer stays short. */}
+        <div className="col-span-2 grid gap-4 md:hidden">
+          <div className="grid grid-cols-2 gap-3">
+            {([["Academy", s.academy_whatsapp], ["Shop", s.showroom_whatsapp]] as const).map(([name, n]) => n && (
+              <a key={name} href={`https://wa.me/${digits(n)}`} target="_blank" rel="noopener noreferrer" className="flex min-h-12 items-center gap-2.5 rounded-xl bg-white/[0.06] px-3.5 text-sm font-semibold ring-1 ring-white/10">
+                <MessageCircle className="h-4 w-4 shrink-0 text-[#34c473]" aria-hidden /><span>{name}<span className="sr-only"> on WhatsApp</span></span>
+              </a>
+            ))}
+          </div>
+          <nav aria-label="Footer" className="flex flex-wrap gap-x-5 gap-y-1 text-sm text-white/70">
+            {[["/contact", "Contact"], ["/guide", "How to order"], ["/locations", "Locations"], ["/privacy", "Privacy"]].map(([h, l]) => <Link key={h} href={h} className="py-1 hover:text-white">{l}</Link>)}
+          </nav>
+        </div>
+        <div className="grid content-start gap-4 max-md:hidden md:max-lg:col-span-3 md:max-lg:grid-cols-2">
           <Contact title="Academy" phone={s.academy_phone} whatsapp={s.academy_whatsapp} email={s.academy_email} />
           <Contact title="Shop" phone={s.showroom_phone} whatsapp={s.showroom_whatsapp} email={s.showroom_email} />
         </div>
       </div>
       <div className="border-t border-white/10">
-        <div className="container-x flex flex-col gap-x-8 gap-y-1 py-4 text-xs text-white/50 lg:flex-row lg:justify-between">
+        <div className="container-x flex flex-col gap-x-8 gap-y-1 py-3 text-xs md:py-4 text-white/50 lg:flex-row lg:justify-between">
           <p className="shrink-0">© {new Date().getFullYear()} JADEL. All rights reserved.</p>
           {s.showroom_address && <p>Shop: {s.showroom_address}</p>}
         </div>
