@@ -98,14 +98,14 @@ export function Bars({ rows, format, color = "#38bdf8", empty = "Nothing to show
 }
 
 /** One bar split into shares, with the legend under it. */
-export function Split({ data, format }: { data: Slice[]; format: (v: number) => string }) {
+export function Split({ data, format, spread }: { data: Slice[]; format: (v: number) => string; spread?: boolean }) {
   const total = data.reduce((a, d) => a + Math.max(0, d.value), 0);
   return (
     <div className="min-w-0">
       <div className="flex h-2 gap-0.5 overflow-hidden rounded-full bg-white/[0.07]">
         {total > 0 && data.map((d, i) => <span key={d.name} style={{ width: `${(Math.max(0, d.value) / total) * 100}%`, background: d.color ?? PALETTE[i % PALETTE.length] }} />)}
       </div>
-      <ul className="mt-3 flex flex-wrap gap-x-7 gap-y-2">
+      <ul className={`mt-3 flex flex-wrap gap-x-7 gap-y-2 ${spread ? "sm:justify-between" : ""}`}>
         {data.map((d, i) => (
           <li key={d.name} className="text-xs"><span className="flex items-center gap-1.5 text-white/55"><span className="h-2 w-2 rounded-full" style={{ background: d.color ?? PALETTE[i % PALETTE.length] }} />{d.name} {total > 0 && `${Math.round((Math.max(0, d.value) / total) * 100)}%`}</span><span className="mt-0.5 block text-sm font-semibold tabular-nums">{format(d.value)}</span></li>
         ))}

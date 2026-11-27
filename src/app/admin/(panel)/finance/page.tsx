@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Fragment } from "react";
 import { ArrowDownLeft, ArrowUpRight, Banknote, Clock, CreditCard, Download, Landmark, RotateCcw, Smartphone, Wallet } from "lucide-react";
 import { AreaChart, Bars, BarChart, Donut, Split } from "@/components/admin/charts";
 import { Submit } from "@/components/admin/Submit";
@@ -69,20 +70,27 @@ export default async function Finance({ searchParams }: { searchParams: Promise<
           <Link href="/admin/finance?tab=expenses" className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-ac-yellow px-4 text-sm font-semibold text-ac-deep"><ArrowUpRight className="h-4 w-4" aria-hidden />Add expense</Link>
         </div>} />
       <Flash sp={sp} />
-      <div className="mb-4 flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
-        <Segments label="Finance sections" items={TABS} value={tab} href={(k) => `/admin/finance?tab=${k}`} />
+      <div className="mb-4 flex flex-col items-start gap-3">
+        <Segments pills label="Finance sections" items={TABS} value={tab} href={(k) => `/admin/finance?tab=${k}`} />
         {tab !== "accounts" && <Segments label="Period" items={RANGES} value={range} href={(k) => `/admin/finance?tab=${tab}&range=${k}`} />}
       </div>
       {otherCurrency > 0 && <p className="mb-4 rounded-xl bg-amber-400/10 px-4 py-3 text-sm text-amber-200">{otherCurrency} record(s) in another currency are not included in these {currency} totals.</p>}
 
       {tab === "overview" && (
         <>
-          <div className={`${CARD} grid grid-cols-2 gap-px overflow-hidden !bg-white/10 xl:grid-cols-4`}>
-            {[["Sales received", money(t.sales), "approved payments", "text-white"], ["Refunds", `− ${money(t.refunds)}`, "returned to customers", "text-rose-300"], ["Expenses", `− ${money(t.expenses)}`, "entered by staff", "text-amber-300"], ["What is left", money(t.net), rangeName.toLowerCase(), t.net < 0 ? "text-rose-300" : "text-emerald-300"]].map(([l, v, n, c]) => (
-              <div key={l} className="min-w-0 bg-[#0a1a40] p-4 sm:p-5"><p className="text-[13px] text-white/55">{l}</p><p className={`mt-2 break-words text-xl font-semibold tabular-nums sm:text-3xl ${c}`}>{v}</p><p className="mt-1 text-xs text-white/40">{n}</p></div>
-            ))}
+          {/* the sum, written out: sales − refunds − expenses = what is left */}
+          <div className={`${CARD} flex flex-col gap-4 p-5 sm:px-6 xl:flex-row xl:items-center`}>
+            <div className="shrink-0 xl:border-r xl:border-white/[0.09] xl:pr-8"><p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-white/45">Overview</p><p className="mt-1 text-lg font-semibold">{rangeName}</p></div>
+            <div className="grid flex-1 grid-cols-2 items-center gap-4 lg:grid-cols-[1fr_auto_1fr_auto_1fr_auto_1.2fr]">
+              {([["Sales", t.sales, "approved payments", "#38bdf8", "", ""], ["Refunds", t.refunds, "returned to customers", "#fb7185", "", "−"], ["Expenses", t.expenses, "entered by staff", "#fbbf24", "", "−"], ["What is left", t.net, t.sales ? `${Math.round((t.net / t.sales) * 100)}% of sales` : "nothing sold yet", "#34d399", t.net < 0 ? "text-rose-300" : "text-emerald-300", "="]] as const).map(([l, v, n, dot, cls, sign]) => (
+                <Fragment key={l}>
+                  {sign && <span aria-hidden className="hidden text-lg text-white/25 lg:block">{sign}</span>}
+                  <div className="min-w-0"><p className="flex items-center gap-1.5 text-[13px] text-white/55"><span className="h-1.5 w-1.5 rounded-full" style={{ background: dot }} />{l}</p><p className={`mt-1 break-words text-xl font-semibold tracking-tight tabular-nums sm:text-2xl ${cls}`}>{money(v)}</p><p className="mt-0.5 text-xs text-white/40">{n}</p></div>
+                </Fragment>
+              ))}
+            </div>
           </div>
-          <div className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
+          <div className="mt-3 grid grid-cols-2 gap-3 lg:grid-cols-4">
             <Stat label="Cash recorded in accounts" value={money(all.net)} note="all time" icon={Wallet} tone="green" href="/admin/finance?tab=accounts" />
             <Stat label="Waiting for payment" value={money(waiting)} note={`${open.length} open order${open.length === 1 ? "" : "s"}, not counted`} icon={Clock} tone="amber" href="/admin/orders?show=new" />
             <Stat label="Money in" value={money(list.filter((e) => e.cents > 0).reduce((a, e) => a + e.cents, 0))} note={rangeName.toLowerCase()} icon={ArrowDownLeft} tone="blue" />

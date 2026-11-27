@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Award, ChevronRight, Clock, Image as ImageIcon, Inbox, Newspaper, Package, PackageCheck, Receipt, RotateCcw, ShoppingBag, TrendingUp, Users, Wallet } from "lucide-react";
+import { Award, Bell, ChevronRight, ChevronsRight, Clock, Image as ImageIcon, Inbox, Newspaper, Package, PackageCheck, Receipt, RotateCcw, ShoppingBag, TrendingUp, Users, Wallet } from "lucide-react";
 import { AreaChart, Bars, Donut, Split } from "@/components/admin/charts";
 import { StageBar } from "@/components/admin/OrderTracker";
 import { CARD, change, Empty, More, Panel, Section, Segments, Stat } from "@/components/admin/ui";
@@ -12,32 +12,52 @@ import { formatPrice } from "@/lib/format";
 import { bucket, BUCKET_COLOR, stateName } from "@/lib/order-flow";
 import { orderRef, orderTotal } from "@/lib/orders";
 import { getSettings } from "@/lib/settings";
-import { dayKey, harareHour, monthKey, when } from "@/lib/time";
+import { dayKey, daysAgo, harareHour, monthKey, when } from "@/lib/time";
 import { Flash } from "../ui";
 import { STATUS_LABEL as ENQUIRY_STATUS, TYPE_LABEL } from "./enquiries/labels";
 
 const PIPE = [["new", "New"], ["paid", "Payment approved"], ["packing", "Packaging & ready"], ["transit", "In transit"], ["done", "Completed"], ["issue", "Issues"]] as const;
-const PRODUCTS = ["running-red", "hoodie-white", "jersey-black-custom", "backpack-navy"];
+const PRODUCTS = ["bball-shoes-red", "hoodie-white", "jersey-black-custom", "backpack-navy"];
 
-function Hero({ name, text }: { name: string; text: string }) {
+function Hero({ name, text, waiting }: { name: string; text: string; waiting?: number }) {
   const h = harareHour();
   return (
-    <section className="relative isolate flex min-h-32 items-center overflow-hidden rounded-2xl bg-gradient-to-r from-[#0a1d45] via-[#1e4fd8]/70 to-[#d52b32]/55 px-5 py-6 ring-1 ring-white/10 sm:min-h-36 sm:px-8">
-      <div aria-hidden className="absolute inset-y-0 right-3 -z-10 hidden items-center gap-3 md:flex">
-        {PRODUCTS.map((p, i) => <span key={p} className="relative block h-24 w-24 xl:h-28 xl:w-28" style={{ transform: `rotate(${i % 2 ? 6 : -6}deg)` }}><Image src={`/images/cutout/${p}.webp`} alt="" fill sizes="112px" className="object-contain drop-shadow-[0_12px_14px_rgb(0_0_0/0.6)]" /></span>)}
+    <section className="relative isolate flex min-h-[7.5rem] items-center overflow-hidden rounded-2xl bg-[#0b1530] px-5 py-6 ring-1 ring-white/[0.09] sm:px-8">
+      {/* the crest's blue and red, as light behind the goods */}
+      <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(34rem_14rem_at_74%_60%,rgb(30_79_216/0.55),transparent_70%),radial-gradient(18rem_12rem_at_96%_0%,rgb(213_43_50/0.42),transparent_70%)]" />
+      <div aria-hidden className="pointer-events-none absolute inset-y-0 right-16 -z-10 hidden items-center md:flex">
+        {PRODUCTS.map((p, i) => (
+          <span key={p} className="relative -ml-2 block" style={{ width: [78, 92, 118, 100][i], height: [84, 104, 124, 110][i], opacity: [0.4, 0.8, 1, 0.95][i], transform: `translateY(${[-14, -6, 6, 0][i]}px) rotate(${[-12, -5, 5, 9][i]}deg)` }}>
+            <Image src={`/images/cutout/${p}.webp`} alt="" fill sizes="130px" className="object-contain drop-shadow-[0_14px_14px_rgb(0_0_0/0.55)]" />
+          </span>
+        ))}
       </div>
-      <div>
-        <h1 className="text-2xl font-light sm:text-4xl">{h < 12 ? "Good morning" : h < 17 ? "Good afternoon" : "Good evening"}, <span className="font-semibold">{name}</span></h1>
-        <span aria-hidden className="mt-2.5 block h-[3px] w-10 rounded-full bg-ac-yellow" />
-        <p className="mt-2.5 text-sm text-white/75 sm:text-base">{text}</p>
+      <div className="min-w-0 pr-12">
+        <h1 className="text-2xl font-light tracking-tight sm:text-[2rem]"><span className="text-white/75">{h < 12 ? "Good morning," : h < 17 ? "Good afternoon," : "Good evening,"}</span> <span className="font-semibold">{name}</span></h1>
+        <p className="mt-1.5 text-sm text-white/65">{text}</p>
       </div>
+      {waiting != null && (
+        <Link href="/admin/orders?show=new" aria-label={`${waiting} new orders`} className="absolute right-3 top-3 grid h-10 w-10 place-items-center rounded-full bg-black/25 ring-1 ring-white/15 hover:bg-black/40">
+          <Bell className="h-[17px] w-[17px]" aria-hidden />{waiting > 0 && <span className="absolute -right-0.5 -top-0.5 grid h-[18px] min-w-[18px] place-items-center rounded-full bg-ac-yellow px-1 text-[10px] font-bold text-ac-deep">{waiting}</span>}
+        </Link>
+      )}
     </section>
   );
 }
 
-const Alert = ({ href, color, children }: { href: string; color: string; children: React.ReactNode }) => (
-  <Link href={href} className={`${CARD} flex min-h-12 items-center gap-3 px-4 py-2.5 text-sm hover:bg-white/[0.07]`}><span className="h-2 w-2 shrink-0 rounded-full" style={{ background: color }} /><span className="flex-1">{children}</span><ChevronRight className="h-4 w-4 shrink-0 text-white/40" aria-hidden /></Link>
-);
+/** Everything that wants doing, on one bar: no stack of boxes. */
+function Alerts({ items }: { items: { href: string; color: string; text: string }[] }) {
+  if (!items.length) return null;
+  return (
+    <div className={`${CARD} mt-3 flex flex-col divide-y divide-white/[0.07] overflow-hidden md:flex-row md:divide-x md:divide-y-0`}>
+      {items.map((a) => (
+        <Link key={a.text} href={a.href} className="flex min-h-11 flex-1 items-center gap-2.5 px-4 py-2.5 text-[13px] leading-snug hover:bg-white/[0.05]">
+          <span className="h-1.5 w-1.5 shrink-0 rounded-full" style={{ background: a.color }} /><span className="flex-1">{a.text}</span><ChevronRight className="h-3.5 w-3.5 shrink-0 text-white/35" aria-hidden />
+        </Link>
+      ))}
+    </div>
+  );
+}
 
 export default async function Dashboard({ searchParams }: { searchParams: Promise<{ denied?: string; range?: string }> }) {
   const user = await requireUser();
@@ -114,26 +134,33 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
   const missing = [!s.academy_email && "Academy email", !s.showroom_hours && "Shop opening hours", !s.showroom_map_url && "Shop Google Maps link", !s.instagram_url && "Instagram link", !s.delivery_fee_harare && "Harare delivery fee (optional)"].filter(Boolean) as string[];
   const testData = orders.filter((o) => o.ipHash === "test-data").length;
 
+  const toPack = (buckets.paid ?? 0) + (buckets.packing ?? 0);
+  const average = Math.round(totals(entries.filter((e) => e.at >= daysAgo(30, now))).received / 30);
+  const vsAverage = average > 0 ? Math.round(((today.received - average) / average) * 100) : null;
+  const alerts = [
+    buckets.new ? { href: "/admin/orders?show=new", color: "#38bdf8", text: `${buckets.new} order${buckets.new > 1 ? "s" : ""} to approve` } : null,
+    toPack ? { href: "/admin/orders?show=paid", color: "#fbbf24", text: `${toPack} paid order${toPack > 1 ? "s" : ""} to pack or send` } : null,
+    newEnq ? { href: "/admin/enquiries?status=NEW", color: "#fb7185", text: `${newEnq} new enquir${newEnq > 1 ? "ies" : "y"}` } : null,
+    lowStock ? { href: "/admin/products", color: "#a78bfa", text: `${lowStock} low or out of stock` } : null,
+    samples ? { href: "/admin/products", color: "#94a3b8", text: `${samples} sample products to confirm` } : null,
+  ].filter((a) => a !== null);
+
   return (
     <>
-      <Hero name={first} text="Keep the Academy and the shop moving." />
-      <div className="mt-3"><Flash sp={sp} /></div>
-      {testData > 0 && <p className="mb-3 rounded-xl bg-amber-400/10 px-4 py-2.5 text-sm text-amber-200">{testData} of these orders are TEST data on this computer. Remove them with <code className="font-semibold">npm run db:remove:testorders</code></p>}
-      <div className="grid gap-2.5 lg:grid-cols-2 2xl:grid-cols-3">
-        {!!buckets.new && <Alert href="/admin/orders?show=new" color="#38bdf8">{buckets.new} order{buckets.new > 1 ? "s" : ""} waiting for payment approval</Alert>}
-        {!!(buckets.paid || buckets.packing) && <Alert href="/admin/orders?show=paid" color="#fbbf24">{(buckets.paid ?? 0) + (buckets.packing ?? 0)} paid order{(buckets.paid ?? 0) + (buckets.packing ?? 0) > 1 ? "s" : ""} to pack or send</Alert>}
-        {!!newEnq && <Alert href="/admin/enquiries?status=NEW" color="#fb7185">{newEnq} new enquir{newEnq > 1 ? "ies" : "y"} to answer</Alert>}
-        {!!lowStock && <Alert href="/admin/products" color="#a78bfa">{lowStock} product{lowStock > 1 ? "s" : ""} low or out of stock</Alert>}
-        {!!samples && <Alert href="/admin/products" color="#94a3b8">{samples} sample products to confirm or remove before launch</Alert>}
-      </div>
+      <Hero name={first} text="Keep the Academy and the shop moving." waiting={buckets.new ?? 0} />
+      <Flash sp={sp} />
+      <Alerts items={alerts} />
 
-      <Link href="/admin/finance?tab=accounts" className={`${CARD} mt-4 grid gap-5 p-5 hover:bg-white/[0.06] md:grid-cols-[auto_1fr] md:items-center md:gap-10 sm:px-7`}>
-        <span><span className="block text-[13px] text-white/55">Money in the accounts</span><span className="mt-1 block text-3xl font-semibold tabular-nums sm:text-4xl">{money(all.net)}</span><span className="mt-1 flex items-center gap-1.5 text-sm text-emerald-300"><TrendingUp className="h-4 w-4" aria-hidden />{today.net >= 0 ? "+" : "−"}{money(Math.abs(today.net))} today</span></span>
-        {accounts.length ? <Split data={accounts} format={money} /> : <p className="text-sm text-white/45">Approve a payment and it appears here, by account.</p>}
+      <Link href="/admin/finance?tab=accounts" className={`${CARD} mt-3 grid gap-4 p-5 hover:bg-white/[0.055] md:grid-cols-[auto_1fr_auto] md:items-center md:gap-0 sm:px-6`}>
+        <span className="md:border-r md:border-white/[0.09] md:pr-10"><span className="block text-[11px] font-semibold uppercase tracking-[0.1em] text-white/45">In the accounts</span><span className="mt-1.5 block text-3xl font-semibold tracking-tight tabular-nums sm:text-[2.1rem]">{money(all.net)}</span><span className={`mt-1 flex items-center gap-1.5 text-[13px] ${today.net < 0 ? "text-rose-300" : "text-emerald-300"}`}><TrendingUp className="h-3.5 w-3.5" aria-hidden />{today.net >= 0 ? "+" : "−"}{money(Math.abs(today.net))} today</span></span>
+        <span className="min-w-0 md:px-8">{accounts.length ? <Split data={accounts} format={money} spread /> : <span className="text-sm text-white/45">Approve a payment and it appears here, by account.</span>}</span>
+        <ChevronsRight className="hidden h-5 w-5 text-white/35 md:block" aria-hidden />
       </Link>
 
-      <Section title="Today" text="Since midnight in Harare" action={<More href="/admin/finance">Open Finance</More>}>
-        <div className="grid grid-cols-2 gap-3 md:grid-cols-3 2xl:grid-cols-6">
+      <Section title="Today’s business" text="Money in and out since midnight, straight from Finance" action={<>
+        {vsAverage != null && <span className={`rounded-full px-3 py-1 text-xs font-semibold ${vsAverage >= 0 ? "bg-emerald-400/15 text-emerald-300" : "bg-rose-500/15 text-rose-300"}`}>{vsAverage >= 0 ? "▲" : "▼"} {Math.abs(vsAverage)}% vs the {money(average)} daily average</span>}
+        <More href="/admin/finance">Open Finance</More></>}>
+        <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-6">
           <Stat label="Money received" value={money(today.received)} icon={Wallet} tone="green" href="/admin/finance?tab=ledger&range=today" />
           <Stat label="Expenses" value={money(today.expenses)} icon={Receipt} tone="amber" href="/admin/finance?tab=expenses&range=today" />
           <Stat label="Net today" value={money(today.net)} icon={TrendingUp} tone="blue" accent={today.net < 0 ? "text-rose-300" : undefined} />
@@ -154,22 +181,22 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
         </div>
       </Section>
 
-      <Section title={RANGES.find(([k]) => k === range)![1]} text="Approved money only" action={<Segments label="Period" items={RANGES} value={range} href={(k) => `/admin?range=${k}`} />}>
-        <div className={`${CARD} grid grid-cols-2 gap-px overflow-hidden !bg-white/10 lg:grid-cols-4`}>
-          {[["Money received", money(inPeriod.received), `${periodPaid.length} paid order${periodPaid.length === 1 ? "" : "s"}`], ["Average paid order", money(periodPaid.length ? Math.round(periodPaid.reduce((a, o) => a + value(o), 0) / periodPaid.length) : 0), `${units(periodPaid)} items`], ["Expenses", money(inPeriod.expenses), `${money(inPeriod.net)} left`], ["Orders placed", String(periodOrders.length), `${periodOrders.filter((o) => o.status === "CANCELLED").length} cancelled`]].map(([l, v, n]) => (
-            <div key={l} className="bg-[#0a1a40] p-4 sm:p-5"><p className="text-[13px] text-white/55">{l}</p><p className="mt-1.5 text-xl font-semibold tabular-nums sm:text-2xl">{v}</p><p className="mt-1 text-xs text-white/40">{n}</p></div>
+      <Section title={range === "week" ? "Last 7 days" : RANGES.find(([k]) => k === range)![1]} text="What has been collected: approved money only" action={<Segments label="Period" items={RANGES} value={range} href={(k) => `/admin?range=${k}`} />}>
+        <div className={`${CARD} grid divide-y divide-white/[0.07] sm:grid-cols-2 sm:divide-y-0 xl:grid-cols-4 xl:divide-x`}>
+          {[["Money received", money(inPeriod.received), `${periodPaid.length} paid order${periodPaid.length === 1 ? "" : "s"}`, "text-emerald-300"], ["Average paid order", money(periodPaid.length ? Math.round(periodPaid.reduce((a, o) => a + value(o), 0) / periodPaid.length) : 0), `${units(periodPaid)} items`, ""], ["Expenses", money(inPeriod.expenses), `${money(inPeriod.net)} left`, ""], ["Orders placed", String(periodOrders.length), `${periodOrders.filter((o) => o.status === "CANCELLED").length} cancelled`, ""]].map(([l, v, n, c]) => (
+            <div key={l} className="flex min-w-0 items-center justify-between gap-3 px-4 py-3.5"><span className="min-w-0"><span className="block text-[11px] font-semibold uppercase tracking-[0.07em] text-white/55">{l}</span><span className="mt-0.5 block text-xs text-white/40">{n}</span></span><span className={`shrink-0 text-lg font-semibold tabular-nums ${c}`}>{v}</span></div>
           ))}
         </div>
       </Section>
 
-      <Section title="This month" text="Compared with last month">
-        <div className="grid grid-cols-2 gap-3 md:grid-cols-3 2xl:grid-cols-6">
-          <Stat label="Money received" value={money(thisMonth.received)} change={change(thisMonth.received, lastMonth.received)} note={`last ${money(lastMonth.received)}`} icon={Wallet} tone="green" />
-          <Stat label="Expenses" value={money(thisMonth.expenses)} change={change(thisMonth.expenses, lastMonth.expenses)} goodWhenDown note={`last ${money(lastMonth.expenses)}`} icon={Receipt} tone="amber" />
-          <Stat label="What is left" value={money(thisMonth.net)} note={`last ${money(lastMonth.net)}`} icon={TrendingUp} tone="blue" accent={thisMonth.net < 0 ? "text-rose-300" : undefined} />
-          <Stat label="Orders" value={placed(monthKey(now)).length} change={change(placed(monthKey(now)).length, placed(lastMonthKey).length)} note={`last ${placed(lastMonthKey).length}`} icon={ShoppingBag} tone="red" />
-          <Stat label="Items paid for" value={units(paid.filter((o) => monthKey(o.paidAt!) === monthKey(now)))} change={change(units(paid.filter((o) => monthKey(o.paidAt!) === monthKey(now))), units(paid.filter((o) => monthKey(o.paidAt!) === lastMonthKey)))} icon={PackageCheck} tone="violet" />
-          <Stat label="Refunds" value={money(thisMonth.refunds)} change={change(thisMonth.refunds, lastMonth.refunds)} goodWhenDown note={`last ${money(lastMonth.refunds)}`} icon={RotateCcw} tone="red" />
+      <Section title="This month · against last month" action={<More href="/admin/finance?tab=cashflow">Cash flow</More>}>
+        <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-6">
+          <Stat chip label="Money received" value={money(thisMonth.received)} change={change(thisMonth.received, lastMonth.received)} note={`last ${money(lastMonth.received)}`} icon={Wallet} tone="green" />
+          <Stat chip label="Expenses" value={money(thisMonth.expenses)} change={change(thisMonth.expenses, lastMonth.expenses)} goodWhenDown note={`last ${money(lastMonth.expenses)}`} icon={Receipt} tone="amber" />
+          <Stat chip label="What is left" value={money(thisMonth.net)} note={`last ${money(lastMonth.net)}`} icon={TrendingUp} tone="blue" accent={thisMonth.net < 0 ? "text-rose-300" : undefined} />
+          <Stat chip label="Orders" value={placed(monthKey(now)).length} change={change(placed(monthKey(now)).length, placed(lastMonthKey).length)} note={`last ${placed(lastMonthKey).length}`} icon={ShoppingBag} tone="red" />
+          <Stat chip label="Items paid for" value={units(paid.filter((o) => monthKey(o.paidAt!) === monthKey(now)))} change={change(units(paid.filter((o) => monthKey(o.paidAt!) === monthKey(now))), units(paid.filter((o) => monthKey(o.paidAt!) === lastMonthKey)))} icon={PackageCheck} tone="violet" />
+          <Stat chip label="Refunds" value={money(thisMonth.refunds)} change={change(thisMonth.refunds, lastMonth.refunds)} goodWhenDown note={`last ${money(lastMonth.refunds)}`} icon={RotateCcw} tone="red" />
         </div>
       </Section>
 
@@ -232,6 +259,7 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
       {missing.length > 0 && (
         <Panel title="Still to add" href="/admin/settings" link="Contacts & social" className="mt-4"><ul className="grid gap-1 text-sm text-white/65 sm:grid-cols-2 lg:grid-cols-3">{missing.map((m) => <li key={m}>· {m}</li>)}</ul></Panel>
       )}
+      {testData > 0 && <p className="mt-6 text-center text-xs text-amber-200/70">{testData} of these orders are TEST data on this computer. Remove them with <code className="font-semibold">npm run db:remove:testorders</code></p>}
     </>
   );
 }
