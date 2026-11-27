@@ -47,3 +47,4 @@ next-env.d.ts
 
 # rendered social videos (rebuild with docs/scene/reel.py)
 /marketing/
+/public/scene/*-preview.png
