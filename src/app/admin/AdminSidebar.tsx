@@ -5,9 +5,9 @@
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Award, ChevronDown, ChevronLeft, ChevronRight, ExternalLink, GraduationCap, Globe, Image as ImageIcon, Inbox, LayoutGrid, LogOut, MapPin, Menu, Newspaper, Package, Receipt, Search, Settings, ShoppingBag, ShoppingCart, SlidersHorizontal, UserRound, Users, Wallet, X } from "lucide-react";
+import { Award, BookOpen, ChevronDown, ChevronLeft, ChevronRight, ExternalLink, GraduationCap, Globe, Image as ImageIcon, Inbox, LayoutGrid, LogOut, MapPin, Menu, Newspaper, Package, Receipt, Search, Settings, ShoppingBag, ShoppingCart, SlidersHorizontal, UserRound, Users, Wallet, X } from "lucide-react";
 
-const ICONS = { home: LayoutGrid, products: Package, orders: ShoppingBag, finance: Wallet, expenses: Receipt, news: Newspaper, gallery: ImageIcon, trophies: Award, branches: MapPin, enquiries: Inbox, settings: Settings, users: Users, profile: UserRound, site: ExternalLink };
+const ICONS = { home: LayoutGrid, products: Package, orders: ShoppingBag, finance: Wallet, expenses: Receipt, news: Newspaper, gallery: ImageIcon, trophies: Award, branches: MapPin, enquiries: Inbox, settings: Settings, users: Users, profile: UserRound, guide: BookOpen, site: ExternalLink };
 const GROUP_ICONS = { selling: ShoppingCart, money: Wallet, academy: GraduationCap, website: Globe, settings: SlidersHorizontal };
 export type NavItem = { href: string; label: string; icon: keyof typeof ICONS; badge?: number };
 export type NavGroup = { title: string; icon?: keyof typeof GROUP_ICONS; items: NavItem[] };

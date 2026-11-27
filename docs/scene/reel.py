@@ -62,8 +62,8 @@ def shade(height, top):
 
 def titles():
     im = Image.new("RGBA", (OUT_W, OUT_H), (0, 0, 0, 0))
-    im.alpha_composite(shade(430, True), (0, 0))
-    im.alpha_composite(shade(520, False), (0, OUT_H - 520))
+    im.alpha_composite(shade(520, True), (0, 0))
+    im.alpha_composite(shade(300, False), (0, OUT_H - 300))
     d = ImageDraw.Draw(im)
     crest = Image.open(os.path.join(ROOT, "public/images/brand/jfa-crest.png")).convert("RGBA")
     crest.thumbnail((104, 120), Image.LANCZOS)
@@ -72,8 +72,9 @@ def titles():
     x = int((OUT_W - w) / 2)
     im.alpha_composite(crest, (x, 150))
     d.text((x + crest.width + 24, 150 + crest.height / 2), "JADEL", font=big, fill=(255, 255, 255, 255), anchor="lm")
-    d.rounded_rectangle([OUT_W / 2 - 42, 1668, OUT_W / 2 + 42, 1675], radius=3, fill=(246, 194, 27, 255))
-    d.text((OUT_W / 2, 1738), "Football Academy  ·  FA Sports", font=font("bold", 58), fill=(255, 255, 255, 255), anchor="mm")
+    # the two names sit under the lockup, with JADEL's short yellow rule between
+    d.rounded_rectangle([OUT_W / 2 - 42, 296, OUT_W / 2 + 42, 302], radius=3, fill=(246, 194, 27, 255))
+    d.text((OUT_W / 2, 352), "Football Academy  ·  FA Sports", font=font("bold", 50), fill=(255, 255, 255, 255), anchor="mm")
     return im
 
 

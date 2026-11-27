@@ -99,7 +99,7 @@ body:has(.site) { background: #050a18; }
   :is(.site,.admin) .bg-white, :is(.site,.admin) .bg-paper, :is(.site,.admin) .bg-sr-mist { background: rgb(9 15 32 / .62); backdrop-filter: blur(16px) saturate(1.2); -webkit-backdrop-filter: blur(16px) saturate(1.2); }
 }
 /* Shop pages: the stadium stays, but sits back behind a dark veil so product names, prices and filters read clearly. */
-body:has([data-page="trophies"]) .pitch-scene::after, body:has([data-page="about"]) .pitch-scene::after, body:has([data-page="contact"]) .pitch-scene::after, body:has([data-brand="showroom"]) .pitch-scene::after, body:has([data-brand="academy"]) .pitch-scene::after { content: ""; position: absolute; inset: 0; background: rgb(5 10 24 / .66); }
+body:has([data-page="trophies"]) .pitch-scene::after, body:has([data-page="about"]) .pitch-scene::after, body:has([data-page="contact"]) .pitch-scene::after, body:has([data-page="guide"]) .pitch-scene::after, body:has([data-brand="showroom"]) .pitch-scene::after, body:has([data-brand="academy"]) .pitch-scene::after { content: ""; position: absolute; inset: 0; background: rgb(5 10 24 / .66); }
 /* on a phone the goods fill the screen: the pitch and its ball stay far back so nothing sits on them */
 @media (max-width: 767px) { body:has([data-brand="showroom"]) .pitch-scene::after, body:has([data-brand="academy"]) .pitch-scene::after, body:has([data-page]) .pitch-scene::after { background: rgb(5 10 24 / .9); } }
 .site :is([data-brand="showroom"], [data-brand="academy"]) :is(.bg-white, .bg-paper, .bg-sr-mist) { background: rgb(11 18 36 / .86); }

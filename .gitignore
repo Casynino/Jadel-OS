@@ -48,3 +48,12 @@ next-env.d.ts
 # rendered social videos (rebuild with docs/scene/reel.py)
 /marketing/
 /public/scene/*-preview.png
+
+# films: captured footage and builds are regenerated (video/tools/capture.mjs, gen.mjs)
+/video/footage/
+/video/intro/
+/video/order/
+/video/audio/
+
+# project guide PDF holds personal contact details; the repo is public
+/guide/

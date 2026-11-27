@@ -26,7 +26,7 @@ function Contact({ title, phone, whatsapp, email }: { title: string; phone?: str
 const COLS = [
   { tone: "academy" as const, title: "Football Academy", links: [["/academy", "About the Academy"], ["/academy/programmes", "Programmes"], ["/academy/achievements", "Achievements"], ["/academy/2034-world-cup-project", "2034 World Cup Project"], ["/academy/register", "Register a player"]] },
   { tone: "shop" as const, title: "JADEL FA Sports", links: [["/shop", "Shop home"], ["/shop/all", "All products"], ["/showroom/custom-team-kits", "Custom team kits"], ["/showroom/bulk-orders", "Bulk orders"], ["/shop/cart", "Your bag"]] },
-  { tone: "jadel" as const, title: "JADEL", links: [["/about", "About JADEL"], ["/locations", "Locations"], ["/news", "News"], ["/contact", "Contact"], ["/privacy", "Privacy and safeguarding"]] },
+  { tone: "jadel" as const, title: "JADEL", links: [["/about", "About JADEL"], ["/locations", "Locations"], ["/news", "News"], ["/contact", "Contact"], ["/guide", "How to order"], ["/privacy", "Privacy and safeguarding"]] },
 ];
 
 export async function SiteFooter() {
