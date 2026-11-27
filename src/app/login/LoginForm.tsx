@@ -1,29 +1,29 @@
 "use client";
 import { useActionState, useState } from "react";
-import { ArrowRight, Eye, EyeOff } from "lucide-react";
+import { Eye, EyeOff } from "lucide-react";
 import { login } from "../admin/actions-auth";
 
 export function LoginForm() {
   const [error, action, pending] = useActionState(login, null);
   const [show, setShow] = useState(false);
-  const input = "mt-1.5 h-12 w-full rounded-xl border px-4 text-base transition-colors focus:outline-none";
+  const input = "h-11 w-full rounded-lg border px-3.5 text-base transition-colors focus:outline-none sm:text-sm";
   return (
-    <form action={action} className="mt-5 grid gap-4">
-      <label className="text-sm font-medium text-white/85">Email
-        <input name="email" type="email" autoComplete="username" inputMode="email" autoFocus required className={input} />
+    <form action={action} className="mt-5 grid gap-2.5">
+      <label><span className="sr-only">Email</span>
+        <input placeholder="Email" name="email" type="email" autoComplete="username" inputMode="email" autoFocus required className={input} />
       </label>
-      <label className="text-sm font-medium text-white/85">Password
+      <label><span className="sr-only">Password</span>
         <span className="relative block">
-          <input name="password" type={show ? "text" : "password"} autoComplete="current-password" required className={`${input} pr-12`} />
+          <input placeholder="Password" name="password" type={show ? "text" : "password"} autoComplete="current-password" required className={`${input} pr-11`} />
           <button type="button" onClick={() => setShow(!show)} aria-label={show ? "Hide password" : "Show password"}
-            className="absolute right-1.5 top-[calc(50%+3px)] grid h-9 w-9 -translate-y-1/2 place-items-center rounded-xl text-white/60 hover:bg-white/10 hover:text-white">
-            {show ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
+            className="absolute right-1 top-1/2 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-md text-white/45 hover:bg-white/10 hover:text-white">
+            {show ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
           </button>
         </span>
       </label>
-      {error && <p role="alert" className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700">{error}</p>}
-      <button disabled={pending} className="btn btn-academy mt-1 !h-12 w-full !rounded-xl disabled:opacity-60">
-        {pending ? "Logging in…" : <>Log in <ArrowRight className="h-5 w-5" aria-hidden /></>}
+      {error && <p role="alert" className="rounded-lg bg-red-50 px-3 py-2 text-center text-[13px] text-red-700">{error}</p>}
+      <button disabled={pending} className="btn btn-academy mt-1.5 !h-11 !min-h-0 w-full !rounded-lg !text-sm disabled:opacity-60">
+        {pending ? "Logging in…" : "Log in"}
       </button>
     </form>
   );
