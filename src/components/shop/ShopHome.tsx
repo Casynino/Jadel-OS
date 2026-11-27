@@ -65,24 +65,21 @@ export async function ShopHome() {
         </Link>
       )}
 
-      {/* Hero banner */}
-      <section className="relative isolate overflow-hidden bg-[#06122e] text-white">
-        <Image src="/images/stock/hero-keeper.jpg" alt="Goalkeeper diving to save a shot under floodlights" fill priority sizes="100vw" className="-z-10 object-cover object-[60%_50%]" />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#06122e] via-[#06122e]/70 to-transparent" />
-        <div className="absolute inset-x-0 bottom-0 -z-10 h-1/2 bg-gradient-to-t from-[#06122e]/90 to-transparent" />
-        <div className="container-x flex min-h-[58svh] flex-col justify-end py-10 sm:min-h-[64svh] sm:py-14">
-          {maxOff && <span className="mb-3 inline-block w-fit rounded-md bg-ac-yellow px-2.5 py-1 text-sm font-bold uppercase tracking-wide text-[#06122e]">Up to {maxOff}% off</span>}
-          <h1 className="ac-display ac-heavy max-w-3xl text-[3.25rem] leading-[0.9] sm:text-7xl lg:text-[5.5rem]">Gear up for every game</h1>
-          <p className="mt-4 max-w-md text-base text-white/85 sm:text-lg">Authentic sportswear, boots, balls and equipment — delivered in Harare.</p>
-          <div className="mt-7 flex flex-wrap gap-3">
-            <Link href="/shop/all" className="btn btn-shop">Shop now <ArrowRight className="h-4 w-4" aria-hidden /></Link>
-            {sale.length > 0 && <Link href="/shop/all?sale=1" className="btn btn-ghost-light">Shop the sale</Link>}
+      {/* Hero: the deals themselves, hanging on the moving rail */}
+      <section className="container-x pt-8 sm:pt-12">
+        <div className="mb-6 flex flex-wrap items-end justify-between gap-x-6 gap-y-3 sm:mb-8">
+          <div>
+            {maxOff && <span className="mb-3 inline-block rounded-md bg-ac-yellow px-2.5 py-1 text-sm font-bold text-[#06122e]">Up to {maxOff}% off</span>}
+            <h1 className="ac-display ac-heavy text-[2.75rem] leading-[0.9] sm:text-6xl lg:text-7xl">{rail.length > 0 ? "Deals on the rail" : "JADEL FA Sports"}</h1>
+            <p className="mt-3 text-sm text-white/70 sm:text-base">{rail.length > 0 ? "Tap any item to add it to your bag." : "Sportswear, boots, balls and equipment, delivered in Harare."}</p>
           </div>
+          <Link href={sale.length > 0 ? "/shop/all?sale=1" : "/shop/all"} className="inline-flex items-center gap-1.5 pb-1 text-sm font-semibold hover:underline">{sale.length > 0 ? "All offers" : `All ${counts} products`} <ArrowRight className="h-4 w-4" aria-hidden /></Link>
         </div>
+        <DealsRail items={rail} big />
       </section>
 
       {/* Service line */}
-      <div className="border-b border-white/10 bg-[#0b1220]/80 backdrop-blur-md">
+      <div className="mt-6 border-y border-white/10 bg-[#0b1220]/80 backdrop-blur-md sm:mt-10">
         <ul className="container-x flex flex-wrap justify-center gap-x-8 gap-y-2 py-3 text-sm text-white/75 sm:justify-between">
           <li className="flex items-center gap-2"><Truck className="h-4 w-4" aria-hidden />Delivery in Harare</li>
           <li className="flex items-center gap-2"><Store className="h-4 w-4" aria-hidden />Free collection in store</li>
@@ -97,13 +94,6 @@ export async function ShopHome() {
             <Rail label="Top picks">
               {picks.map((p) => <div key={p.id} role="listitem" className="w-[62%] shrink-0 snap-start sm:w-[36%] lg:w-[23.6%]"><ProductCard p={p} size="sm" /></div>)}
             </Rail>
-          </section>
-        )}
-
-        {rail.length > 0 && (
-          <section className="pt-16">
-            <Head title="Deals on the rail" href="/shop/all?sale=1" link="All offers" />
-            <DealsRail items={rail} />
           </section>
         )}
 

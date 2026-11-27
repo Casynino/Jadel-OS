@@ -16,7 +16,7 @@ export type RailItem = {
 
 const pct = (i: RailItem) => (i.compareAtCents && i.compareAtCents > i.priceCents ? Math.round((1 - i.priceCents / i.compareAtCents) * 100) : null);
 
-function Hanging({ item, n, onOpen }: { item: RailItem; n: number; onOpen: () => void }) {
+function Hanging({ item, n, big, onOpen }: { item: RailItem; n: number; big?: boolean; onOpen: () => void }) {
   const off = pct(item);
   return (
     <li className="rail-item relative shrink-0 px-3 sm:px-4" style={{ animationDelay: `${-(n % 7) * 0.9}s`, animationDuration: `${5.5 + (n % 4) * 0.7}s` }}>
@@ -25,9 +25,9 @@ function Hanging({ item, n, onOpen }: { item: RailItem; n: number; onOpen: () =>
       <span aria-hidden className="absolute left-1/2 top-2 h-10 w-px origin-top -translate-x-1/2 rotate-[24deg] bg-white/45" />
       <span aria-hidden className="absolute left-1/2 top-2 h-10 w-px origin-top -translate-x-1/2 -rotate-[24deg] bg-white/45" />
       <button type="button" onClick={onOpen} aria-label={`${item.name}, ${money(item.priceCents, item.currency)}. Open quick view`}
-        className="group relative mt-11 block w-40 text-left sm:w-52">
+        className={`group relative mt-11 block text-left ${big ? "w-44 sm:w-60 lg:w-64" : "w-40 sm:w-52"}`}>
         <span className="relative block aspect-[4/5] overflow-hidden rounded-2xl bg-[#f4f5f7] shadow-[0_24px_40px_-18px_rgb(0_0_0/0.7)] ring-1 ring-white/10 transition-transform duration-300 ease-out group-hover:-translate-y-1.5">
-          {item.image ? <Image src={item.image} alt="" fill sizes="208px" className="object-cover" /> : <span className="grid h-full place-items-center text-sm text-[#5b6272]">Photo soon</span>}
+          {item.image ? <Image src={item.image} alt="" fill sizes="(min-width:1024px) 256px, 240px" className="object-cover" /> : <span className="grid h-full place-items-center text-sm text-[#5b6272]">Photo soon</span>}
           {off && <span className="absolute left-2.5 top-2.5 rounded-md bg-sr-red px-2 py-1 text-xs font-bold tabular-nums text-white">-{off}%</span>}
         </span>
         {/* the swing tag */}
@@ -36,7 +36,10 @@ function Hanging({ item, n, onOpen }: { item: RailItem; n: number; onOpen: () =>
           {money(item.priceCents, item.currency)}
         </span>
         <span className="mt-3 block truncate text-sm font-medium text-white">{item.name}</span>
-        <span className="block text-xs text-white/55">Tap to add</span>
+        <span className="mt-0.5 flex items-baseline gap-2 text-sm tabular-nums">
+          <span className="font-semibold text-white">{money(item.priceCents, item.currency)}</span>
+          {off && <span className="text-white/45 line-through">{money(item.compareAtCents!, item.currency)}</span>}
+        </span>
       </button>
     </li>
   );
@@ -81,7 +84,7 @@ function QuickView({ item, onClose }: { item: RailItem; onClose: () => void }) {
   );
 }
 
-export function DealsRail({ items }: { items: RailItem[] }) {
+export function DealsRail({ items, big }: { items: RailItem[]; big?: boolean }) {
   const track = useRef<HTMLDivElement>(null);
   const [open, setOpen] = useState<RailItem | null>(null);
   const hold = useRef(0);          // time until which the drift waits (someone is touching the rail)
@@ -118,7 +121,7 @@ export function DealsRail({ items }: { items: RailItem[] }) {
         <div ref={track} onPointerDown={() => wait(4000)} onPointerEnter={(e) => e.pointerType === "mouse" && wait(1e9)} onPointerLeave={() => wait(600)} onTouchStart={() => wait(5000)} onWheel={() => wait(2500)}
           className="-mx-4 overflow-x-auto px-4 pb-4 pt-6 [scrollbar-width:none] md:-mx-6 md:px-6 [&::-webkit-scrollbar]:hidden">
           <ul className="flex w-max">
-            {twice.map((it, n) => <Hanging key={`${it.id}-${n}`} item={it} n={n} onOpen={() => setOpen(it)} />)}
+            {twice.map((it, n) => <Hanging key={`${it.id}-${n}`} item={it} n={n} big={big} onOpen={() => setOpen(it)} />)}
           </ul>
         </div>
       </div>
