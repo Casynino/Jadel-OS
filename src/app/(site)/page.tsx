@@ -32,16 +32,16 @@ export default async function HomePage() {
       {/* ---- Hero: words only, on the stadium. The ball and the pitch are the picture. ---- */}
       <section className="relative -mt-16 flex min-h-[100svh] flex-col text-white">
         <div aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-r from-black/55 via-black/15 to-transparent" />
-        <div className="container-x relative flex flex-1 flex-col justify-center pb-28 pt-28 max-sm:justify-start max-sm:pt-32">
+        <div className="container-x relative flex flex-1 flex-col justify-center pb-28 pt-28 max-sm:justify-start max-sm:pb-20 max-sm:pt-24">
           {/* Only the four words, one under the other: they type themselves once, large, and stay. */}
-          <TypeWords accentFrom={2} className="poster text-[clamp(4.6rem,27vw,7rem)] leading-[0.86] sm:text-[7.5rem] xl:text-[9.5rem]"
+          <TypeWords accentFrom={2} className="poster text-[min(27vw,12.5svh)] leading-[0.86] sm:text-[7.5rem] xl:text-[9.5rem]"
             phrases={[["Small", "feet.", "Big", "dreams."]]} />
           <p className="rise rise-3 mt-5 flex max-w-[17rem] gap-3 text-sm leading-snug text-white/75 sm:mt-6 sm:max-w-[20rem] sm:text-base">
             <span aria-hidden className="mt-2 h-0.5 w-5 shrink-0 bg-ac-yellow" />
             Zimbabwe’s young footballers, coached to take on the world.
           </p>
         </div>
-        <p aria-hidden className="rise rise-4 absolute inset-x-0 bottom-24 flex flex-col items-center gap-1 text-xs font-semibold uppercase tracking-[0.22em] text-white/70 md:bottom-8">
+        <p aria-hidden className="rise rise-4 absolute inset-x-0 bottom-6 flex flex-col items-center gap-1 text-xs font-semibold uppercase tracking-[0.22em] text-white/70 md:bottom-8">
           Scroll to dribble <ChevronDown className="nudge h-4 w-4" />
         </p>
       </section>

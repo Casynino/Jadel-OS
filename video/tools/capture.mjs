@@ -56,6 +56,8 @@ async function open(view, path) {
   await page.goto(BASE + path, { waitUntil: "networkidle2", timeout: 120000 });
   await page.addStyleTag({ content: "nextjs-portal{display:none!important}" });
   await page.waitForFunction(() => !document.querySelector(".pitch-canvas") || document.querySelector(".pitch-canvas.is-live"), { timeout: 30000 }).catch(() => {});
+  // the home hero types itself: wait until the words are complete
+  await page.waitForFunction(() => !document.querySelector(".type-caret") || document.querySelector(".type-caret-blink"), { timeout: 15000 }).catch(() => {});
   await sleep(1500);
   return page;
 }
