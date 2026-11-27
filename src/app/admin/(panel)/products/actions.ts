@@ -86,3 +86,19 @@ export async function deleteProduct(id: string) {
   revalidatePath("/", "layout");
   redirect("/admin/products?saved=1");
 }
+
+/** Removes every showcase product (stock photo, sample price). Real products are never touched. */
+export async function removeSampleProducts() {
+  await requireUser("ADMIN");
+  await db.product.deleteMany({ where: { sample: true } });
+  revalidatePath("/", "layout");
+  redirect("/admin/products?saved=1");
+}
+
+/** Staff confirm a sample as real stock once its name, price and photo are right. */
+export async function confirmSample(id: string) {
+  await requireUser();
+  await db.product.update({ where: { id }, data: { sample: false } });
+  revalidatePath("/", "layout");
+  redirect(`/admin/products/${id}?saved=1`);
+}

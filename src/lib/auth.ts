@@ -19,7 +19,7 @@ export async function getCurrentUser() {
 /** Use at the top of every admin page and server action. Re-checks the DB each time. */
 export async function requireUser(role?: Role) {
   const user = await getCurrentUser();
-  if (!user) redirect("/admin/login");
+  if (!user) redirect("/login");
   if (role === "ADMIN" && user.role !== "ADMIN") redirect("/admin?denied=1");
   return user;
 }

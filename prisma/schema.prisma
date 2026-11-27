@@ -113,6 +113,8 @@ model Product {
   stockStatus StockStatus     @default(NOT_STATED)
   featured    Boolean         @default(false)
   published   Boolean         @default(false)
+  // Showcase item added with a stock photo and a sample price. Staff must confirm or remove before launch.
+  sample      Boolean         @default(false)
   images      ProductImage[]
   orderItems  OrderItem[]
   createdAt   DateTime        @default(now())

@@ -11,7 +11,9 @@
     "db:deploy": "prisma migrate deploy",
     "db:seed": "prisma db seed",
     "postinstall": "prisma generate",
-    "db:seed:shop": "tsx prisma/seed-shop.ts"
+    "db:seed:shop": "tsx prisma/seed-shop.ts",
+    "db:seed:showcase": "tsx prisma/seed-showcase.ts",
+    "db:remove:showcase": "tsx prisma/seed-showcase.ts remove"
   },
   "dependencies": {
     "@prisma/client": "^6.19.3",

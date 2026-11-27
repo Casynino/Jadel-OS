@@ -3,7 +3,7 @@ import type { Prisma, ProductCategory } from "@prisma/client";
 import { db } from "./db";
 import { CATEGORIES } from "./content";
 
-export type ShopFilters = { cats: ProductCategory[]; size?: string; min?: number; max?: number; inStock: boolean; sort: string; q?: string };
+export type ShopFilters = { cats: ProductCategory[]; size?: string; min?: number; max?: number; inStock: boolean; sort: string; q?: string; sale: boolean };
 
 const SORTS = ["featured", "newest", "price-asc", "price-desc"];
 
@@ -17,7 +17,7 @@ export function parseFilters(sp: Record<string, string | string[] | undefined>, 
   return {
     cats, size: one("size")?.slice(0, 20) || undefined, min: num(one("min")), max: num(one("max")),
     inStock: one("stock") === "1", sort: SORTS.includes(one("sort") ?? "") ? one("sort")! : "featured",
-    q: one("q")?.trim().slice(0, 80) || undefined,
+    q: one("q")?.trim().slice(0, 80) || undefined, sale: one("sale") === "1",
   };
 }
 
@@ -27,6 +27,7 @@ export async function findProducts(f: ShopFilters) {
     ...(f.cats.length ? { category: { in: f.cats } } : {}),
     ...(f.size ? { sizes: { has: f.size } } : {}),
     ...(f.inStock ? { stockStatus: { notIn: ["OUT_OF_STOCK"] } } : {}),
+    ...(f.sale ? { compareAtCents: { not: null } } : {}),
     ...(f.min != null || f.max != null ? { priceCents: { ...(f.min != null ? { gte: f.min * 100 } : {}), ...(f.max != null ? { lte: f.max * 100 } : {}) } } : {}),
     ...(f.q ? { OR: [{ name: { contains: f.q, mode: "insensitive" } }, { description: { contains: f.q, mode: "insensitive" } }] } : {}),
   };

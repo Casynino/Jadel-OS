@@ -7,7 +7,7 @@ import { CATEGORIES } from "@/lib/content";
 import { Btn, Card, Check, Field, Flash, inputCls, PageHeader } from "../../../ui";
 import { ImageInput } from "../../../ImageInput";
 import { ConfirmButton } from "../../../ConfirmButton";
-import { deleteProduct, deleteProductImage, saveProduct } from "../actions";
+import { confirmSample, deleteProduct, deleteProductImage, saveProduct } from "../actions";
 
 const STOCK = [["NOT_STATED", "Don’t show"], ["IN_STOCK", "In stock"], ["LOW_STOCK", "Low stock"], ["OUT_OF_STOCK", "Out of stock"], ["MADE_TO_ORDER", "Made to order"]];
 
@@ -24,6 +24,12 @@ export default async function ProductEdit({ params, searchParams }: { params: Pr
       <Link href="/admin/products" className="text-sm text-muted hover:underline">← Products</Link>
       <PageHeader title={isNew ? "Add product" : p!.name} action={p?.published ? <Link className="text-sm font-semibold hover:underline" href={`/shop/product/${p.slug}`} target="_blank">View on site ↗</Link> : undefined} />
       <Flash sp={sp} />
+      {p?.sample && (
+        <form action={confirmSample.bind(null, p.id)} className="mb-5 flex flex-col justify-between gap-3 rounded-2xl bg-amber-50 p-4 text-sm text-amber-900 ring-1 ring-amber-200 sm:flex-row sm:items-center">
+          <p><strong>Sample product.</strong> Stock photo and sample price. Set the real name, price and photo, save, then confirm it.</p>
+          <Btn type="submit">Confirm as real product</Btn>
+        </form>
+      )}
       <form action={saveProduct.bind(null, p?.id ?? null)}>
         <Card className="grid gap-4 sm:grid-cols-2">
           <Field label="Product name" full><input name="name" required defaultValue={p?.name} className={inputCls} /></Field>

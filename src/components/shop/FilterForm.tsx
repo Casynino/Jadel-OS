@@ -6,7 +6,7 @@ import { SlidersHorizontal, X } from "lucide-react";
 type Opt = { slug: string; name: string; count: number; group: string };
 type Props = {
   basePath: string; categories: Opt[]; sizes: string[]; fixedCategory?: boolean;
-  current: { c: string[]; size?: string; min?: number; max?: number; stock: boolean; sort: string; q?: string };
+  current: { c: string[]; size?: string; min?: number; max?: number; stock: boolean; sort: string; q?: string; sale?: boolean };
 };
 
 function toQuery(form: HTMLFormElement) {
@@ -16,6 +16,7 @@ function toQuery(form: HTMLFormElement) {
   if (cats.length) q.set("c", cats.join(","));
   for (const k of ["size", "min", "max", "sort", "q"]) { const v = String(fd.get(k) ?? "").trim(); if (v && !(k === "sort" && v === "featured")) q.set(k, v); }
   if (fd.get("stock")) q.set("stock", "1");
+  if (fd.get("sale")) q.set("sale", "1");
   return q.toString();
 }
 
@@ -60,9 +61,14 @@ function Fields({ p }: { p: Props }) {
           <input name="max" inputMode="numeric" placeholder="Max" defaultValue={p.current.max ?? ""} aria-label="Maximum price" className="h-10 w-full rounded-lg border px-3 text-sm" />
         </div>
       </fieldset>
-      <label className="flex cursor-pointer items-center gap-2.5 text-sm">
-        <input type="checkbox" name="stock" value="1" defaultChecked={p.current.stock} className={box} /> In stock only
-      </label>
+      <div className="grid gap-2">
+        <label className="flex cursor-pointer items-center gap-2.5 text-sm">
+          <input type="checkbox" name="sale" value="1" defaultChecked={p.current.sale} className={box} /> On sale
+        </label>
+        <label className="flex cursor-pointer items-center gap-2.5 text-sm">
+          <input type="checkbox" name="stock" value="1" defaultChecked={p.current.stock} className={box} /> In stock only
+        </label>
+      </div>
       <input type="hidden" name="sort" value={p.current.sort} />
     </div>
   );

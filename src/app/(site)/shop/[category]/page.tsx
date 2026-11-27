@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { notFound, redirect } from "next/navigation";
+import { notFound } from "next/navigation";
 import { categoryBySlug } from "@/lib/content";
 import { ShopBrowser } from "@/components/shop/ShopBrowser";
 
@@ -14,7 +14,7 @@ export async function generateMetadata({ params }: { params: Promise<{ category:
 export default async function CategoryPage({ params, searchParams }: { params: Promise<{ category: string }>; searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const { category } = await params;
   const sp = await searchParams;
-  if (category === "all") redirect(sp.q ? `/shop?q=${encodeURIComponent(String(sp.q))}` : "/shop");
+  if (category === "all") return <ShopBrowser sp={sp} title={sp.sale ? "Sale" : "All products"} />;
   const c = categoryBySlug(category);
   if (!c) notFound();
   return <ShopBrowser sp={sp} category={c.key} title={c.name} intro={c.text} />;

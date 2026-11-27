@@ -25,7 +25,8 @@ const ACADEMY: Mega = {
 const SHOP: Mega = {
   key: "shop", label: "Shop", href: "/shop", tone: "shop",
   items: [
-    { href: "/shop", label: "Shop home", text: "All sports, all gear" },
+    { href: "/shop", label: "Shop home", text: "Offers and top picks" },
+    { href: "/shop/all", label: "All products", text: "Browse and filter everything" },
     { href: "/shop/jerseys-and-team-kits", label: "Jerseys & Team Kits" },
     { href: "/shop/football-boots", label: "Football Boots" },
     { href: "/shop/footballs-and-training-equipment", label: "Footballs & Training Gear" },
@@ -108,7 +109,7 @@ export function SiteHeader() {
           <div className="flex items-center gap-1">
             <Link href="/shop" aria-label="Search the shop" className="grid h-10 w-10 place-items-center rounded-full hover:bg-white/10"><Search className="h-[18px] w-[18px]" /></Link>
             <CartButton className="hidden md:grid" />
-            <Link href="/academy/register" className="btn btn-light btn-sm ml-2 hidden md:inline-flex">Join the Academy</Link>
+            <Link href="/login" className="ml-3 hidden text-[15px] font-medium text-white/80 transition-colors hover:text-white md:inline">Log in</Link>
             <button type="button" className="-mr-2 hidden h-10 w-10 place-items-center rounded-full hover:bg-white/10 md:grid xl:hidden" aria-label="Open menu" aria-expanded={open} onClick={() => setOpen(true)}>
               <Menu className="h-6 w-6" />
             </button>
@@ -133,7 +134,7 @@ export function SiteHeader() {
               </section>
             ))}
             <ul className="grid gap-0.5 border-t border-white/10 pt-6">
-              {[{ href: "/", label: "Home" }, ...LINKS, { href: "/locations", label: "Locations" }].map((l) => <li key={l.href}><Link href={l.href} className="block py-2.5 text-lg font-medium text-white/80">{l.label}</Link></li>)}
+              {[{ href: "/", label: "Home" }, ...LINKS, { href: "/locations", label: "Locations" }, { href: "/login", label: "Log in" }].map((l) => <li key={l.href}><Link href={l.href} className="block py-2.5 text-lg font-medium text-white/80">{l.label}</Link></li>)}
             </ul>
           </div>
         </div>

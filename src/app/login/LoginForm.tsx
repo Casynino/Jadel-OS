@@ -1,7 +1,7 @@
 "use client";
 import { useActionState, useState } from "react";
 import { Eye, EyeOff } from "lucide-react";
-import { login } from "../actions-auth";
+import { login } from "../admin/actions-auth";
 
 export function LoginForm() {
   const [error, action, pending] = useActionState(login, null);

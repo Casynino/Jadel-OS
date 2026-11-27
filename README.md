@@ -21,6 +21,7 @@ Shop: 32 Golden Stairs Road, Emerald Hill, Harare · +263 78 680 8231 · marketi
 `npm run db:seed:shop` adds the 6 products shown on JADEL FA Sports' Facebook posters (clearance club jerseys $10 was $25, kids protection gear $5, basketball hoop $300, shoe bag $30, boxing gear and tennis equipment — price on request). Photos are in `public/images/shop` (cropped from their posters, plus the storefront). Run it on production after `db:deploy`.
 
 ## Launch checklist — needed from JADEL
+- [ ] **Sample products**: 58 shop items use stock photos and sample prices (tagged "Sample" in Admin › Products). Confirm each with real stock, price and photo, or remove them before going live
 - [ ] Clean product photos of real stock (phone photos on a plain background are enough) — the shop fills up as staff add them in Admin › Products
 - [ ] Confirm the poster prices are still current (jerseys $10, protection gear $5, hoop $300, shoe bag $30) and add prices for boxing and tennis gear
 - [ ] Confirm the order WhatsApp number +263 78 6770 780 (from the posters) and the shop phone +263 78 680 8231 (from Facebook)

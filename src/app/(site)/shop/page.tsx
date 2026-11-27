@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ShopBrowser } from "@/components/shop/ShopBrowser";
+import { ShopHome } from "@/components/shop/ShopHome";
 
 export const metadata: Metadata = {
   title: "JADEL FA Sports — Sportswear, Football Kits & Equipment in Harare",
@@ -8,6 +9,8 @@ export const metadata: Metadata = {
 };
 export const dynamic = "force-dynamic";
 
-export default async function ShopHome({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
-  return <ShopBrowser sp={await searchParams} title="JADEL FA Sports" intro="Authentic sportswear, clothing, equipment and accessories — football, basketball, tennis and more." />;
+export default async function ShopPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
+  const sp = await searchParams;
+  if (Object.keys(sp).length === 0) return <ShopHome />;
+  return <ShopBrowser sp={sp} title="All products" />;
 }
