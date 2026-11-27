@@ -259,7 +259,7 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
       {missing.length > 0 && (
         <Panel title="Still to add" href="/admin/settings" link="Contacts & social" className="mt-4"><ul className="grid gap-1 text-sm text-white/65 sm:grid-cols-2 lg:grid-cols-3">{missing.map((m) => <li key={m}>· {m}</li>)}</ul></Panel>
       )}
-      {testData > 0 && <p className="mt-6 text-center text-xs text-amber-200/70">{testData} of these orders are TEST data on this computer. Remove them with <code className="font-semibold">npm run db:remove:testorders</code></p>}
+      {testData > 0 && <p className="mt-6 text-center text-xs text-amber-200/70">{testData} of these orders are TEST data. {process.env.VERCEL ? <>To clear them, set <code className="font-semibold">TEST_DATA</code> to <code className="font-semibold">remove</code> in Vercel and redeploy.</> : <>Remove them with <code className="font-semibold">npm run db:remove:testorders</code></>}</p>}
     </>
   );
 }

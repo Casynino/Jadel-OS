@@ -1,9 +1,11 @@
 /**
- * TEST DATA for this computer only, so the admin screens can be seen with orders in them.
+ * TEST DATA, so the admin screens can be seen with orders in them: on this computer, or on a testing
+ * deployment where TEST_DATA is set on purpose (see scripts/go-live.ts).
  * Every record is marked (ipHash = "test-data") and named "TEST …".
- *   npm run db:seed:testorders      add
+ *   npm run db:seed:testorders      add (replaces earlier test data)
  *   npm run db:remove:testorders    remove all of it
- * Refuses to run anywhere but a local database.
+ *   … ensure                        add only if there is none, so testers' changes are kept
+ * Refuses any non-local database unless TEST_DATA says it is a testing deployment.
  */
 import { PrismaClient, type OrderStatus } from "@prisma/client";
 
@@ -12,7 +14,10 @@ const MARK = "test-data";
 
 async function main() {
   const url = process.env.DATABASE_URL ?? "";
-  if (process.env.NODE_ENV === "production" || process.env.VERCEL || !/@(localhost|127\.0\.0\.1)[:/]/.test(url)) throw new Error("Test data is for a local database only.");
+  const local = process.env.NODE_ENV !== "production" && !process.env.VERCEL && /@(localhost|127\.0\.0\.1)[:/]/.test(url);
+  const mode = (process.env.TEST_DATA ?? "").trim().toLowerCase();
+  if (!local && mode !== "on" && mode !== "remove") throw new Error("Test data needs a local database, or TEST_DATA set on a testing deployment.");
+  if (process.argv[2] === "ensure" && (await db.order.count({ where: { ipHash: MARK } }))) return console.log("Test data is already there; left as it is.");
 
   const removed = await db.order.deleteMany({ where: { ipHash: MARK } });
   await db.enquiry.deleteMany({ where: { ipHash: MARK } });
@@ -24,7 +29,7 @@ async function main() {
   let seed = 7;
   const rnd = (n: number) => { seed = (seed * 48271) % 2147483647; return seed % n; };
   const ago = (days: number, hours = 0) => new Date(Date.now() - days * 86_400_000 - hours * 3_600_000);
-  const methods = ["Cash", "EcoCash", "EcoCash", "Bank transfer", "Card / swipe"];
+  const methods = ["Cash", "EcoCash", "EcoCash", "Bank transfer", "Card / swipe"];   // all invented
 
   for (let i = 0; i < 46; i++) {
     const days = i < 8 ? 0 : i < 16 ? rnd(6) + 1 : rnd(44) + 5;
@@ -61,7 +66,7 @@ async function main() {
       playerName: i % 4 === 3 ? null : `TEST Player ${i + 1}`, playerAge: i % 4 === 3 ? null : 5 + rnd(11), branch: i % 4 === 3 ? null : ["Harare", "Bulawayo", "Beijing"][rnd(3)], createdAt: ago(rnd(20), rnd(10)),
     } });
   }
-  console.log("Added 46 test orders, 12 test expenses and 14 test enquiries (this computer only).");
+  console.log("Added 46 test orders, 12 test expenses and 14 test enquiries.");
 }
 
 main().catch((e) => { console.error(e.message); process.exitCode = 1; }).finally(() => db.$disconnect());

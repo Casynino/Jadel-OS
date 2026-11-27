@@ -38,7 +38,7 @@ Next.js 15 (App Router) · TypeScript · Tailwind v4 · Prisma 6 · PostgreSQL (
 - Orders follow Nino's Reckless Lab flow (`lib/order-flow.ts`): New order → Payment confirmed → Packaging → Ready → In transit (delivery only) → Delivered/Collected, plus Issue and Cancelled. Payment is its own approval (`approvePayment`: fee known, method chosen, "received" ticked) and packing cannot start before it. Cancel only while unpaid; paid orders are refunded (reason required). Reverse an approval only before packing. Every change goes through `orders/actions.ts` (guarded against double submits) and writes an `OrderEvent`. Order items snapshot name and price.
 - Finance (`/admin/finance`, `lib/finance.ts`) is built ONLY from approved payments, refunds and entered expenses. Expenses are voided with a reason, never deleted. No profit/cost-of-goods figures: product costs are not recorded.
 - Business day = Harare (`lib/time.ts`).
-- Local test data: `npm run db:seed:testorders` / `db:remove:testorders` (refuses non-local databases).
+- Test data: `npm run db:seed:testorders` / `db:remove:testorders` locally. On a deployment only with `TEST_DATA=on` (`scripts/go-live.ts`, run by `vercel-build`); `TEST_DATA=remove` clears it. Nino asked for testers to see test data live (2026-11-27).
 - Orders are ADMIN-only in the admin panel (they hold customer addresses).
 
 ## Admin design (ZELab layout, JADEL colours)

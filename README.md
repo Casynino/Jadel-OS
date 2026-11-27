@@ -9,9 +9,23 @@ Combined website for JADEL Football Academy and JADEL Showroom. See `CLAUDE.md` 
 4. `npm run db:migrate` then `npm run db:seed`
 5. `npm run dev` → http://localhost:3000 · staff admin at http://localhost:3000/admin
 
-## Production (Vercel + Neon)
-- Set `DATABASE_URL` (pooled), `DIRECT_URL` (direct), `SESSION_SECRET`, `NEXT_PUBLIC_SITE_URL=https://www.jadelfa.com`, `BLOB_READ_WRITE_TOKEN`.
-- Run `npm run db:deploy` and `npm run db:seed` (with `SEED_ADMIN_*` set once, then remove them).
+## Going live (Vercel + Neon)
+1. Create a Neon database. In Vercel, import this repository.
+2. Add these environment variables (Production):
+   - `DATABASE_URL` (Neon **pooled** URL) and `DIRECT_URL` (Neon **direct** URL)
+   - `SESSION_SECRET` (long random string: `openssl rand -base64 48`)
+   - `NEXT_PUBLIC_SITE_URL` (the address the site will have)
+   - `SEED_ADMIN_EMAIL` and `SEED_ADMIN_PASSWORD` (12+ characters; the first administrator)
+   - `BLOB_READ_WRITE_TOKEN` (add a Blob store in Vercel; needed for photo uploads)
+   - `TEST_DATA` = `on` while testing
+3. Deploy. Each build applies database updates, adds anything missing (`scripts/go-live.ts`) and builds the site.
+4. After the first deploy, delete `SEED_ADMIN_PASSWORD` from Vercel (the account already exists).
+
+### Testing, then launch
+- `TEST_DATA=on`: sample products plus TEST orders, expenses and messages, so testers see full screens. Added once, so their changes stay. The site is hidden from search engines.
+- To launch: set `TEST_DATA=remove` and redeploy (deletes all test records and unconfirmed sample products), then delete the variable.
+- Confirm any sample product you want to keep **before** removing (Admin › Products).
+- Use a separate Neon database for testing if real orders may arrive during testing.
 - The Vercel project, Neon database, Blob store and domain must be owned by JADEL's own accounts (handover requirement).
 
 ## Contact details already added (from JADEL's Facebook pages, 27 Nov 2026)
