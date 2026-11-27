@@ -221,11 +221,13 @@ model Setting {
 
 enum OrderStatus {
   PENDING // placed on the website, not yet confirmed by staff
-  CONFIRMED
+  CONFIRMED // payment approved
   OUT_FOR_DELIVERY
-  READY_FOR_PICKUP
+  READY_FOR_PICKUP // "Ready": packed and waiting for the rider or the customer
   COMPLETED
   CANCELLED
+  PACKING
+  ISSUE
 }
 
 // Kept separate from OrderStatus: an order is never "paid" just because it exists or was delivered.
@@ -247,6 +249,16 @@ model Order {
   status        OrderStatus   @default(PENDING)
   paymentStatus PaymentStatus @default(UNPAID)
   paidAt        DateTime?
+  // Payment approval record: how the money came in and who approved it.
+  paymentMethod String?
+  paymentRef    String?
+  paidBy        String?
+  refundedAt    DateTime?
+  // Who is delivering.
+  courier       String?
+  courierRef    String?
+  // Where the order stood when it was flagged, so reopening puts it back.
+  issueFrom     OrderStatus?
   fulfilment    Fulfilment
   customerName  String
   phone         String
@@ -297,4 +309,23 @@ model OrderEvent {
   order     Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
 
   @@index([orderId, createdAt])
+}
+
+// Money the shop spends, entered by an administrator. Never deleted: a mistake is voided, with the reason kept.
+model Expense {
+  id          String    @id @default(cuid())
+  spentOn     DateTime
+  category    String
+  description String
+  amountCents Int
+  currency    String
+  method      String // which account it was paid from (same list as order payments)
+  reference   String?
+  createdBy   String
+  voidedAt    DateTime?
+  voidedBy    String?
+  voidReason  String?
+  createdAt   DateTime  @default(now())
+
+  @@index([spentOn])
 }

@@ -13,7 +13,9 @@
     "postinstall": "prisma generate",
     "db:seed:shop": "tsx prisma/seed-shop.ts",
     "db:seed:showcase": "tsx prisma/seed-showcase.ts",
-    "db:remove:showcase": "tsx prisma/seed-showcase.ts remove"
+    "db:remove:showcase": "tsx prisma/seed-showcase.ts remove",
+    "db:seed:testorders": "tsx --env-file=.env prisma/seed-test-orders.ts",
+    "db:remove:testorders": "tsx --env-file=.env prisma/seed-test-orders.ts remove"
   },
   "dependencies": {
     "@prisma/client": "^6.19.3",

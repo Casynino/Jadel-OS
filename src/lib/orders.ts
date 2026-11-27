@@ -30,5 +30,4 @@ export function orderWhatsappText(o: Order & { items: OrderItem[] }, siteUrl: st
 export const orderWhatsappUrl = (number: string | undefined, o: Order & { items: OrderItem[] }, siteUrl: string) =>
   whatsappLink(number, orderWhatsappText(o, siteUrl));
 
-export const STATUS_LABEL = { PENDING: "Awaiting confirmation", CONFIRMED: "Confirmed", OUT_FOR_DELIVERY: "Out for delivery", READY_FOR_PICKUP: "Ready for pickup", COMPLETED: "Completed", CANCELLED: "Cancelled" } as const;
-export const PAYMENT_LABEL = { UNPAID: "Unpaid", PAID: "Paid", REFUNDED: "Refunded" } as const;
+export { STATUS_LABEL, PAYMENT_LABEL } from "./order-flow";

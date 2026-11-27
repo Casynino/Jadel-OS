@@ -35,8 +35,15 @@ Next.js 15 (App Router) · TypeScript · Tailwind v4 · Prisma 6 · PostgreSQL (
 - Cart lives in the browser; `placeOrder` (src/app/actions/order.ts) re-reads every price from the DB — never trust client prices. Prices stored as integer cents.
 - No online payment. After placing, the customer is sent to WhatsApp (`showroom_whatsapp` setting) with the order summary.
 - Delivery: Harare only. `deliveryFeeCents` null = "to be confirmed" (never assume 0); pickup = 0. Optional flat fee in settings `delivery_fee_harare`.
-- `status` and `paymentStatus` are separate. Payment is only marked PAID by staff after money is received. Every staff change writes an `OrderEvent` (audit). Order items snapshot name and price.
+- Orders follow Nino's Reckless Lab flow (`lib/order-flow.ts`): New order → Payment confirmed → Packaging → Ready → In transit (delivery only) → Delivered/Collected, plus Issue and Cancelled. Payment is its own approval (`approvePayment`: fee known, method chosen, "received" ticked) and packing cannot start before it. Cancel only while unpaid; paid orders are refunded (reason required). Reverse an approval only before packing. Every change goes through `orders/actions.ts` (guarded against double submits) and writes an `OrderEvent`. Order items snapshot name and price.
+- Finance (`/admin/finance`, `lib/finance.ts`) is built ONLY from approved payments, refunds and entered expenses. Expenses are voided with a reason, never deleted. No profit/cost-of-goods figures: product costs are not recorded.
+- Business day = Harare (`lib/time.ts`).
+- Local test data: `npm run db:seed:testorders` / `db:remove:testorders` (refuses non-local databases).
 - Orders are ADMIN-only in the admin panel (they hold customer addresses).
+
+## Admin design (Nino's ZELab style)
+- Near-black with red glow, cards from `components/admin/ui.tsx`, SVG charts in `components/admin/charts.tsx` (no chart library).
+- Computer: floating sidebar that folds to an icon rail (remembered). Phone and iPad portrait: top bar (menu, back, forward), slide-in menu closed by the phone's Back button, bottom tab bar. Check every admin page at 390, 820, 1024, 1349 and 1519 px.
 
 ## Roles
 - ADMIN: everything, incl. enquiries, contact settings, staff accounts.

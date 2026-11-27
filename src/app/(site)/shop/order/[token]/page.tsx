@@ -5,9 +5,11 @@ import { CheckCircle2 } from "lucide-react";
 import { db } from "@/lib/db";
 import { SITE } from "@/lib/content";
 import { formatPrice } from "@/lib/format";
-import { orderRef, orderTotal, orderWhatsappUrl, PAYMENT_LABEL, STATUS_LABEL } from "@/lib/orders";
+import { orderRef, orderTotal, orderWhatsappUrl, PAYMENT_LABEL } from "@/lib/orders";
 import { getSettings } from "@/lib/settings";
 import { SendOnWhatsApp } from "@/components/shop/SendOnWhatsApp";
+import { StageBar } from "@/components/admin/OrderTracker";
+import { stateName } from "@/lib/order-flow";
 
 export const metadata: Metadata = { title: "Your order", robots: { index: false, follow: false } };
 export const dynamic = "force-dynamic";
@@ -36,10 +38,14 @@ export default async function OrderPage({ params, searchParams }: { params: Prom
         {wa && fresh && <p className="mt-3 text-xs text-white/60">Opening WhatsApp… If it doesn’t open, tap the button above.</p>}
       </div>
 
-      <div className="mt-8 grid gap-6 sm:grid-cols-2">
+      {o.status !== "CANCELLED" && (
+        <div className="mt-6 rounded-2xl bg-[#0b1220]/90 p-5 ring-1 ring-white/10 sm:p-6"><StageBar o={o} labels /></div>
+      )}
+
+      <div className="mt-6 grid gap-6 sm:grid-cols-2">
         <div className="rounded-2xl bg-white p-6 ring-1 ring-ink/[0.08]">
           <p className="text-sm text-muted">Status</p>
-          <p className="mt-1 font-semibold">{STATUS_LABEL[o.status]} · {PAYMENT_LABEL[o.paymentStatus]}</p>
+          <p className="mt-1 font-semibold">{stateName(o)} · {PAYMENT_LABEL[o.paymentStatus]}</p>
           <p className="mt-4 text-sm text-muted">{o.fulfilment === "DELIVERY" ? "Delivery to" : "Collection"}</p>
           <p className="mt-1">{o.fulfilment === "DELIVERY" ? `${o.address}, ${o.area}, Harare` : "Collect from the JADEL shop"}</p>
         </div>
