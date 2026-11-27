@@ -14,7 +14,7 @@ export default async function OrderDetail({ params, searchParams }: { params: Pr
   const sp = await searchParams;
   const m = (c: number) => formatPrice(c, o.currency)!;
   const total = orderTotal(o);
-  const wa = whatsappLink(o.phone, `Hello ${o.customerName}, this is JADEL Sports Shop about your order ${orderRef(o.number)}.`);
+  const wa = whatsappLink(o.phone, `Hello ${o.customerName}, this is JADEL FA Sports about your order ${orderRef(o.number)}.`);
   return (
     <>
       <Link href="/admin/orders" className="text-sm text-muted hover:underline">← Orders</Link>

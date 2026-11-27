@@ -35,7 +35,7 @@ const SHOP: Mega = {
     { href: "/showroom/custom-team-kits", label: "Custom Team Kits" },
     { href: "/showroom/bulk-orders", label: "Bulk & School Orders" },
   ],
-  feature: { href: "/shop", kicker: "JADEL Sports Shop", title: "Delivery in Harare, order on WhatsApp", image: "/images/academy/players-changing-room.jpg" },
+  feature: { href: "/shop", kicker: "JADEL FA Sports", title: "Delivery in Harare, order on WhatsApp", image: "/images/academy/players-changing-room.jpg" },
 };
 const LINKS: Item[] = [{ href: "/academy/achievements", label: "Trophies" }, { href: "/news", label: "News" }, { href: "/about", label: "About" }, { href: "/contact", label: "Contact" }];
 
@@ -86,11 +86,11 @@ export function SiteHeader() {
   }, []);
 
   const active = (h: string) => pathname === h || (h !== "/" && pathname.startsWith(h));
-  const overlay = pathname === "/" && !scrolled && !mega;
+  const overlay = !scrolled && !mega && !open;
   const link = "inline-flex h-16 items-center gap-1 px-3 text-[15px] font-medium text-white/80 transition-colors hover:text-white";
 
   return (
-    <header className={`sticky top-0 z-50 transition-colors duration-200 ${overlay ? "bg-transparent" : "bg-ink"}`} onMouseLeave={() => setMega(null)}>
+    <header className={`sticky top-0 z-50 transition-colors duration-200 ${overlay ? "bg-transparent" : "bg-ink/80 backdrop-blur-md"}`} onMouseLeave={() => setMega(null)}>
       <div className="relative text-white">
         <div className="container-x flex h-16 items-center justify-between gap-4">
           <Link href="/" aria-label="JADEL home" className="ac-display text-[1.75rem] leading-none" onMouseEnter={() => setMega(null)}>JADEL</Link>
@@ -106,7 +106,7 @@ export function SiteHeader() {
           </nav>
 
           <div className="flex items-center gap-1">
-            <Link href="/shop/all" aria-label="Search the shop" className="grid h-10 w-10 place-items-center rounded-full hover:bg-white/10"><Search className="h-[18px] w-[18px]" /></Link>
+            <Link href="/shop" aria-label="Search the shop" className="grid h-10 w-10 place-items-center rounded-full hover:bg-white/10"><Search className="h-[18px] w-[18px]" /></Link>
             <CartButton className="hidden md:grid" />
             <Link href="/academy/register" className="btn btn-light btn-sm ml-2 hidden md:inline-flex">Join the Academy</Link>
             <button type="button" className="-mr-2 hidden h-10 w-10 place-items-center rounded-full hover:bg-white/10 md:grid xl:hidden" aria-label="Open menu" aria-expanded={open} onClick={() => setOpen(true)}>
@@ -126,7 +126,7 @@ export function SiteHeader() {
           <div className="container-x grid gap-8 pb-12 pt-4">
             {[ACADEMY, SHOP].map((m) => (
               <section key={m.key}>
-                <Label tone={m.tone === "academy" ? "academy" : "shop"} dark>{m.tone === "academy" ? "JADEL Football Academy" : "JADEL Sports Shop"}</Label>
+                <Label tone={m.tone === "academy" ? "academy" : "shop"} dark>{m.tone === "academy" ? "JADEL Football Academy" : "JADEL FA Sports"}</Label>
                 <ul className="mt-3 grid">
                   {m.items.map((i) => <li key={i.href}><Link href={i.href} className="block py-2.5 text-lg font-medium">{i.label}</Link></li>)}
                 </ul>

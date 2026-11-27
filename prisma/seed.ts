@@ -31,8 +31,24 @@ async function main() {
     });
   }
 
-  const keys = ["academy_phone","academy_whatsapp","academy_email","showroom_phone","showroom_whatsapp","showroom_email","showroom_address","showroom_map_url","showroom_hours","delivery_fee_harare","shop_currency","facebook_url","instagram_url","tiktok_url","youtube_url"];
-  for (const key of keys) await db.setting.upsert({ where: { key }, update: {}, create: { key, value: "" } });
+  // Public details from JADEL's own Facebook pages (checked 2026-11-27). Only fills empty values,
+  // so anything staff have already changed in the admin is never overwritten.
+  const PUBLIC: Record<string, string> = {
+    academy_phone: "+263 78 617 5049",
+    academy_whatsapp: "263786175049",
+    showroom_phone: "+263 78 680 8231",
+    showroom_whatsapp: "263786808231",
+    showroom_email: "marketingjadelfa@gmail.com",
+    showroom_address: "32 Golden Stairs Road, Emerald Hill, Harare",
+    facebook_url: "https://www.facebook.com/people/Jadel-Football-Academy/100086018149082/",
+    facebook_shop_url: "https://www.facebook.com/people/JADEL-FA-Sports/61585391871328/",
+  };
+  const keys = ["academy_phone","academy_whatsapp","academy_email","showroom_phone","showroom_whatsapp","showroom_email","showroom_address","showroom_map_url","showroom_hours","delivery_fee_harare","shop_currency","facebook_url","facebook_shop_url","instagram_url","tiktok_url","youtube_url"];
+  for (const key of keys) {
+    const existing = await db.setting.findUnique({ where: { key } });
+    if (!existing) await db.setting.create({ data: { key, value: PUBLIC[key] ?? "" } });
+    else if (!existing.value && PUBLIC[key]) await db.setting.update({ where: { key }, data: { value: PUBLIC[key] } });
+  }
 
   // Client-supplied photos. consentConfirmed stays false: JADEL must confirm guardian consent in the admin before they show in the public gallery.
   if ((await db.galleryItem.count()) === 0) {

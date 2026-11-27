@@ -7,7 +7,7 @@ import { getGallery } from "@/lib/queries";
 
 export const metadata: Metadata = {
   title: "Shop Gallery — Products & Teamwear",
-  description: "Products, new arrivals, football kits, custom teamwear and displays at JADEL Sports Shop.",
+  description: "Products, new arrivals, football kits, custom teamwear and displays at JADEL FA Sports.",
   alternates: { canonical: "/showroom/gallery" },
 };
 export const revalidate = 300;

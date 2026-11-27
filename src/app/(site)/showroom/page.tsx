@@ -8,7 +8,7 @@ import { getCategoryCounts, getCategoryCovers, getProducts } from "@/lib/queries
 import { getSettings } from "@/lib/settings";
 
 export const metadata: Metadata = {
-  title: "JADEL Sports Shop — Football Kits, Sportswear & Equipment in Zimbabwe",
+  title: "JADEL FA Sports — Football Kits, Sportswear & Equipment in Zimbabwe",
   description: "Football kits, team uniforms, boots, sportswear, training equipment and accessories for individuals, clubs, schools and organisations.",
   alternates: { canonical: "/showroom" },
 };
@@ -18,10 +18,10 @@ export default async function ShowroomPage() {
   const [featured, covers, counts, s] = await Promise.all([getProducts({ featured: true, take: 4 }), getCategoryCovers(), getCategoryCounts(), getSettings()]);
   return (
     <>
-      <ShowroomHero eyebrow="JADEL Sports Shop · Opened 2025" title="Sportswear and football supply for players and teams"
+      <ShowroomHero eyebrow="About JADEL FA Sports · Opened 2025" title="Authentic sportswear and equipment in Harare"
         text="We supply football kits, sportswear, footwear, training equipment and accessories — to individual buyers and to organisations ordering in bulk.">
-        <Link href="/shop" className="btn btn-shop">Browse catalogue</Link>
-        <WhatsAppButton number={s.showroom_whatsapp} text="Hello JADEL Sports Shop, I would like to enquire about your products." />
+        <Link href="/shop" className="btn btn-shop">Shop now</Link>
+        <WhatsAppButton number={s.showroom_whatsapp} text="Hello JADEL FA Sports, I would like to enquire about your products." />
       </ShowroomHero>
 
       {(s.showroom_address || s.showroom_hours) && (

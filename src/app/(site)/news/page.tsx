@@ -7,7 +7,7 @@ import { getNews } from "@/lib/queries";
 
 export const metadata: Metadata = {
   title: "News & Media",
-  description: "JADEL Football Academy news, tournament reports, international tours and JADEL Sports Shop announcements.",
+  description: "JADEL Football Academy news, tournament reports, international tours and JADEL FA Sports announcements.",
   alternates: { canonical: "/news" },
 };
 

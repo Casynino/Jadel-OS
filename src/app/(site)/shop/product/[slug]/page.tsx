@@ -19,7 +19,7 @@ const getProduct = (slug: string) => db.product.findFirst({ where: { slug, publi
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const p = await getProduct((await params).slug);
   if (!p) return {};
-  return { title: `${p.name} — JADEL Sports Shop`, description: p.description?.slice(0, 155) ?? `${p.name} from JADEL Sports Shop. Delivery in Harare.`, alternates: { canonical: `/shop/product/${p.slug}` }, openGraph: { images: p.images[0] ? [p.images[0].url] : [] } };
+  return { title: `${p.name} — JADEL FA Sports`, description: p.description?.slice(0, 155) ?? `${p.name} from JADEL FA Sports. Delivery in Harare.`, alternates: { canonical: `/shop/product/${p.slug}` }, openGraph: { images: p.images[0] ? [p.images[0].url] : [] } };
 }
 
 export default async function ProductPage({ params }: { params: Promise<{ slug: string }> }) {

@@ -1,7 +1,7 @@
 // Shared admin UI primitives (server-safe).
 import Link from "next/link";
 
-export const inputCls = "mt-1.5 w-full rounded-md border border-line bg-white px-3 py-2 text-sm focus:border-ink focus:outline-none";
+export const inputCls = "mt-1.5 h-10 w-full rounded-xl border border-line bg-white px-3 text-sm focus:outline-none [&:is(textarea)]:h-auto [&:is(textarea)]:py-2";
 
 export function PageHeader({ title, text, action }: { title: string; text?: string; action?: React.ReactNode }) {
   return (
@@ -35,16 +35,16 @@ export function Check({ name, label, defaultChecked, hint }: { name: string; lab
 }
 
 export function Btn({ children, variant = "primary", ...rest }: React.ButtonHTMLAttributes<HTMLButtonElement> & { variant?: "primary" | "ghost" | "danger" }) {
-  const v = variant === "primary" ? "bg-ink text-white hover:bg-black" : variant === "danger" ? "bg-white text-red-700 ring-1 ring-red-200 hover:bg-red-50" : "bg-white ring-1 ring-line hover:ring-ink/30";
-  return <button {...rest} className={`inline-flex min-h-10 items-center justify-center rounded-md px-4 text-sm font-semibold ${v} ${rest.className ?? ""}`}>{children}</button>;
+  const v = variant === "primary" ? "bg-[#fff] text-[#0b1220] hover:bg-white/90" : variant === "danger" ? "bg-white text-red-700 ring-1 ring-red-200 hover:bg-red-50" : "bg-white ring-1 ring-line hover:ring-ink/30";
+  return <button {...rest} className={`inline-flex min-h-10 items-center justify-center rounded-xl px-4 text-sm font-semibold ${v} ${rest.className ?? ""}`}>{children}</button>;
 }
 
 export function LinkBtn({ href, children }: { href: string; children: React.ReactNode }) {
-  return <Link href={href} className="inline-flex min-h-10 items-center rounded-md bg-ink px-4 text-sm font-semibold text-white hover:bg-black">{children}</Link>;
+  return <Link href={href} className="inline-flex min-h-10 items-center rounded-xl bg-white px-4 text-sm font-semibold text-ink hover:bg-white/90">{children}</Link>;
 }
 
 export function Card({ children, className = "" }: { children: React.ReactNode; className?: string }) {
-  return <div className={`rounded-lg bg-white p-5 ring-1 ring-line ${className}`}>{children}</div>;
+  return <div className={`rounded-2xl bg-white p-5 ring-1 ring-line ${className}`}>{children}</div>;
 }
 
 export function Flash({ sp }: { sp: { error?: string; saved?: string; denied?: string } }) {

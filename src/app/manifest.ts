@@ -2,9 +2,9 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "JADEL Football Academy & Sports Shop",
+    name: "JADEL Football Academy & JADEL FA Sports",
     short_name: "JADEL",
-    description: "JADEL Football Academy and JADEL Sports Shop — Harare, Bulawayo and Beijing.",
+    description: "JADEL Football Academy and JADEL FA Sports — Harare, Bulawayo and Beijing.",
     start_url: "/",
     display: "standalone",
     background_color: "#0b1220",

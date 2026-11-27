@@ -32,6 +32,7 @@ enum ProductCategory {
   TENNIS
   OTHER_SPORTS
   ACADEMY_MERCH
+  LIFESTYLE_CLOTHING
 }
 
 enum StockStatus {

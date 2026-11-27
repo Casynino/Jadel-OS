@@ -24,7 +24,7 @@ export function AcademyLogo({ light = false, size = 44 }: { light?: boolean; siz
 export function ShowroomLogo({ light = false }: { light?: boolean }) {
   return (
     <span className={`ac-display text-2xl leading-none ${light ? "text-white" : "text-sr-navy"}`}>
-      JADEL <span className={light ? "text-white/70" : "text-sr-red"}>Sports Shop</span>
+      JADEL FA <span className={light ? "text-white/70" : "text-sr-red"}>Sports</span>
     </span>
   );
 }

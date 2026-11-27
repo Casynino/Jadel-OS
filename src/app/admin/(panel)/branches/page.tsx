@@ -36,7 +36,7 @@ export default async function BranchesAdmin({ searchParams }: { searchParams: Pr
       <Flash sp={sp} />
       <div className="grid gap-3">
         {branches.map((b) => (
-          <details key={b.id} className="rounded-lg bg-white ring-1 ring-line">
+          <details key={b.id} className="rounded-2xl bg-white ring-1 ring-line">
             <summary className="flex cursor-pointer items-center gap-3 px-4 py-3">
               <span className="flex-1 font-medium">{b.name} <span className="text-muted">· {b.city}, {b.country}</span></span>
               {!b.address && <Badge tone="amber">No address</Badge>}{!b.published && <Badge tone="amber">Hidden</Badge>}

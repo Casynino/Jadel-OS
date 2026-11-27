@@ -1,7 +1,8 @@
 import type { Settings } from "@/lib/settings";
 
 const NETWORKS = [
-  { key: "facebook_url", label: "Facebook" },
+  { key: "facebook_url", label: "Academy on Facebook" },
+  { key: "facebook_shop_url", label: "Shop on Facebook" },
   { key: "instagram_url", label: "Instagram" },
   { key: "tiktok_url", label: "TikTok" },
   { key: "youtube_url", label: "YouTube" },

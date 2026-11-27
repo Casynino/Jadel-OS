@@ -12,7 +12,7 @@ export function orderWhatsappText(o: Order & { items: OrderItem[] }, siteUrl: st
   const lines = o.items.map((i) => `• ${i.quantity} × ${i.productName}${i.size ? ` (Size ${i.size})` : ""}${i.colour ? ` (${i.colour})` : ""} — ${m(i.lineTotalCents)}`);
   const total = orderTotal(o);
   return [
-    `Hello JADEL Sports Shop, I’d like to confirm my order ${orderRef(o.number)}.`,
+    `Hello JADEL FA Sports, I’d like to confirm my order ${orderRef(o.number)}.`,
     "",
     ...lines,
     "",

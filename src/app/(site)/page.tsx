@@ -34,39 +34,39 @@ export default async function HomePage() {
 
   return (
     <>
-      {/* Hero — one full-bleed scene, text on the calm side */}
-      <section className="relative isolate -mt-16 flex min-h-[640px] items-end overflow-hidden bg-ink text-white sm:min-h-[100svh]">
-        <Image src="/images/academy/training-running.jpg" alt="JADEL Football Academy players sprinting through a training drill with their coach" fill priority sizes="100vw" className="-z-10 object-cover object-[65%_35%]" />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-ink/90 via-ink/60 to-ink/0" />
-        <div className="absolute inset-x-0 bottom-0 -z-10 h-2/3 bg-gradient-to-t from-ink via-ink/50 to-transparent" />
-        <div className="container-x grid w-full gap-10 pb-12 pt-32 sm:pb-16 lg:grid-cols-[1fr_320px] lg:items-end">
-          <div className="max-w-3xl">
+      {/* Hero — the floodlit pitch is the scene; the team photo stands on it */}
+      <section className="relative -mt-16 overflow-hidden text-white">
+        <div className="container-x grid min-h-[100svh] items-center gap-10 pb-16 pt-28 lg:grid-cols-[1.05fr_1fr] lg:gap-14">
+          <div>
             <Label tone="academy" dark>JADEL Football Academy · Harare, Bulawayo, Beijing</Label>
-            <h1 className="ac-display mt-5 text-[3.25rem] leading-[0.92] sm:text-7xl lg:text-[6.5rem]">Developing young footballers from Beijing to Zimbabwe</h1>
+            <h1 className="ac-display mt-5 text-[3.25rem] leading-[0.92] sm:text-7xl xl:text-[6.25rem]">Developing young footballers from Beijing to Zimbabwe</h1>
             <p className="mt-6 max-w-lg text-base text-white/80 sm:text-lg">Coaching, discipline and international exposure for boys and girls, from kindergarten to Under-15.</p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="/academy" className="btn btn-light">Explore the Academy <ArrowRight className="h-4 w-4" aria-hidden /></Link>
+              <Link href="/academy" className="btn btn-academy">Explore the Academy <ArrowRight className="h-4 w-4" aria-hidden /></Link>
               <Link href="/shop" className="btn btn-ghost-light">Shop the gear</Link>
             </div>
           </div>
-          {latestTitle && (
-            <Link href="/academy/achievements" className="group hidden rounded-2xl bg-ink/80 p-5 ring-1 ring-white/10 backdrop-blur-sm lg:block">
-              <p className="flex items-center justify-between text-sm text-white/60">Latest title <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden /></p>
-              <p className="ac-display mt-3 text-3xl leading-none">{latestTitle.competition} {latestTitle.year}</p>
-              <p className="mt-1 text-sm text-white/75">{latestTitle.ageGroup} · {latestTitle.location}</p>
-              <ul className="mt-4 grid gap-2 border-t border-white/10 pt-4 text-sm text-white/75">
-                {latestTitle.highlights.slice(0, 2).map((h) => <li key={h}>{h}</li>)}
-              </ul>
-            </Link>
-          )}
+          <div className="relative">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-[24px] shadow-[0_40px_120px_-30px_rgb(0_0_0/0.8)] ring-1 ring-white/15">
+              <Image src="/images/academy/training-running.jpg" alt="JADEL Football Academy players sprinting through a training drill with their coach" fill priority sizes="(min-width:1024px) 50vw, 100vw" className="object-cover" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
+            </div>
+            {latestTitle && (
+              <Link href="/academy/achievements" className="group mt-4 block rounded-2xl bg-ink/85 p-5 ring-1 ring-white/12 backdrop-blur-md sm:absolute sm:-bottom-8 sm:-left-8 sm:mt-0 sm:w-80">
+                <p className="flex items-center justify-between text-sm text-white/60">Latest title <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden /></p>
+                <p className="ac-display mt-2 text-3xl leading-none text-ac-yellow">{latestTitle.competition} {latestTitle.year}</p>
+                <p className="mt-1 text-sm text-white/80">{latestTitle.ageGroup} champions · {latestTitle.location}</p>
+              </Link>
+            )}
+          </div>
         </div>
       </section>
 
       {/* Two doors */}
-      <section className="container-x mt-16 grid gap-4 md:grid-cols-2">
+      <section className="container-x mt-8 grid gap-4 md:grid-cols-2">
         {[
-          { href: "/academy", img: "/images/academy/training-drills.jpg", alt: "Coach leading a youth training session", tone: "academy" as const, label: "Train with us", title: "JADEL Football Academy", text: "Programmes, trophies and registration" },
-          { href: "/shop", img: "/images/academy/players-changing-room.jpg", alt: "Two players in the JADEL academy kit", tone: "shop" as const, label: "Shop with us", title: "JADEL Sports Shop", text: "Kits, boots and balls, delivered in Harare" },
+          { href: "/academy", img: "/images/academy/squad-photo-harare.jpg", alt: "JADEL Football Academy squad with coaches", tone: "academy" as const, label: "Train with us", title: "JADEL Football Academy", text: "Programmes, trophies and registration" },
+          { href: "/shop", img: "/images/academy/players-changing-room.jpg", alt: "Two players in the JADEL academy kit", tone: "shop" as const, label: "Shop with us", title: "JADEL FA Sports", text: "Kits, boots and balls, delivered in Harare" },
         ].map((d) => (
           <Link key={d.href} href={d.href} className="group relative isolate flex min-h-80 flex-col justify-end overflow-hidden rounded-[20px] bg-ink p-6 text-white sm:min-h-96 sm:p-8">
             <Image src={d.img} alt={d.alt} fill sizes="(min-width:768px) 50vw, 100vw" className="-z-10 object-cover" />
@@ -95,9 +95,9 @@ export default async function HomePage() {
       </section>
 
       {/* Shop */}
-      <section className="mt-24 bg-sr-mist py-20">
+      <section className="mt-24 py-4">
         <div className="container-x">
-          <Head label="JADEL Sports Shop" title={products.length ? "New in the shop" : "Shop by sport"} href="/shop" link="Go to the shop" tone="shop" />
+          <Head label="JADEL FA Sports" title={products.length ? "New in the shop" : "Shop by sport"} href="/shop" link="Go to the shop" tone="shop" />
           {products.length ? (
             <Rail label="Products">
               {products.map((p) => <div key={p.id} role="listitem" className="w-[46%] shrink-0 snap-start sm:w-[31%] lg:w-[23.5%]"><ProductCard p={p} /></div>)}
@@ -113,7 +113,7 @@ export default async function HomePage() {
       </section>
 
       {/* Programmes */}
-      <section className="bg-ink py-20 text-white sm:py-24">
+      <section className="py-20 text-white sm:py-24">
         <div className="container-x">
           <Head label="Academy programmes" title="A pathway for every player" href="/academy/programmes" link="All programmes" tone="academy" dark />
           <Rail label="Age groups" dark>
@@ -127,9 +127,9 @@ export default async function HomePage() {
               </Link>
             ))}
           </Rail>
-          <div className="mt-12 grid gap-px overflow-hidden rounded-2xl bg-white/10 md:grid-cols-3">
+          <div className="mt-12 grid gap-px overflow-hidden rounded-2xl bg-white/10 ring-1 ring-white/10 md:grid-cols-3">
             {PROGRAMMES.filter((p) => p.group === "pathway").map((p) => (
-              <Link key={p.slug} href={`/academy/programmes/${p.slug}`} className="group flex items-start justify-between gap-4 bg-ink p-6 transition-colors hover:bg-white/[0.04]">
+              <Link key={p.slug} href={`/academy/programmes/${p.slug}`} className="group flex items-start justify-between gap-4 bg-ink/80 p-6 backdrop-blur-md transition-colors hover:bg-ink/60">
                 <span><span className="block text-lg font-semibold">{p.name}</span><span className="mt-1 block text-sm text-white/65">{p.short}</span></span>
                 <ArrowUpRight className="mt-1 h-[18px] w-[18px] shrink-0 text-white/50 transition-colors group-hover:text-white" aria-hidden />
               </Link>
@@ -139,8 +139,8 @@ export default async function HomePage() {
       </section>
 
       {/* 2034 */}
-      <section className="bg-ac-navy text-white">
-        <div className="container-x grid gap-10 py-20 md:grid-cols-2 md:items-center sm:py-24">
+      <section className="container-x text-white">
+        <div className="grid gap-10 rounded-[24px] bg-ac-navy/85 p-8 ring-1 ring-white/10 backdrop-blur-md sm:p-12 md:grid-cols-2 md:items-center">
           <div>
             <Label tone="academy" dark>Our long-term vision</Label>
             <h2 className="ac-display mt-4 text-[3rem] leading-[0.92] sm:text-7xl">The 2034 World Cup Project</h2>
@@ -161,7 +161,7 @@ export default async function HomePage() {
         <Head label="Our story" title="Built across two continents" href="/about" link="About JADEL" />
         <ol className="grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
           {TIMELINE.map((t) => (
-            <li key={t.year} className="border-t border-ink pt-5">
+            <li key={t.year} className="border-t border-white/30 pt-5">
               <p className="ac-display text-4xl tabular-nums">{t.year}</p>
               <p className="mt-2 font-semibold">{t.title}</p>
               <p className="mt-1 text-sm text-muted">{t.text}</p>
@@ -181,7 +181,7 @@ export default async function HomePage() {
 
       {/* Contact */}
       <section className="container-x mb-24 grid gap-4 md:grid-cols-2">
-        <div className="rounded-[20px] bg-ac-navy p-8 text-white sm:p-10">
+        <div className="rounded-[20px] bg-ac-navy/85 p-8 text-white ring-1 ring-white/10 backdrop-blur-md sm:p-10">
           <Label tone="academy" dark>Parents and guardians</Label>
           <h2 className="ac-display mt-4 text-5xl">Join the Academy</h2>
           <p className="mt-2 text-white/75">Ask about programmes, age groups and branches.</p>
@@ -190,13 +190,13 @@ export default async function HomePage() {
             <WhatsAppButton number={s.academy_whatsapp} text="Hello JADEL Football Academy, I would like to enquire about registration." />
           </div>
         </div>
-        <div className="rounded-[20px] bg-sr-navy p-8 text-white sm:p-10">
+        <div className="rounded-[20px] bg-sr-navy/85 p-8 text-white ring-1 ring-white/10 backdrop-blur-md sm:p-10">
           <Label tone="shop" dark>Clubs, schools and organisations</Label>
           <h2 className="ac-display mt-4 text-5xl">Team and bulk orders</h2>
           <p className="mt-2 text-white/75">Custom kits, printing and large orders for whole teams.</p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link href="/showroom/bulk-orders" className="btn btn-shop">Get a quote</Link>
-            <WhatsAppButton number={s.showroom_whatsapp} text="Hello JADEL Sports Shop, I would like a quote." />
+            <WhatsAppButton number={s.showroom_whatsapp} text="Hello JADEL FA Sports, I would like a quote." />
           </div>
         </div>
       </section>

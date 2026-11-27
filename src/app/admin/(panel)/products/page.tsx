@@ -18,13 +18,13 @@ export default async function ProductsAdmin({ searchParams }: { searchParams: Pr
       <PageHeader title="Products" text="Shop catalogue. Leave price empty to show “Price on request”." action={<LinkBtn href="/admin/products/new">Add product</LinkBtn>} />
       <Flash sp={sp} />
       <div className="mb-4 flex flex-wrap gap-1.5 text-sm">
-        <Link href="/admin/products" className={`rounded-full px-3 py-1 ${!cat ? "bg-ink text-white" : "bg-white ring-1 ring-line"}`}>All</Link>
-        {CATEGORIES.map((c) => <Link key={c.key} href={`/admin/products?c=${c.key}`} className={`rounded-full px-3 py-1 ${cat?.key === c.key ? "bg-ink text-white" : "bg-white ring-1 ring-line"}`}>{c.name}</Link>)}
+        <Link href="/admin/products" className={`rounded-full px-3 py-1 ${!cat ? "bg-[#fff] text-[#0b1220]" : "bg-white ring-1 ring-line"}`}>All</Link>
+        {CATEGORIES.map((c) => <Link key={c.key} href={`/admin/products?c=${c.key}`} className={`rounded-full px-3 py-1 ${cat?.key === c.key ? "bg-[#fff] text-[#0b1220]" : "bg-white ring-1 ring-line"}`}>{c.name}</Link>)}
       </div>
       {products.length === 0 ? (
-        <p className="rounded-lg bg-white p-8 text-center text-sm text-muted ring-1 ring-line">No products yet. Add the first product with its real name, photos and details.</p>
+        <p className="rounded-2xl bg-white p-8 text-center text-sm text-muted ring-1 ring-line">No products yet. Add the first product with its real name, photos and details.</p>
       ) : (
-        <ul className="divide-y divide-line overflow-hidden rounded-lg bg-white ring-1 ring-line">
+        <ul className="divide-y divide-line overflow-hidden rounded-2xl bg-white ring-1 ring-line">
           {products.map((p) => (
             <li key={p.id}>
               <Link href={`/admin/products/${p.id}`} className="flex items-center gap-4 px-4 py-3 hover:bg-paper">

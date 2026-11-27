@@ -13,7 +13,7 @@ export default async function UsersAdmin({ searchParams }: { searchParams: Promi
       <Flash sp={sp} />
       <div className="grid gap-3">
         {users.map((u) => (
-          <details key={u.id} className="rounded-lg bg-white ring-1 ring-line">
+          <details key={u.id} className="rounded-2xl bg-white ring-1 ring-line">
             <summary className="flex cursor-pointer flex-wrap items-center gap-2 px-4 py-3">
               <span className="flex-1"><span className="font-medium">{u.name}</span> <span className="text-sm text-muted">{u.email}</span>{u.id === me.id && <span className="text-xs text-muted"> (you)</span>}</span>
               <Badge tone={u.role === "ADMIN" ? "blue" : "neutral"}>{u.role === "ADMIN" ? "Administrator" : "Editor"}</Badge>

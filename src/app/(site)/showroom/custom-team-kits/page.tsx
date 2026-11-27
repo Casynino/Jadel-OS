@@ -6,7 +6,7 @@ import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { getSettings } from "@/lib/settings";
 
 export const metadata: Metadata = {
-  title: "Custom Team Kits & Printing — JADEL Sports Shop",
+  title: "Custom Team Kits & Printing — JADEL FA Sports",
   description: "Custom football jerseys and complete team kits with team names, player numbers, club branding and printing for clubs, academies, schools and organisations.",
   alternates: { canonical: "/showroom/custom-team-kits" },
 };
@@ -28,7 +28,7 @@ export default async function CustomKitsPage() {
     <>
       <ShowroomHero eyebrow="Custom teamwear" title="Your team. Your colours. Your kit." text="Clubs, academies, schools and organisations can order customised teamwear — designed around your identity.">
         <a href="#request" className="btn btn-shop">Request a custom team kit</a>
-        <WhatsAppButton number={s.showroom_whatsapp} label="Share your design on WhatsApp" text="Hello JADEL Sports Shop, I would like a quote for custom team kits. Team: ___ Number of players: ___" />
+        <WhatsAppButton number={s.showroom_whatsapp} label="Share your design on WhatsApp" text="Hello JADEL FA Sports, I would like a quote for custom team kits. Team: ___ Number of players: ___" />
       </ShowroomHero>
 
       <section className="container-x py-16">

@@ -8,7 +8,7 @@ import { Label } from "@/components/Label";
 
 export const metadata: Metadata = {
   title: "About JADEL — From Beijing to Zimbabwe",
-  description: "The story of JADEL: youth football development that began in Beijing in 2017, expanded to Zimbabwe, and grew into JADEL Football Academy and JADEL Sports Shop.",
+  description: "The story of JADEL: youth football development that began in Beijing in 2017, expanded to Zimbabwe, and grew into JADEL Football Academy and JADEL FA Sports.",
   alternates: { canonical: "/about" },
 };
 
@@ -16,7 +16,7 @@ export default function AboutPage() {
   return (
     <>
       <JadelHero eyebrow="About JADEL" title="From Beijing to Zimbabwe"
-        text="JADEL works in two complementary areas: developing young footballers through JADEL Football Academy, and equipping players and teams through JADEL Sports Shop." />
+        text="JADEL works in two complementary areas: developing young footballers through JADEL Football Academy, and equipping players and teams through JADEL FA Sports." />
 
       <section className="container-x grid gap-12 py-20 lg:grid-cols-[1fr_1.3fr] lg:items-center">
         <div className="grid aspect-[4/5] place-items-center rounded-[20px] bg-ac-navy">
@@ -63,7 +63,7 @@ export default function AboutPage() {
         <Link href="/shop" className="rounded-[20px] bg-white p-8 ring-1 ring-ink/[0.08]">
           <ShowroomLogo />
           <p className="mt-5 text-ink/75">Football kits, sportswear, footwear, training equipment, accessories and custom team uniforms for individuals and organisations.</p>
-          <span className="mt-6 inline-block font-semibold text-sr-red">Visit JADEL Sports Shop →</span>
+          <span className="mt-6 inline-block font-semibold text-sr-red">Visit JADEL FA Sports →</span>
         </Link>
       </section>
     </>

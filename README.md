@@ -14,7 +14,12 @@ Combined website for JADEL Football Academy and JADEL Showroom. See `CLAUDE.md` 
 - Run `npm run db:deploy` and `npm run db:seed` (with `SEED_ADMIN_*` set once, then remove them).
 - The Vercel project, Neon database, Blob store and domain must be owned by JADEL's own accounts (handover requirement).
 
+## Contact details already added (from JADEL's Facebook pages, 27 Nov 2026)
+Shop: 32 Golden Stairs Road, Emerald Hill, Harare · +263 78 680 8231 · marketingjadelfa@gmail.com. Academy: +263 78 617 5049. Both Facebook pages linked. `npm run db:seed` fills these only where empty.
+
 ## Launch checklist — needed from JADEL
+- [ ] Confirm both numbers are on WhatsApp (orders and enquiries open WhatsApp on them)
+- [ ] Instagram link (Facebook shows @JadelSports — confirm the exact account)
 - [ ] Official shop logo (current one is an interim wordmark)
 - [ ] Shop WhatsApp number (orders can’t be sent to WhatsApp without it) and the Harare delivery fee, if fixed → Admin › Contacts & social
 - [ ] Higher-resolution photos (current ones are 1080 px wide — they look soft on large screens and in the full-width hero)

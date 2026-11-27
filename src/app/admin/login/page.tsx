@@ -30,7 +30,7 @@ export default function LoginPage() {
         <main className="flex flex-1 items-center px-5 pb-16 sm:px-10">
           <div className="mx-auto grid w-full max-w-6xl items-center gap-12 lg:grid-cols-[1fr_400px]">
             <div className="hidden lg:block">
-              <p className="flex items-center gap-2.5 text-sm font-medium text-white/75"><span aria-hidden className="h-0.5 w-4 bg-ac-yellow" />Football Academy<span aria-hidden className="ml-3 h-0.5 w-4 bg-sr-red" />Sports Shop</p>
+              <p className="flex items-center gap-2.5 text-sm font-medium text-white/75"><span aria-hidden className="h-0.5 w-4 bg-ac-yellow" />Football Academy<span aria-hidden className="ml-3 h-0.5 w-4 bg-sr-red" />JADEL FA Sports</p>
               <h1 className="ac-display mt-5 text-7xl leading-[0.92]">Staff area</h1>
               <p className="mt-5 max-w-md text-lg text-white/75">Manage registrations, shop orders, products, news and the gallery for JADEL.</p>
               <dl className="mt-12 flex gap-12">

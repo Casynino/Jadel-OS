@@ -17,7 +17,7 @@ function Contact({ phone, whatsapp, email, address }: { phone?: string; whatsapp
 
 const COLS = [
   { tone: "academy" as const, title: "Football Academy", links: [["/academy", "About the Academy"], ["/academy/programmes", "Programmes"], ["/academy/achievements", "Achievements"], ["/academy/2034-world-cup-project", "2034 World Cup Project"], ["/academy/register", "Register a player"]] },
-  { tone: "shop" as const, title: "Sports Shop", links: [["/shop", "Shop home"], ["/shop/all", "All products"], ["/showroom/custom-team-kits", "Custom team kits"], ["/showroom/bulk-orders", "Bulk orders"], ["/shop/cart", "Your bag"]] },
+  { tone: "shop" as const, title: "JADEL FA Sports", links: [["/shop", "Shop home"], ["/shop/all", "All products"], ["/showroom/custom-team-kits", "Custom team kits"], ["/showroom/bulk-orders", "Bulk orders"], ["/shop/cart", "Your bag"]] },
   { tone: "jadel" as const, title: "JADEL", links: [["/about", "About JADEL"], ["/locations", "Locations"], ["/news", "News"], ["/contact", "Contact"], ["/privacy", "Privacy and safeguarding"]] },
 ];
 

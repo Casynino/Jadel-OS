@@ -7,20 +7,20 @@ const ACADEMY = [
   ["/academy/2034-world-cup-project", "2034 Project"], ["/academy/gallery", "Gallery"],
 ] as const;
 const SHOWROOM = [
-  ["/showroom", "Overview"], ["/shop", "Shop"], ["/showroom/custom-team-kits", "Custom Team Kits"],
-  ["/showroom/bulk-orders", "Bulk Orders"], ["/showroom/gallery", "Gallery"],
+  ["/shop", "Shop all"], ["/showroom/custom-team-kits", "Custom team kits"],
+  ["/showroom/bulk-orders", "Bulk orders"], ["/showroom/gallery", "Gallery"], ["/showroom", "About the shop"],
 ] as const;
 
 export function BrandNav({ brand }: { brand: "academy" | "showroom" }) {
   const pathname = usePathname();
   const items = brand === "academy" ? ACADEMY : SHOWROOM;
-  const isActive = (h: string) => (h === "/academy" || h === "/showroom" ? pathname === h : pathname.startsWith(h));
+  const isActive = (h: string) => (h === "/academy" || h === "/showroom" ? pathname === h : h === "/shop" ? pathname === "/shop" || (pathname.startsWith("/shop/") && !pathname.startsWith("/shop/cart") && !pathname.startsWith("/shop/checkout")) : pathname.startsWith(h));
   const academy = brand === "academy";
   return (
     <div className={academy ? "bg-ac-navy text-white" : "border-b border-line bg-white text-sr-navy"}>
       <div className="container-x flex items-center gap-4">
         <span className={`hidden shrink-0 py-3 text-sm md:inline ${academy ? "ac-display text-base text-ac-yellow" : "sr-display text-sr-red"}`}>
-          {academy ? "Football Academy" : "Shop"}
+          {academy ? "Football Academy" : "JADEL FA Sports"}
         </span>
         <nav aria-label={academy ? "Academy" : "Shop"} className="-mx-1 flex flex-1 gap-1 overflow-x-auto py-2 [scrollbar-width:none]">
           {items.map(([href, label]) => (

@@ -6,11 +6,13 @@ One site, two separate brand identities: **JADEL Football Academy** and **JADEL 
 Next.js 15 (App Router) · TypeScript · Tailwind v4 · Prisma 6 · PostgreSQL (Neon in production, local `jadel_dev` for development) · Vercel Blob for admin uploads.
 
 ## Design rules (decided with Nino, 2026-11-27)
-- Clean and professional, Stride-Nine-style composition (full-bleed photo hero, transparent header over it, big left-aligned headline). No decorative shapes: no diagonal stripes, ball line-art, giant faded numbers, glows, hover zooms, uppercase tracked micro-labels.
+- Every public page sits on one live scene: `PitchScene` (WebGL night pitch under floodlights, fixed behind the page, moves with scroll), like Target Express's sky. Public pages are dark; `.bg-white/.bg-paper/.bg-sr-mist` become dark glass via `:is(.site,.admin)` rules in globals.css. For a solid white surface use `bg-[#fff]`, never `bg-white`.
+- Admin uses Nino's Zelab style: dark atmosphere (`.admin-sky`), floating rounded sidebar with search and grouped icon nav (`AdminSidebar`), greeting banner, stat cards with icon chips.
+- The shop opens straight to products (`ShopBrowser`: chips, filters, sort, quick add). No big empty banners — pages without a photo get a slim title. No decorative shapes: no diagonal stripes, ball line-art, giant faded numbers, glows, hover zooms, uppercase tracked micro-labels.
 - Section labels use `<Label>` (short coloured rule = signature: yellow Academy, red Shop). Buttons use `.btn` + variant classes (in `@layer components` so Tailwind utilities like `hidden` still win).
 - Phones must feel like an app: bottom `TabBar`, installable (`app/manifest.ts`).
 - Check every change at 390, 820, 1349 and 1519 px wide: no sideways scroll, no overlapping text.
-- The shop is called **JADEL Sports Shop** in the UI (Nino's wording). Some URLs/keys still say `showroom` (kept on purpose).
+- The shop's real name is **JADEL FA Sports** (from its Facebook page). Some URLs/keys still say `showroom` (kept on purpose).
 
 ## Brand rules (do not mix)
 - Academy: navy `ac-navy`/`ac-deep` + yellow `ac-yellow`, condensed uppercase type (`.ac-display`, Barlow Condensed). Official JFA crest kept in its own colours.

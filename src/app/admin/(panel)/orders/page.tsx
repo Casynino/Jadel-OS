@@ -14,7 +14,7 @@ export default async function OrdersAdmin({ searchParams }: { searchParams: Prom
     where: status ? { status } : {}, orderBy: { createdAt: "desc" }, take: 200,
     include: { _count: { select: { items: true } } },
   });
-  const chip = (href: string, label: string, on: boolean) => <Link key={label} href={href} className={`rounded-lg px-3 py-1.5 ${on ? "bg-ink text-white" : "bg-white ring-1 ring-line"}`}>{label}</Link>;
+  const chip = (href: string, label: string, on: boolean) => <Link key={label} href={href} className={`rounded-lg px-3 py-1.5 ${on ? "bg-[#fff] text-[#0b1220]" : "bg-white ring-1 ring-line"}`}>{label}</Link>;
   return (
     <>
       <PageHeader title="Shop orders" text="Orders placed on the website. Payment is never marked automatically — set it when money is received." />
@@ -23,8 +23,8 @@ export default async function OrdersAdmin({ searchParams }: { searchParams: Prom
         {chip("/admin/orders", "All", !status)}
         {Object.entries(STATUS_LABEL).map(([k, l]) => chip(`/admin/orders?status=${k}`, l, status === k))}
       </div>
-      {orders.length === 0 ? <p className="rounded-lg bg-white p-8 text-center text-sm text-muted ring-1 ring-line">No orders yet.</p> : (
-        <ul className="divide-y divide-line overflow-hidden rounded-lg bg-white ring-1 ring-line">
+      {orders.length === 0 ? <p className="rounded-2xl bg-white p-8 text-center text-sm text-muted ring-1 ring-line">No orders yet.</p> : (
+        <ul className="divide-y divide-line overflow-hidden rounded-2xl bg-white ring-1 ring-line">
           {orders.map((o) => {
             const total = orderTotal(o);
             return (

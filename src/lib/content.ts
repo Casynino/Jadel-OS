@@ -17,7 +17,7 @@ export const TIMELINE = [
   { year: 2017, title: "Beginnings in Beijing", text: "JADEL’s early football-development activities began in Beijing, China.", image: "/images/academy/beijing-tour-group.jpg" },
   { year: 2019, title: "Expansion into Zimbabwe", text: "JADEL brought its grassroots football work home to Zimbabwe.", image: "/images/academy/squad-photo-harare.jpg" },
   { year: 2022, title: "Harare re-established", text: "Harare operations were re-established following COVID-19 disruptions.", image: "/images/academy/training-drills.jpg" },
-  { year: 2025, title: "JADEL Sports Shop opens", text: "JADEL Sports Shop officially opened, supplying kits, sportswear and equipment.", image: null },
+  { year: 2025, title: "JADEL FA Sports opens", text: "JADEL FA Sports officially opened, supplying kits, sportswear and equipment.", image: null },
 ] as const;
 
 export type Programme = {
@@ -155,6 +155,7 @@ export const CATEGORIES: Category[] = [
   { key: "OTHER_SPORTS", slug: "other-sports", name: "Other Sports", text: "Equipment for more sports and fitness.", group: "Other sports" },
   { key: "TRACKSUITS_TRAINING", slug: "tracksuits-and-training-wear", name: "Tracksuits & Training Wear", text: "Tracksuits, training tops and warm-up wear.", group: "Training & lifestyle" },
   { key: "SPORTS_SHOES", slug: "sports-shoes-and-sneakers", name: "Sports Shoes & Sneakers", text: "Everyday sports shoes and sneakers.", group: "Training & lifestyle" },
+  { key: "LIFESTYLE_CLOTHING", slug: "lifestyle-clothing", name: "Lifestyle & Clothing", text: "Casual and luxury clothing for off the pitch.", group: "Training & lifestyle" },
   { key: "ACCESSORIES", slug: "sports-accessories", name: "Accessories", text: "Bags, bottles, gloves and more.", group: "Training & lifestyle" },
   { key: "ACADEMY_MERCH", slug: "jadel-academy-merchandise", name: "JADEL Academy Merchandise", text: "Official JADEL Football Academy kit and fan wear.", group: "Teams & clubs", image: "/images/academy/players-changing-room.jpg" },
   { key: "CUSTOM_UNIFORMS", slug: "custom-uniforms-and-printing", name: "Custom Uniforms & Printing", text: "Team names, numbers, badges and printing.", group: "Teams & clubs", image: "/images/academy/team-lineup.jpg" },

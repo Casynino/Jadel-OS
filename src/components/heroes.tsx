@@ -6,6 +6,17 @@ function Hero({ tone, eyebrow, title, text, image, imageAlt, children }: {
   tone: "academy" | "shop" | "jadel"; eyebrow: string; title: React.ReactNode; text?: string; image?: string; imageAlt?: string; children?: React.ReactNode;
 }) {
   const bg = tone === "academy" ? "bg-ac-deep" : tone === "shop" ? "bg-sr-navy" : "bg-ink";
+  if (!image) {
+    // No photo: a slim page title on the scene, never an empty banner.
+    return (
+      <section className="container-x pb-4 pt-10 text-white sm:pt-14">
+        <Label tone={tone} dark>{eyebrow}</Label>
+        <h1 className="ac-display mt-3 max-w-4xl text-[2.75rem] sm:text-6xl">{title}</h1>
+        {text && <p className="mt-4 max-w-2xl text-base text-white/75 sm:text-lg">{text}</p>}
+        {children && <div className="mt-6 flex flex-wrap gap-3">{children}</div>}
+      </section>
+    );
+  }
   return (
     <section className="container-x pt-3 sm:pt-5">
       <div className={`relative isolate overflow-hidden rounded-[20px] text-white ${bg}`}>

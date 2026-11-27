@@ -8,7 +8,7 @@ import { getSettings } from "@/lib/settings";
 
 export const metadata: Metadata = {
   title: "Contact JADEL",
-  description: "Contact JADEL Football Academy and JADEL Sports Shop — phone, WhatsApp, email and enquiry forms.",
+  description: "Contact JADEL Football Academy and JADEL FA Sports — phone, WhatsApp, email and enquiry forms.",
   alternates: { canonical: "/contact" },
 };
 export const revalidate = 300;
@@ -54,7 +54,7 @@ export default async function ContactPage() {
           ]} /></div>
           <div className="mt-6 flex flex-wrap gap-3">
             <Link href="/showroom/bulk-orders" className="btn btn-shop">Order enquiry</Link>
-            <WhatsAppButton number={s.showroom_whatsapp} text="Hello JADEL Sports Shop," />
+            <WhatsAppButton number={s.showroom_whatsapp} text="Hello JADEL FA Sports," />
           </div>
         </div>
       </section>

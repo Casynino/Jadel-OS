@@ -17,7 +17,7 @@
   --color-ac-yellow: #f6c21b;
   --color-ac-yellow-soft: #fff4cc;
 
-  /* JADEL Sports Shop — red, blue, navy */
+  /* JADEL FA Sports — red, blue, navy */
   --color-sr-navy: #101b3b;
   --color-sr-red: #d52b32;
   --color-sr-red-dark: #b01f26;
@@ -78,3 +78,62 @@ h1, h2, h3 { text-wrap: balance; overflow-wrap: break-word; }
 .btn-whatsapp { background: #1f9d55; color: #fff; }
 .btn-whatsapp:hover { background: #188a49; }
 }
+
+/* ---- The night pitch behind the public site (components/PitchScene.tsx) ----
+   One fixed layer behind every public page. Sections without their own ground let it through;
+   light panels become dark glass so text stays readable over a moving scene. */
+.pitch-scene { position: fixed; inset: 0; height: 100lvh; z-index: -1; overflow: hidden; pointer-events: none;
+  background: linear-gradient(180deg, #03071a 0%, #0b1736 38%, #0d2a1c 62%, #071a10 100%); }
+.pitch-canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 1s ease; }
+.pitch-canvas.is-live { opacity: 1; }
+@media print { .pitch-scene { display: none; } }
+
+body:has(.site) { background: #050a18; }
+:is(.site,.admin) { color: #e8ecf4; }
+:is(.site,.admin) .text-ink, :is(.site,.admin) .text-sr-navy, :is(.site,.admin) .text-ac-navy { color: #fff; }
+:is(.site,.admin) .text-muted { color: rgb(232 236 244 / .62); }
+:is(.site,.admin) [class*="text-ink/"], :is(.site,.admin) [class*="text-sr-navy/"], :is(.site,.admin) [class*="text-ac-navy/"] { color: rgb(232 236 244 / .76); }
+:is(.site,.admin) .bg-white, :is(.site,.admin) .bg-paper, :is(.site,.admin) .bg-sr-mist {
+  background: rgb(9 15 32 / .9); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .08); }
+@media (min-width: 768px) {
+  :is(.site,.admin) .bg-white, :is(.site,.admin) .bg-paper, :is(.site,.admin) .bg-sr-mist { background: rgb(9 15 32 / .62); backdrop-filter: blur(16px) saturate(1.2); -webkit-backdrop-filter: blur(16px) saturate(1.2); }
+}
+:is(.site,.admin) .hover\:bg-sr-mist:hover, :is(.site,.admin) .hover\:bg-paper:hover, :is(.site,.admin) .hover\:bg-line:hover { background: rgb(255 255 255 / .07); }
+:is(.site,.admin) .bg-line { background: rgb(255 255 255 / .1); }
+:is(.site,.admin) [class*="ring-ink/"], :is(.site,.admin) .ring-line, :is(.site,.admin) [class*="ring-sr-navy/"] { --tw-ring-color: rgb(255 255 255 / .12); }
+:is(.site,.admin) .border-line, :is(.site,.admin) [class*="border-ink"], :is(.site,.admin) [class*="border-sr-navy/"] { border-color: rgb(255 255 255 / .12); }
+:is(.site,.admin) .divide-line > * + *, :is(.site,.admin) [class*="divide-ink/"] > * + * { border-color: rgb(255 255 255 / .1); }
+:is(.site,.admin) .bg-sr-navy.text-white[class*="ring"], :is(.site,.admin) .bg-sr-navy:not(section) { background-color: rgb(16 27 59 / .85); }
+:is(.site,.admin) input:not([type=checkbox]):not([type=radio]), :is(.site,.admin) textarea, :is(.site,.admin) select {
+  background: rgb(255 255 255 / .06); color: #fff; border-color: rgb(255 255 255 / .16); }
+:is(.site,.admin) input::placeholder, :is(.site,.admin) textarea::placeholder { color: rgb(255 255 255 / .4); }
+:is(.site,.admin) input:focus, :is(.site,.admin) textarea:focus, :is(.site,.admin) select:focus { border-color: rgb(255 255 255 / .5); }
+:is(.site,.admin) select option { background: #0b1220; color: #fff; }
+:is(.site,.admin) .text-red-600, :is(.site,.admin) .text-red-700 { color: #ff8a8f; }
+:is(.site,.admin) .bg-red-50 { background: rgb(213 43 50 / .16); }
+:is(.site,.admin) .bg-emerald-50 { background: rgb(31 157 85 / .16); }
+:is(.site,.admin) .text-emerald-900 { color: #b7f0cc; }
+:is(.site,.admin) .border-emerald-200 { border-color: rgb(31 157 85 / .4); }
+:is(.site,.admin) .btn-ghost { box-shadow: inset 0 0 0 1px rgb(255 255 255 / .22); color: #fff; }
+:is(.site,.admin) .btn-ghost:hover { background: rgb(255 255 255 / .07); }
+:is(.site,.admin) .btn-dark { background: #fff; color: var(--color-ink); }
+:is(.site,.admin) .btn-dark:hover { background: #e9edf3; }
+:is(.site,.admin) .bg-ink.text-white { background-color: rgb(11 18 32 / .88); }
+
+:is(.site,.admin) .bg-amber-50 { background: rgb(246 194 27 / .14); } :is(.site,.admin) .text-amber-900 { color: #ffd76a; }
+:is(.site,.admin) .bg-blue-50 { background: rgb(30 79 216 / .2); } :is(.site,.admin) .text-blue-800 { color: #9db8ff; }
+:is(.site,.admin) .text-red-800 { color: #ff9ca0; } :is(.site,.admin) .text-emerald-800 { color: #8fe3b0; }
+:is(.site,.admin) .ring-amber-200 { --tw-ring-color: rgb(246 194 27 / .35); } :is(.site,.admin) .ring-red-200, :is(.site,.admin) .ring-emerald-200 { --tw-ring-color: rgb(255 255 255 / .14); }
+:is(.site,.admin) .text-red-700 { color: #ff8a8f; } :is(.site,.admin) .text-emerald-700 { color: #7fe0a6; }
+:is(.site,.admin) .file\:bg-paper::file-selector-button { background: rgb(255 255 255 / .1); color: #fff; }
+
+/* ---- Admin atmosphere (Zelab style): deep night with warm and blue light, and faint specks ---- */
+body:has(.admin) { background: #070a14; }
+.admin-sky { position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(60% 50% at 0% 0%, rgb(140 40 40 / .35), transparent 70%),
+    radial-gradient(50% 45% at 100% 10%, rgb(30 60 160 / .28), transparent 70%),
+    radial-gradient(70% 60% at 50% 110%, rgb(246 194 27 / .08), transparent 70%),
+    #070a14; }
+.admin-sky::after { content: ""; position: absolute; inset: 0; opacity: .55;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360'%3E%3Cg fill='white'%3E%3Ccircle cx='31' cy='42' r='.7' opacity='.5'/%3E%3Ccircle cx='142' cy='18' r='.6' opacity='.35'/%3E%3Ccircle cx='260' cy='77' r='.8' opacity='.45'/%3E%3Ccircle cx='331' cy='160' r='.6' opacity='.3'/%3E%3Ccircle cx='88' cy='190' r='.7' opacity='.4'/%3E%3Ccircle cx='205' cy='240' r='.6' opacity='.3'/%3E%3Ccircle cx='300' cy='310' r='.8' opacity='.4'/%3E%3Ccircle cx='50' cy='320' r='.6' opacity='.35'/%3E%3Ccircle cx='170' cy='130' r='.5' opacity='.3'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 360px 360px; }

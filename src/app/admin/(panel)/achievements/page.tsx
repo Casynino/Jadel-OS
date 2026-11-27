@@ -34,7 +34,7 @@ export default async function AchievementsAdmin({ searchParams }: { searchParams
       <Card className="mb-6"><p className="mb-3 font-semibold">Add achievement</p><Form /></Card>
       <div className="grid gap-3">
         {items.map((a) => (
-          <details key={a.id} className="rounded-lg bg-white ring-1 ring-line">
+          <details key={a.id} className="rounded-2xl bg-white ring-1 ring-line">
             <summary className="flex cursor-pointer items-center gap-3 px-4 py-3">
               <span className="font-bold">{a.year}</span><span className="flex-1">{a.title}{a.ageGroup && <span className="text-muted"> · {a.ageGroup}</span>}</span>
               {!a.published && <Badge tone="amber">Hidden</Badge>}

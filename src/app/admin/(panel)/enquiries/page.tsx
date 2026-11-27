@@ -20,15 +20,15 @@ export default async function EnquiriesAdmin({ searchParams }: { searchParams: P
     if (v) q.set(k, v); else q.delete(k);
     return `/admin/enquiries${q.size ? `?${q}` : ""}`;
   };
-  const chip = (href: string, label: string, on: boolean) => <Link key={href + label} href={href} className={`rounded-full px-3 py-1 ${on ? "bg-ink text-white" : "bg-white ring-1 ring-line"}`}>{label}</Link>;
+  const chip = (href: string, label: string, on: boolean) => <Link key={href + label} href={href} className={`rounded-full px-3 py-1 ${on ? "bg-[#fff] text-[#0b1220]" : "bg-white ring-1 ring-line"}`}>{label}</Link>;
   return (
     <>
       <PageHeader title="Enquiries" text="Registrations and orders from the website. Contains children’s details — administrators only." />
       <Flash sp={sp} />
       <div className="mb-2 flex flex-wrap gap-1.5 text-sm">{chip(link("type"), "All types", !type)}{Object.entries(TYPE_LABEL).map(([k, l]) => chip(link("type", k), l, type === k))}</div>
       <div className="mb-4 flex flex-wrap gap-1.5 text-sm">{chip(link("status"), "Any status", !status)}{Object.entries(STATUS_LABEL).map(([k, l]) => chip(link("status", k), l, status === k))}</div>
-      {rows.length === 0 ? <p className="rounded-lg bg-white p-8 text-center text-sm text-muted ring-1 ring-line">No enquiries.</p> : (
-        <ul className="divide-y divide-line overflow-hidden rounded-lg bg-white ring-1 ring-line">
+      {rows.length === 0 ? <p className="rounded-2xl bg-white p-8 text-center text-sm text-muted ring-1 ring-line">No enquiries.</p> : (
+        <ul className="divide-y divide-line overflow-hidden rounded-2xl bg-white ring-1 ring-line">
           {rows.map((r) => (
             <li key={r.id}><Link href={`/admin/enquiries/${r.id}`} className="flex flex-wrap items-center gap-x-3 gap-y-1 px-4 py-3 hover:bg-paper">
               <span className="min-w-0 flex-1">

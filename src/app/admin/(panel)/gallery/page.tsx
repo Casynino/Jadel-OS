@@ -18,7 +18,7 @@ export default async function GalleryAdmin({ searchParams }: { searchParams: Pro
   });
   const qs = new URLSearchParams({ ...(sp.b ? { b: sp.b } : {}), ...(pending ? { consent: "pending" } : {}) }).toString();
   const back = `/admin/gallery${qs ? `?${qs}` : ""}`;
-  const tab = (href: string, label: string, on: boolean) => <Link href={href} className={`rounded-full px-3 py-1 ${on ? "bg-ink text-white" : "bg-white ring-1 ring-line"}`}>{label}</Link>;
+  const tab = (href: string, label: string, on: boolean) => <Link href={href} className={`rounded-full px-3 py-1 ${on ? "bg-[#fff] text-[#0b1220]" : "bg-white ring-1 ring-line"}`}>{label}</Link>;
 
   return (
     <>
@@ -54,10 +54,10 @@ export default async function GalleryAdmin({ searchParams }: { searchParams: Pro
         {tab("/admin/gallery", "All", !brand && !pending)}{tab("/admin/gallery?b=ACADEMY", "Academy", brand === "ACADEMY" && !pending)}
         {tab("/admin/gallery?b=SHOWROOM", "Shop", brand === "SHOWROOM")}{tab("/admin/gallery?consent=pending", "Consent pending", pending)}
       </div>
-      {items.length === 0 ? <p className="rounded-lg bg-white p-8 text-center text-sm text-muted ring-1 ring-line">Nothing here.</p> : (
+      {items.length === 0 ? <p className="rounded-2xl bg-white p-8 text-center text-sm text-muted ring-1 ring-line">Nothing here.</p> : (
         <ul className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-5">
           {items.map((it) => (
-            <li key={it.id} className="overflow-hidden rounded-lg bg-white ring-1 ring-line">
+            <li key={it.id} className="overflow-hidden rounded-2xl bg-white ring-1 ring-line">
               <div className="relative aspect-square bg-paper">
                 {(it.kind === "PHOTO" || it.thumbUrl) && <Image src={it.kind === "PHOTO" ? it.url : it.thumbUrl!} alt={it.alt} fill sizes="200px" className="object-cover" />}
               </div>

@@ -7,7 +7,7 @@ import { getSettings } from "@/lib/settings";
 
 export const metadata: Metadata = {
   title: "Locations — Beijing, Harare & Bulawayo",
-  description: "JADEL Football Academy locations in Beijing (China), Harare and Bulawayo (Zimbabwe), and the JADEL Sports Shop.",
+  description: "JADEL Football Academy locations in Beijing (China), Harare and Bulawayo (Zimbabwe), and the JADEL FA Sports.",
   alternates: { canonical: "/locations" },
 };
 export const revalidate = 300;
@@ -39,7 +39,7 @@ export default async function LocationsPage() {
               {s.showroom_map_url && <a href={s.showroom_map_url} target="_blank" rel="noopener noreferrer" className="mt-3 inline-block font-semibold text-sr-blue hover:underline">Get directions</a>}
             </div>
           ) : (
-            <p className="mt-2 text-sr-navy/75">The JADEL Sports Shop address will be published here soon. The Shop operates separately from the Academy branches.</p>
+            <p className="mt-2 text-sr-navy/75">The JADEL FA Sports address will be published here soon. The Shop operates separately from the Academy branches.</p>
           )}
         </div>
       </section>
