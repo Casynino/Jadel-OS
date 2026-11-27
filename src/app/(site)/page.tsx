@@ -1,3 +1,4 @@
+import { TypeWords } from "@/components/TypeWords";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ChevronDown } from "lucide-react";
@@ -38,10 +39,8 @@ export default async function HomePage() {
             <span className="poster flex items-center gap-2 text-[1.35rem] sm:text-[1.9rem]">Beijing <ArrowRight aria-hidden className="size-[0.8em] text-ac-yellow" strokeWidth={3.2} /> Zimbabwe</span>
             <span className="text-sm font-medium text-white/70">Since 2017</span>
           </p>
-          <h1 className="poster mt-5 text-[clamp(3.6rem,20.5vw,5.4rem)] leading-[0.86] sm:mt-6 sm:text-[6.5rem] xl:text-[9rem]">
-            <span className="rise rise-1 block">Small feet.</span>
-            <span className="rise rise-2 block text-ac-yellow">Big dreams.</span>
-          </h1>
+          <TypeWords className="poster rise rise-1 mt-5 text-[clamp(3.2rem,18.5vw,5.4rem)] leading-[0.9] sm:mt-6 sm:text-[6.5rem] xl:text-[9rem]"
+            phrases={[["Small feet.", "Big dreams."], ["From Beijing", "to Zimbabwe."], ["Take", "your shot."]]} />
           <p className="rise rise-3 mt-6 max-w-[26rem] text-lg leading-relaxed text-white/85 sm:text-xl">
             Zimbabwe’s young footballers, coached to take on the world.
           </p>

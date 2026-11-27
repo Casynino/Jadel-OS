@@ -190,3 +190,8 @@ body:has(.admin) { background: #070c18; }
 .drawer-in { animation: drawer-in .2s ease-out both; }
 @media (prefers-reduced-motion: reduce) { .drawer-in { animation: none; } }
 @media print { .admin-sky { display: none; } }
+
+/* Typing caret for the hero lettering */
+.type-caret { display: inline-block; width: 0.06em; height: 0.78em; margin-left: 0.06em; background: var(--color-ac-yellow, #f6c21b); vertical-align: baseline; transform: translateY(0.04em); }
+.type-caret-blink { animation: type-blink 1s steps(1) infinite; }
+@keyframes type-blink { 50% { opacity: 0; } }
